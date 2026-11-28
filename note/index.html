@@ -889,6 +889,10 @@ html.mob .bento{grid-template-columns:minmax(0,1fr)!important}
 .lcards .lrw .zzr,.lcards .lrw .zzb,.lcards .lrw .zzw,.lcards .lrw .zzl{position:relative;z-index:2}
 .lcards .lrw:hover .lrn b{text-decoration:underline}
 .lrw:not(.lrl):not(:has(.pk)) .lgo{grid-column:2}
+
+/* 모바일 우상단 전체로 (2026-11-29) */
+.mbk{display:none}
+@media(max-width:820px){nav.side>a.back{display:none!important}aside{position:sticky}.mbk{display:inline-flex;align-items:center;position:absolute;top:10px;right:max(16px,env(safe-area-inset-right,0px));z-index:6;padding:7px 13px;border-radius:999px;background:var(--fg,#1a2340);color:var(--card,#fff)!important;font-size:13px;font-weight:800;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}}
 </style><style>
 .lsrch{display:flex;gap:12px;align-items:center;margin-bottom:14px}.lsrch input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;font:inherit;font-size:15px}.lsrch input:focus{outline:none;border-color:var(--fg)}.lsrch span{color:var(--mute);font-size:13px;white-space:nowrap}
 .lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -2127,12 +2131,15 @@ const wm=e.target.closest('[data-wm]');if(wm){const el=document.getElementById('
 /* 2026-11-28 단장님: 모바일은 리더뉴 NOTE·대시보드 숨김 (INDEX 보기 전용) */
 const MOB=matchMedia('(max-width:820px)');const mobSet=()=>document.documentElement.classList.toggle('mob',MOB.matches);mobSet();
 try{MOB.addEventListener('change',()=>{mobSet();render()})}catch(e){}
+/* 모바일: 우상단 「전체」 돌아가기 (목록 밖 화면에서만) */
+function mbk(){const A=document.querySelector('aside');if(!A)return;let k=A.querySelector('.mbk');const on=MOB.matches&&location.hash&&!/^#(list)?$/.test(location.hash);
+ if(!on){if(k)k.remove();return}if(!k){A.insertAdjacentHTML('beforeend','<a class="mbk" href="#list" aria-label="전체 기관으로">← 전체</a>')}}
 /* 모바일: 분류 칩 줄 → 고르기 상자 한 개 */
 function lcSel(){if(!MOB.matches)return;const n=document.querySelector('nav.lcats:not(.lkr)');if(!n||(n.previousElementSibling&&n.previousElementSibling.classList.contains('lcsel')))return;
  let h='',g=null,on='';n.querySelectorAll('.lcg,.lcat').forEach(el=>{if(el.classList.contains('lcg')){if(g!==null)h+='</optgroup>';g=el.textContent;h+=`<optgroup label="${E(g)}">`}else{const v=el.dataset.lv,t=el.querySelector('span'),c=el.querySelector('small');if(el.classList.contains('on'))on=v;h+=`<option value="${E(v)}"${el.classList.contains('on')?' selected':''}>${E(t?t.textContent:v)}${c?' ('+c.textContent+')':''}</option>`}});if(g!==null)h+='</optgroup>';
  const w=document.createElement('label');w.className='lcsel';w.innerHTML=`<span>분류</span><select aria-label="분류 고르기">${on?'':'<option value="" selected>분류를 고르세요</option>'}${h}</select>`;n.before(w);
  w.querySelector('select').addEventListener('change',e=>{const v=e.target.value;const bt=[...n.querySelectorAll('.lcat')].find(x=>x.dataset.lv===v);if(bt)bt.click()})}
-{const r0=render;render=async function(){if(MOB.matches&&/^#(note|desk)/.test(location.hash)){location.replace('#list');return}const x=await r0.apply(this,arguments);try{lcSel()}catch(e){}return x}}
+{const r0=render;render=async function(){if(MOB.matches&&/^#(note|desk)/.test(location.hash)){location.replace('#list');return}const x=await r0.apply(this,arguments);try{lcSel()}catch(e){}try{mbk()}catch(e){}return x}}
 addEventListener('hashchange',()=>{render().then(()=>scrollTo(0,0))});render();
 
 </script><style>html.nonote .dkbtn,html.nonote .bt-d,html.nonote .zzb,html.nonote .zzo,html.nonote .zzr,html.nonote #trialBar,html.nonote .dktag{display:none!important}</style>
