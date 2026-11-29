@@ -6,7 +6,7 @@
 <title>리더뉴 지속가능 INDEX</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
 <style>
-/* 관문 v6 (10/16): 리더뉴 지속가능 INDEX = 사회문제혁신 + 환경문제혁신(장미 차트 2개). 원천 INDEX 6개는 「데이터 출처」 */
+/* 관문 v7 (11/30): 팩트 점검 — 「참여」 문장 삭제, 모든 건수를 「리더뉴 INDEX 수록·기준일」로 표기, AI 판정 고지. v6(10/16): 메인 2 + 원천 6 */
 
 /* 관문 페이지: 리더뉴 지속가능 INDEX 디자인 계승 — 잉크 상단·히어로, 민트 포인트, 흰 본문. 기업/공공기관 두 갈래 선택이 첫 화면의 전부. 자매 페이지와 같은 단일 라이트 테마 */
 :root{
@@ -129,7 +129,7 @@ a{color:inherit}
 .rh h2{font-size:clamp(19px,2.4vw,23px);font-weight:900;letter-spacing:-.02em}
 .go2{font-size:14px;font-weight:800;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:1px;white-space:nowrap}
 .go2:hover{color:var(--mint-d);border-color:var(--mint-d)}
-.rd{font-size:14px;color:var(--g80);margin-top:4px}.rd b{font-variant-numeric:tabular-nums}
+.rd{font-size:14px;color:var(--g80);margin-top:4px}.rd .asof{color:#888;font-size:12px}.rd b{font-variant-numeric:tabular-nums}
 .rbox{margin-top:8px}
 .rbox svg{display:block;width:100%;height:auto;overflow:visible}
 .rbox .w{cursor:pointer;transition:opacity .15s}
@@ -153,7 +153,7 @@ footer b{color:var(--g80)}
 <section class="hero"><div class="wrap">
   <div class="kick">SUSTAINABLE INDEX</div>
   <h1>사회·환경 문제와 대응 사업을 잇는<br><em>리더뉴 지속가능 INDEX</em></h1>
-  <p>문제를 고르면 해결 단계마다 기업·공공기관·비영리가 하는 사업과 출처가 나옵니다. 사업이 적은 단계도 바로 보입니다.</p>
+  <p>문제를 고르면 해결 단계마다 리더뉴 INDEX에 수록된 기업·공공기관·비영리의 사업이 나오고, 원문이 확인된 사업에는 출처 링크가 붙습니다.</p>
   <div class="sbox">
     <input id="q" type="search" placeholder="문제, 기업·기관 이름으로 검색" autocomplete="off" aria-label="검색" aria-controls="sres">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -166,28 +166,28 @@ footer b{color:var(--g80)}
   <div class="roses">
     <section class="rose" data-x="issue">
       <div class="rh"><h2>리더뉴 사회문제혁신 INDEX</h2><a class="go2" href="https://rethenew.com/sindex" target="_top">바로가기 →</a></div>
-      <p class="rd"><b data-r="n">43</b>개 사회문제 해결을 위해 단계별로 <b data-r="h">1,255</b>곳이 참여하고 있습니다.</p>
+      <p class="rd">리더뉴 INDEX 수록 · 사회문제 <b data-r="n">50</b>개 · 사업 주최 <b data-r="h">1,364</b>곳 <span class="asof" data-r="d">(2026-10-25 기준)</span></p>
       <div class="rbox"><svg aria-label="사회문제 장미 차트"></svg></div>
     </section>
     <section class="rose" data-x="env">
       <div class="rh"><h2>리더뉴 환경문제혁신 INDEX</h2><a class="go2" href="https://rethenew.com/eindex" target="_top">바로가기 →</a></div>
-      <p class="rd"><b data-r="n">44</b>개 환경문제 해결을 위해 단계별로 <b data-r="h">1,432</b>곳이 참여하고 있습니다.</p>
+      <p class="rd">리더뉴 INDEX 수록 · 환경문제 <b data-r="n">50</b>개 · 사업 주최 <b data-r="h">1,432</b>곳 <span class="asof" data-r="d">(2026-10-16 기준)</span></p>
       <div class="rbox"><svg aria-label="환경문제 장미 차트"></svg></div>
     </section>
   </div>
-  <p class="rnote">조각 길이 = 그 문제에 연결된 사업 수 · 조각을 누르면 그 문제의 단계별 사업 현황으로 이동합니다.</p>
+  <p class="rnote">조각 길이 = 그 문제에 연결된 수록 사업 수(사업↔문제 연결은 AI 자동 판정) · 조각을 누르면 그 문제의 단계별 사업 현황으로 이동합니다.</p>
   <section class="srcs">
     <h2 class="sec">데이터 출처 — 원천 INDEX</h2>
     <ul>
       <li><a href="https://rethenew.com/company" target="_top"><b>기업 지속가능경영보고서</b><span><em data-k="company:기업">252</em>개사</span></a></li>
       <li><a href="https://rethenew.com/public" target="_top"><b>공공기관</b><span><em data-k="public:기관">355</em>곳</span></a></li>
-      <li><a href="https://rethenew.com/csr" target="_top"><b>사회공헌 사례</b><span>9,364건</span></a></li>
+      <li><a href="https://rethenew.com/csr" target="_top"><b>사회공헌 사례</b><span>수록 9,364건</span></a></li>
       <li><a href="https://rethenew.com/climate" target="_top"><b>기후행동 사례</b><span><em data-k="climate:항목">5,793</em>건</span></a></li>
       <li><a href="https://rethenew.com/LOCALMAP" target="_top"><b>지역문제 MAP</b><span><em data-k="map:지역문제">1,321</em>건</span></a></li>
       <li><a href="https://rethenew.com/localmarket" target="_top"><b>농산물 판로</b><span><em data-k="farm:오프라인 판로">1,209</em>곳</span></a></li>
     </ul>
   </section>
-  <p class="note">건수는 공개 데이터에서 자동으로 읽습니다. 장미 차트의 사업 수는 문제별로 센 값입니다(한 사업이 두 문제에 걸리면 둘 다 셈). 참여 곳 수는 사업 주최 기준입니다. 사회공헌 사례는 보도자료(2026년 9월 20일 수집분)·지속가능경영보고서·ALIO 공시를 같은 사업끼리 합친 수입니다.</p>
+  <p class="note">이 페이지의 모든 건수는 리더뉴 INDEX에 수록된 건수(기준일 기준)이며, 실제 전체 규모나 참여 현황을 뜻하지 않습니다. 장미 차트의 사업 수는 문제별로 센 값입니다(한 사업이 두 문제에 걸리면 둘 다 셈). 사업 주최 수는 수록 사업의 주최를 이름 기준으로 센 값입니다. 사업과 문제의 연결, 단계 구분은 AI 자동 판정이므로 사실로 인용할 수 없습니다. 사회공헌 사례는 보도자료·지속가능경영보고서·ALIO 공시를 같은 사업끼리 합친 화면 카드 수입니다.</p>
 
   <div class="cta">
     <p><b>우리 조직의 정보 정정이나 사업 상담이 필요하시면</b> 문의 페이지로 남겨 주십시오.</p>
@@ -197,7 +197,7 @@ footer b{color:var(--g80)}
 
 <footer><div class="wrap">
   <b>리더뉴 지속가능 INDEX</b> · (주)파이브세컨즈<br>
-  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서와 공시 원문 그대로 옮기며, 출처가 확인된 정보만 싣습니다. · v6
+  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서·공시·기사 원문 그대로 옮기는 것을 원칙으로 하며, 기사 인용 전에는 각 INDEX의 원문 링크로 확인해 주십시오. · v7
 </div></footer>
 <script>
 /* ── 아임웹 삽입 연동 · 리덱스 표준 브리지 v1 (climate·map·pr과 같은 방식) ──
@@ -278,7 +278,7 @@ footer b{color:var(--g80)}
       var a0=a+da*.07,a1=a+da*.93,r=rad(p.v),m=a+da/2;
       var q0=pt(r0,a0),q1=pt(r,a0),q2=pt(r,a1),q3=pt(r0,a1);
       defs+='<radialGradient id="g'+k+i+'" gradientUnits="userSpaceOnUse" cx="'+cx+'" cy="'+cy+'" r="'+Math.max(r,r0+1)+'"><stop offset="0" stop-color="'+col(p,95)+'"/><stop offset="'+(r0/r).toFixed(2)+'" stop-color="'+col(p,90)+'"/><stop offset="1" stop-color="'+col(p,72)+'"/></radialGradient>';
-      body+='<a href="'+URL[k]+'?item='+encodeURIComponent(p.id)+'" target="_top"><path class="w" data-t="'+esc(p.n+' · 사업 '+fmt(p.v)+'건')+'" d="M'+q0+'L'+q1+'A'+r+','+r+' 0 0 1 '+q2+'L'+q3+'A'+r0+','+r0+' 0 0 0 '+q0+'Z" fill="url(#g'+k+i+')" stroke="#fff" stroke-width="1"/></a>';
+      body+='<a href="'+URL[k]+'?item='+encodeURIComponent(p.id)+'" target="_top"><path class="w" data-t="'+esc(p.n+' · 수록 사업 '+fmt(p.v)+'건')+'" d="M'+q0+'L'+q1+'A'+r+','+r+' 0 0 1 '+q2+'L'+q3+'A'+r0+','+r0+' 0 0 0 '+q0+'Z" fill="url(#g'+k+i+')" stroke="#fff" stroke-width="1"/></a>';
       var na=nrm(m),deg=na*180/Math.PI,rt=na<Math.PI;
       if(!mob&&r-r0>34){var vp=pt(r-6,m);body+='<text x="'+vp[0]+'" y="'+vp[1]+'" transform="rotate('+(rt?deg-90:deg+90)+' '+vp[0]+' '+vp[1]+')" text-anchor="'+(rt?'end':'start')+'" dominant-baseline="central" font-size="'+(fs-1)+'" font-weight="800" fill="#333" pointer-events="none">'+p.v+'</text>'}
       var lp=pt(Rmax+8,m);
@@ -298,6 +298,7 @@ footer b{color:var(--g80)}
     svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML='<defs>'+defs+'</defs>'+body;
     sec.querySelector('[data-r="n"]').textContent=P.length;
     if(S.hosts)sec.querySelector('[data-r="h"]').textContent=fmt(S.hosts);
+    if(S.asof)sec.querySelector('[data-r="d"]').textContent='('+S.asof+' 기준)';
   }
   function drawAll(){document.querySelectorAll('.rose').forEach(rose);ping()}
   var rt=null; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(drawAll,150)});
