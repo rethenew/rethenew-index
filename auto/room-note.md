@@ -1,9 +1,14 @@
 # index · room-note → main : ✅ 반영
 
-- 브랜치 끝 50fcd4d · 갈라진 곳 03b4c6b · main 03b4c6b
+- 브랜치 끝 452803e · 갈라진 곳 a48c95f · main a48c95f
 - 반영: note/index.html
 - 반영: note/o/00.json
 - 반영: note/o/01.json
+- 반영: note/o/02.json
+- 반영: note/o/03.json
+- 반영: note/o/04.json
+- 반영: note/o/05.json
+- 반영: note/o/06.json
 - 반영: note/o/07.json
 - 반영: note/o/08.json
 - 반영: note/o/09.json
@@ -18,6 +23,15 @@
 - 반영: note/o/18.json
 - 반영: note/o/19.json
 - 반영: note/o/20.json
+- 반영: note/o/21.json
+- 반영: note/o/22.json
+- 반영: note/o/23.json
+- 반영: note/o/24.json
+- 반영: note/o/25.json
+- 반영: note/o/26.json
+- 반영: note/o/27.json
+- 반영: note/o/28.json
+- 반영: note/o/29.json
 - 반영: note/sx.json
 - 검사 note/index.html: 1,475,407바이트 · 스크립트 3개 문법 확인
-- 상태: success · 2026-12-11 19:15 KST · 실행 https://github.com/rethenew/rethenew-index/actions/runs/48761940602
+- 상태: success · 2026-12-12 05:16 KST · 실행 https://github.com/rethenew/rethenew-index/actions/runs/48866939269
