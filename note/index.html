@@ -1082,6 +1082,25 @@ html.rtn .ls2 .lsbox{background:rgba(255,255,255,.78)!important;border:1px solid
 @media(max-width:820px){.xhh{font-size:25px}.xht{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.86);padding:16px}.xhbar{grid-template-columns:minmax(0,110px) minmax(0,1fr) 40px;gap:10px}.xhbig{font-size:32px}.xhsug{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.xhsug>*{flex:none}}
 </style>
 <style>
+/* 2026-12-12 23:16 — 왼쪽 메뉴 늘였다 줄였다 (PC · H1처럼 68px 아이콘 ↔ 펼침) */
+.rtog{display:none}
+@media(min-width:821px){
+.app{transition:grid-template-columns .25s cubic-bezier(.2,.8,.2,1)}
+.rtog{display:flex;align-items:center;gap:12px;height:40px;margin:2px 0 6px;padding:0 0 0 11px;border:0;border-radius:12px;background:none;color:#566583;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.rtog:hover{background:rgba(255,255,255,.8);color:#18264A}
+.rtog svg{flex:none;width:19px;height:19px}
+html.railc .app{grid-template-columns:68px minmax(0,1fr)}
+html.railc aside{padding-left:13px!important;padding-right:13px!important;overflow:hidden}
+html.railc .brand{font-size:0!important;gap:0}
+html.railc .brand .rlogo{font-size:15px}
+html.railc .who,html.railc #acts,html.railc nav.side .grp,html.railc nav.side a.sub,html.railc .sfoot,html.railc .rtog span{display:none!important}
+html.railc nav.side a{font-size:0!important;gap:0;width:42px}
+html.railc nav.side a small{display:none}
+html.railc nav.side a.back{font-size:0!important}
+html.railc nav.side a.back::before{content:'←';font-size:16px;margin-left:2px}
+}
+</style>
+<style>
 .lsrch{display:flex;gap:12px;align-items:center;margin-bottom:14px}.lsrch input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;font:inherit;font-size:15px}.lsrch input:focus{outline:none;border-color:var(--fg)}.lsrch span{color:var(--mute);font-size:13px;white-space:nowrap}
 .lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .lcard{display:flex;flex-direction:column;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;min-width:0}
@@ -2343,10 +2362,16 @@ const RTNON=()=>true;document.documentElement.classList.add('rtn');
 {const r0=render;render=async function(){document.documentElement.classList.toggle('rtn',RTNON());if(MOB.matches&&/^#(note|desk)/.test(location.hash)){location.replace('#list');return}const x=await r0.apply(this,arguments);try{lcSel()}catch(e){}try{mbk()}catch(e){}return x}}
 /* 2026-12-12 왼쪽 메뉴 아이콘 — 리더뉴 대시보드(H1) 형식 */
 const RIC=[[/^←/,''],[/산업군|부처별|시·도별/,'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'],[/^(홈|개요|전체)/,'<path d="M3 11l9-7 9 7v9H3z"/>'],[/^기업$|산업군/,'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/>'],[/공공기관|부처/,'<path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/>'],[/지자체|시·도|시·군|지역 기업|지역사회|지도/,'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>'],[/100대|문제/,'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>'],[/가나다/,'<path d="M4 6h16M4 12h10M4 18h7"/>'],[/사업|연대기|활동|가치/,'<path d="M6 3h9l4 4v14H6zM14 3v5h5"/>'],[/소식/,'<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'],[/영상/,'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>'],[/지표|추이|목표|이슈/,'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],[/함께|기관|해외/,'<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c1-3.5 3.5-5 6-5s5 1.5 6 5M15 15c2.5 0 4.5 1.2 5.5 4"/>'],[/평가|인증|수상/,'<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/>'],[/자료/,'<path d="M3 7h6l2 2h10v10H3z"/>']];
-function railIcons(){document.querySelectorAll('nav.side>a:not(.sub)').forEach(a=>{if(a.querySelector('.ric'))return;const t=(a.firstChild&&a.firstChild.textContent||a.textContent).trim();const m=RIC.find(([r])=>r.test(t));const p=m?m[1]:'<circle cx="12" cy="12" r="2"/>';if(!p)return;a.insertAdjacentHTML('afterbegin','<svg class="ric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>')})}
+function railIcons(){document.querySelectorAll('nav.side>a:not(.sub)').forEach(a=>{if(!a.title)a.title=a.textContent.replace(/\s+/g,' ').trim();if(a.querySelector('.ric'))return;const t=(a.firstChild&&a.firstChild.textContent||a.textContent).trim();const m=RIC.find(([r])=>r.test(t));const p=m?m[1]:'<circle cx="12" cy="12" r="2"/>';if(!p)return;a.insertAdjacentHTML('afterbegin','<svg class="ric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>')})}
 let LCOPEN=false;
 function catFold(){const n=document.querySelector('.lpick:not(.one):not(.mapm)>nav.lcats');if(!n||innerWidth<901)return;n.classList.remove('fold');if(n.scrollHeight<=140)return;const on=n.querySelector('.lcat.on');const deep=on&&on.offsetTop-n.offsetTop>100;if(!LCOPEN&&!deep)n.classList.add('fold');const b=document.createElement('button');b.type='button';b.className='lcfold';b.textContent=(LCOPEN||deep)?'분류 접기 ▲':'분류 모두 보기 ▼';b.onclick=()=>{LCOPEN=!(LCOPEN||!n.classList.contains('fold'));n.classList.toggle('fold',!LCOPEN);b.textContent=LCOPEN?'분류 접기 ▲':'분류 모두 보기 ▼'};n.after(b)}
 {const r1=render;render=async function(){const x=await r1.apply(this,arguments);try{railIcons()}catch(e){}try{catFold()}catch(e){}return x}}
+
+/* 왼쪽 메뉴 접기·펼치기 (PC) */
+{let RC=false;try{RC=localStorage.getItem('ix_railc')==='1'}catch(e){}
+ const set=v=>{RC=v;document.documentElement.classList.toggle('railc',v);try{localStorage.setItem('ix_railc',v?'1':'0')}catch(e){}const b=document.querySelector('.rtog');if(b){b.querySelector('span').textContent=v?'메뉴 펼치기':'메뉴 접기';b.setAttribute('aria-expanded',String(!v));b.title=v?'메뉴 펼치기':'메뉴 접기'}};
+ const bd=document.querySelector('aside .brand');if(bd&&!document.querySelector('.rtog')){bd.insertAdjacentHTML('afterend','<button type="button" class="rtog" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg><span>메뉴 접기</span></button>');document.querySelector('.rtog').addEventListener('click',()=>set(!RC))}
+ set(RC)}
 
 addEventListener('hashchange',()=>{render().then(()=>scrollTo(0,0))});render();
 
