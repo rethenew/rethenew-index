@@ -1869,7 +1869,7 @@ function gStrip(lv,G){const [st,cnt,base]=STG[lv];const k=LSTG-1;const P=k>=0?(P
  <div class="strip" style="grid-template-columns:repeat(${st.length},minmax(0,1fr))">${st.map((n,x)=>`<button type="button" class="cell${(cnt[x]??0)<=3?' thin':''}${k===x?' sel':''}" data-gstg="${x+1}" aria-expanded="${k===x}"><b>${cnt[x]??''}</b><span>${E(n)}</span></button>`).join('')}</div>
  ${k>=0?`<div class="pjpan"><div class="pjph"><b>「${E(st[k])}」 단계 사업 ${P.length}건</b><span class="msg">리더뉴 ${base==='eindex'?'환경문제혁신':'사회문제혁신'} INDEX 수록 기준 · 아래 카드는 이 중 리더뉴 INDEX 기관 페이지가 있는 곳만 보입니다</span><button class="lclr" data-gstg="${LSTG}">닫기 ×</button></div><div class="pjog">${P.map(r=>`<div class="pjo">${r[3]>=0?`<a href="${OH()}${r[3]}"><b>${E(r[0])}</b></a>`:`<b>${E(r[0])}</b>`}<span title="${E(r[1])}">${E(r[1])}</span>${r[4]?`<a class="pjsrc" href="${E(r[4])}" target="_blank" rel="noopener">출처 ↗</a>`:''}</div>`).join('')||'<p class="note">이 단계에 수록된 사업이 아직 없습니다.</p>'}</div></div>`:''}</div>`}
 function pickHead(){const me=DK.st.me;return `<section class="pickhd"><h1>어느 기관의 담당자인가요</h1><p class="lead">기관을 고르면 그 기관의 업무 화면이 열립니다. 업계·지역과의 비교, 신규 검토 과제, 협력·벤치마킹 대상, 보고서 초안을 한 화면에서 봅니다.</p>${me!=null&&IX[me]?`<a class="pickme" href="#desk-${me}">최근에 연 기관 · <b>${E(IX[me][1])}</b> 이어서 열기 →</a>`:''}</section>`}
-function listView(){if(LM==='grp'&&LF==='지자체')LM='sub';
+function listView(){if(LM==='grp'&&LF==='지자체')LF='전체';
  const base=VIS.filter(r=>LF==='전체'||(LF==='공공기관'?PUB(r):LF==='지자체'?r[2]==='L':r[2]==='C'));
  const recent=LSG('ix_recent',[]).filter(i=>IX[i]&&!(IX[i][16]>=0)).slice(0,5);
  const top=(PICK?pickHead():bento(recent))+
@@ -2231,7 +2231,7 @@ document.addEventListener('click',e=>{const gs=e.target.closest('[data-gstg]');i
 const wm=e.target.closest('[data-wm]');if(wm){const el=document.getElementById('wm-'+wm.dataset.wm);if(el){document.querySelectorAll('.wi.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');el.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
  const ls=e.target.closest('[data-ls]');if(ls){LS=ls.dataset.ls;render();return}
  const lv=e.target.closest('[data-lv]');if(lv){LV=lv.dataset.lv;LQC='';const y=scrollY;const pg=!!lv.closest('.pgm');render().then(()=>{scrollTo(0,y);if(pg){const t=$('lpick');t&&t.scrollIntoView({behavior:'smooth',block:'start'})}});return}
- const lm=e.target.closest('[data-lm]');if(lm){e.preventDefault();LM=lm.dataset.lm;LV='';if(!LISTH()){location.hash='list'}else render();return}
+ const lm=e.target.closest('[data-lm]');if(lm){e.preventDefault();LM=lm.dataset.lm;LV='';if(LM==='grp'&&LF==='지자체')LF='전체';if(!LISTH()){location.hash='list'}else render();return}
  const lf=e.target.closest('[data-lf]');if(lf){e.preventDefault();LF=lf.dataset.lf;LV='';if(!LISTH()){location.hash='list'}else render();return}
  const c=e.target.closest('[data-cat]');if(c&&O){CAT=c.dataset.cat;$('main').innerHTML=press(O);fixA();return}
  const j=e.target.closest('[data-jump]');if(j){e.preventDefault();const el=document.getElementById('ar-'+j.dataset.jump);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-20,behavior:'smooth'})}});
