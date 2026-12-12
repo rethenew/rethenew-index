@@ -915,7 +915,7 @@ html.rtn{--bg:var(--rtn-bg);--fg:var(--rtn-ink);--sub:var(--rtn-ink2);--mute:#6B
 html.rtn body{font-family:var(--rtn-font);color:var(--rtn-ink);word-break:keep-all;
   background:radial-gradient(520px 520px at 0 0,rgba(95,208,240,.28),transparent 70%),radial-gradient(560px 560px at 100% 120px,rgba(134,120,230,.22),transparent 70%),radial-gradient(520px 520px at 45% 100%,rgba(126,229,200,.24),transparent 70%),var(--rtn-bg)}
 /* 바깥 틀·머리·카드: 유리 */
-html.rtn aside,html.rtn .dkbox,html.rtn .dkk a,html.rtn .dknb,html.rtn .dkbask,html.rtn .bt,html.rtn .card{background:var(--rtn-glass)!important;-webkit-backdrop-filter:blur(var(--rtn-blur));backdrop-filter:blur(var(--rtn-blur));border:1px solid rgba(255,255,255,.9)!important;box-shadow:var(--rtn-shadow),inset 0 1px 0 rgba(255,255,255,.9)!important}
+html.rtn aside,html.rtn .dkbox,html.rtn .dkk a,html.rtn .dknb,html.rtn .dkbask,html.rtn .bt:not(.bt-a),html.rtn .card{background:var(--rtn-glass)!important;-webkit-backdrop-filter:blur(var(--rtn-blur));backdrop-filter:blur(var(--rtn-blur));border:1px solid rgba(255,255,255,.9)!important;box-shadow:var(--rtn-shadow),inset 0 1px 0 rgba(255,255,255,.9)!important}
 html.rtn .dkbox,html.rtn .card,html.rtn .bt{border-radius:var(--rtn-r)!important}
 html.rtn .dkk a{border-radius:16px!important;transition:transform .25s,box-shadow .25s}
 html.rtn .dkk a:hover,html.rtn .dkbox:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(60,90,170,.16),inset 0 1px 0 rgba(255,255,255,.9)!important}
@@ -927,8 +927,8 @@ html.rtn .pdnl,html.rtn .dkpaper,html.rtn table,html.rtn .dktblw,html.rtn .pdl{b
 html.rtn .pdnl{border:1px solid var(--rtn-line);border-radius:var(--rtn-r-sm);padding:2px 12px}
 html.rtn .pdcard{background:#fff;border-color:var(--rtn-line);border-radius:var(--rtn-r-sm)}
 html.rtn .pdadd,html.rtn .pdempty{background:rgba(255,255,255,.6);border-color:#C9D6EE;border-radius:var(--rtn-r-sm)}
-html.rtn .pds input,html.rtn .dkpq,html.rtn .dktgin,html.rtn input[type=search]{border:1px solid #D3DDEE;border-radius:var(--rtn-r-sm);background:rgba(255,255,255,.85)}
-html.rtn .pds input:focus,html.rtn input[type=search]:focus{outline:none;border-color:var(--rtn-indigo);box-shadow:0 0 0 3px rgba(74,95,208,.14)}
+html.rtn .pds input,html.rtn .dkpq,html.rtn .dktgin,html.rtn .dkwrap input[type=search]{border:1px solid #D3DDEE;border-radius:var(--rtn-r-sm);background:rgba(255,255,255,.85)}
+html.rtn .pds input:focus,html.rtn .dkwrap input[type=search]:focus{outline:none;border-color:var(--rtn-indigo);box-shadow:0 0 0 3px rgba(74,95,208,.14)}
 /* 버튼: 주 = 그러데이션, 보조 = 흰 바탕 + 선 */
 html.rtn .dkbtn,html.rtn .rtn-pri{background:var(--rtn-grad)!important;color:#fff!important;border:0!important;border-radius:var(--rtn-r-sm)!important;box-shadow:0 6px 18px rgba(74,95,208,.30)!important}
 html.rtn .dkbtn.back{background:rgba(255,255,255,.8)!important;color:var(--rtn-ink)!important;border:1px solid var(--rtn-line)!important;box-shadow:none!important}
@@ -971,6 +971,13 @@ html.rtn .rtn-ask input{border:0!important;box-shadow:none!important;background:
  html.rtn nav.side .dknb a.on,html.rtn nav.side>a.on{background:var(--rtn-grad)!important;color:#fff!important;border-color:transparent!important}
  .rtn-ask{padding:6px 6px 6px 10px}.rtn-ask button{padding:0 12px}}
 @media (prefers-reduced-motion:reduce){html.rtn *{transition:none!important}html.rtn .dkk a:hover,html.rtn .dkbox:hover,html.rtn .dkb:hover{transform:none}}
+
+/* 2단계: susindex 목록·기관 페이지 */
+html.rtn .bt-a{background:var(--rtn-grad)!important;border:0!important;color:#fff;box-shadow:0 14px 40px rgba(74,95,208,.28)!important}
+html.rtn .lsort button.on,html.rtn .lseg button.on{background:var(--rtn-grad)!important;border-color:transparent!important;color:#fff!important}
+html.rtn .lsort button,html.rtn .lseg button{border-color:#D3DDEE}
+html.rtn .lsrch,html.rtn .lres,html.rtn .lcats{border-radius:var(--rtn-r)}
+html.rtn .mbk{background:var(--rtn-grad)!important}
 </style><style>
 .lsrch{display:flex;gap:12px;align-items:center;margin-bottom:14px}.lsrch input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;font:inherit;font-size:15px}.lsrch input:focus{outline:none;border-color:var(--fg)}.lsrch span{color:var(--mute);font-size:13px;white-space:nowrap}
 .lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -2219,8 +2226,8 @@ function lcSel(){if(!MOB.matches)return;const n=document.querySelector('nav.lcat
  let h='',g=null,on='';n.querySelectorAll('.lcg,.lcat').forEach(el=>{if(el.classList.contains('lcg')){if(g!==null)h+='</optgroup>';g=el.textContent;h+=`<optgroup label="${E(g)}">`}else{const v=el.dataset.lv,t=el.querySelector('span'),c=el.querySelector('small');if(el.classList.contains('on'))on=v;h+=`<option value="${E(v)}"${el.classList.contains('on')?' selected':''}>${E(t?t.textContent:v)}${c?' ('+c.textContent+')':''}</option>`}});if(g!==null)h+='</optgroup>';
  const w=document.createElement('label');w.className='lcsel';w.innerHTML=`<span>분류</span><select aria-label="분류 고르기">${on?'':'<option value="" selected>분류를 고르세요</option>'}${h}</select>`;n.before(w);
  w.querySelector('select').addEventListener('change',e=>{const v=e.target.value;const bt=[...n.querySelectorAll('.lcat')].find(x=>x.dataset.lv===v);if(bt)bt.click()})}
-/* 2026-12-12 대시보드/05 디자인 기준 — 1단계: NOTE 화면만 */
-const RTNON=()=>/^#(note|desk)/.test(location.hash);
+/* 2026-12-12 대시보드/05 디자인 기준 — 2단계: NOTE + susindex 기관 페이지·목록 전체 */
+const RTNON=()=>true;document.documentElement.classList.add('rtn');
 {const r0=render;render=async function(){document.documentElement.classList.toggle('rtn',RTNON());if(MOB.matches&&/^#(note|desk)/.test(location.hash)){location.replace('#list');return}const x=await r0.apply(this,arguments);try{lcSel()}catch(e){}try{mbk()}catch(e){}return x}}
 addEventListener('hashchange',()=>{render().then(()=>scrollTo(0,0))});render();
 
