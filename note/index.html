@@ -1215,7 +1215,17 @@ html.rtn .lres .lrh .lsort{margin-left:auto}
 .lpgr.lpgb{display:flex;justify-content:center;margin:14px 0 0}
 }
 @media(max-width:820px){.lpgr{display:none!important}}
-</style><style>
+</style>
+
+<style id="rtn28">
+/* #28 고른 항목 모양 (총괄 12/13 — 단장님 ⓐ, 12/14 빌드 원본으로 옮김) · 왼쪽 앱 메뉴(nav.side)는 H1 그대로 */
+.atabs a.on,.chips button.on,.wi.on,.lseg button.on,.lsort button.on,.lcrumb button.on,.acopt.on,.lcat.on,.lcmp.on,.lcards .lcmp.on,.pgtab button.on,.pgp.on,.pgd .pgp.on,.pgleg button.on,.nbme.on,.dktabs button.on,html.rtn .atabs a.on,html.rtn .chips button.on,html.rtn .wi.on,html.rtn .lseg button.on,html.rtn .lsort button.on,html.rtn .lcrumb button.on,html.rtn .acopt.on,html.rtn .lcat.on,html.rtn .lcmp.on,html.rtn .lcards .lcmp.on,html.rtn .pgtab button.on,html.rtn .pgp.on,html.rtn .pgd .pgp.on,html.rtn .pgleg button.on,html.rtn .nbme.on,html.rtn .dktabs button.on{background:rgba(102,151,214,.14)!important;background-image:none!important;color:#2F64B0!important;font-weight:700!important;border-color:transparent!important;box-shadow:none!important;outline:0!important}
+.lpick:not(.one):not(.mapm) .lcat.on,html.rtn .lpick:not(.one):not(.mapm) .lcat.on{background:rgba(102,151,214,.14)!important;color:#2F64B0!important;border-color:transparent!important;box-shadow:none!important}
+.lcat.on b,.lcat.on span{color:#2F64B0!important}
+.lcat.on small,.lpick:not(.one):not(.mapm) .lcat.on small{background:linear-gradient(90deg,#2F64B0,#3683B8,#2B8C84)!important;color:#fff!important;border-radius:999px;padding:1px 8px}
+html.rtn .pgp.on .pgbar i,.pgp.on .pgbar i{background:#2F64B0!important}
+</style>
+<style>
 .lsrch{display:flex;gap:12px;align-items:center;margin-bottom:14px}.lsrch input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;font:inherit;font-size:15px}.lsrch input:focus{outline:none;border-color:var(--fg)}.lsrch span{color:var(--mute);font-size:13px;white-space:nowrap}
 .lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .lcard{display:flex;flex-direction:column;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;min-width:0}
@@ -2510,6 +2520,12 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
  document.querySelector('aside').addEventListener('click',e=>{const b=e.target.closest('.brand');if(b&&innerWidth>820&&!RO){e.preventDefault();set(true)}},true);
  set(RO)}
 
+/* 주소로 열기 (총괄 12/14 — 단장님 ⓐ, 관문 /sustain100 연결): ?view=100&item=<문제 이름>[&side=&area=] → 100대 지속가능문제 보기에서 그 문제 · ?org=<기관 ID·이름> → 기관 페이지 */
+(function(){try{const q=new URLSearchParams(location.search);const h=location.hash;if(h&&h!=='#'&&h!=='#list')return;
+ const og=q.get('org'),it=q.get('item'),vw=q.get('view');
+ if(og){const nm=og.replace(/^[A-Z]:/,'').replace(/\s/g,'');const r=IX.find(r=>r&&String(r[1]).replace(/\s/g,'')===nm);if(r){history.replaceState(null,'','#o-'+r[0]);return}}
+ if(vw==='100'||(it&&PGM[it])){LM='grp';if(it&&PGM[it]){LV=it;const s=PGM[it].split(' · ');PGSIDE=s[0];PGAR=s[1]||''}else{const sd=q.get('side'),ar=q.get('area');if(sd)PGSIDE=sd;if(ar)PGAR=ar}history.replaceState(null,'','#list')}
+}catch(e){}})();
 addEventListener('hashchange',()=>{render().then(()=>scrollTo(0,0))});render();
 
 </script><style>html.nonote .dkbtn,html.nonote .bt-d,html.nonote .zzb,html.nonote .zzo,html.nonote .zzr,html.nonote #trialBar,html.nonote .dktag{display:none!important}</style>
