@@ -428,6 +428,9 @@ footer b{color:var(--rtn-ink)}
       .then(function(x){if(x){PONE[key]=x;return x}return loadFull(k).then(function(D){return D&&(D.P||[]).filter(function(p){return p.id===id})[0]})})}
   function rowLink(r){var id=(r.ids||[])[0]||'',pre=id.split(':')[0],M={csr:'csr',company:'company',public:'public',climate:'climate'};
     return M[pre]?'https://rethenew.com/'+M[pre]+'?item='+encodeURIComponent(id)+(r.o?'&org='+encodeURIComponent(r.o):''):''}
+  /* 12/14 단장님 ⓐ — 「참여 기관 보기」 = susindex 100대 지속가능문제 보기의 그 문제(note ?view=100&item=) · 이름이 다른 문제는 짝 이름, 없으면 같은 영역 */
+  var ORGALIAS={'제복 근무자(소방·경찰·군)':'소방관·경찰관'};
+  function orgsURL(k,name,grp){return 'https://rethenew.com/susindex?view=100&item='+encodeURIComponent(ORGALIAS[name]||name)+'&side='+encodeURIComponent(k==='env'?'환경문제':'사회문제')+'&area='+encodeURIComponent(grp||'')}
   var VMORE={}, VF={};
   function setURL(k,id,push){try{var u=new URL(location.href);if(id){u.searchParams.set('item',id);u.searchParams.set('x',k)}else{u.searchParams.delete('item');u.searchParams.delete('x')}
     if(u.href!==location.href)history[push?'pushState':'replaceState']({k:k,id:id},'',u.href)}catch(e){}}
@@ -446,7 +449,7 @@ footer b{color:var(--rtn-ink)}
       dp.innerHTML='<button type="button" class="back" data-back="1">← '+CEN[k]+' 목록</button>'
         +'<div class="dh"><span class="badge b-'+k+'">'+esc(P.group||sp[2])+'</span><h3>'+esc(P.name||sp[1])+'</h3><p title="리더뉴 INDEX가 모은 사업 수입니다. 많고 적음이 잘하고 못함을 뜻하지 않습니다.">리더뉴 INDEX 수록 사업 <b>'+fmt(sp[3])+'</b>건 · 단계 '+ST.length+'개</p></div>'
         +(sc?'<ul class="sc">'+sc+'</ul>':'')
-        +'<div class="dact"><a class="p" href="'+esc(URL[k]+'?item='+encodeURIComponent(id))+'" target="_top">'+NAME[k]+' 화면에서 보기 →</a><a class="s" href="https://rethenew.com/index-ask?from=sustain100&item='+encodeURIComponent(id)+'" target="_top">이 문제 연결 요청</a><button type="button" class="s cp" data-cp="'+esc(id)+'">링크 복사</button></div>';
+        +'<div class="dact"><a class="p" href="'+esc(orgsURL(k,P.name||sp[1],P.group||sp[2]))+'" target="_top">참여 기관 보기 →</a><a class="s" href="'+esc(URL[k]+'?item='+encodeURIComponent(id))+'" target="_top">'+NAME[k]+' 단계별 사업</a><a class="s" href="https://rethenew.com/index-ask?from=sustain100&item='+encodeURIComponent(id)+'" target="_top">이 문제 연결 요청</a><button type="button" class="s cp" data-cp="'+esc(id)+'">링크 복사</button></div>';
       var CAT=[['all','전체'],['g','지자체'],['c','기업'],['p','기관'],['e','대학'],['n','협단체'],['x','그 밖']];
       var f=VF[id]||'all';
       function keep(r){return f==='all'||(r.k||'x')===f}
