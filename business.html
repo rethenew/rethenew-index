@@ -168,7 +168,8 @@ mark{background:linear-gradient(transparent 55%,rgba(136,212,196,.55) 55%);color
 .sc li b{font-family:var(--rtn-mono);font-size:15px;color:var(--rtn-ink);margin-right:6px}
 .sc a,.src{display:inline-block;max-width:100%;font-size:11.5px;font-weight:600;color:var(--rtn-indigo);background:rgba(136,212,196,.18);border-radius:5px;padding:1px 6px;text-decoration:none;margin-left:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 .stabs{display:flex;gap:4px;flex-wrap:wrap;margin-top:14px}
-/* v10.4 상세에서도 영역(큰 묶음)·그 영역 문제(세부) 보이기 */.ctx{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--rtn-line);border-radius:12px;background:rgba(102,151,214,.04)}.ctx .stabs{margin-top:0}.ctx .cl{font-size:11.5px;color:var(--rtn-ink2);margin:0 0 6px}.ctxp{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.ctxp button{font:inherit;font-size:12.5px;font-weight:500;color:var(--rtn-ink);background:#fff;border:1px solid var(--rtn-line);border-radius:8px;padding:3px 8px;cursor:pointer}.ctxp button em{font-style:normal;font-size:11px;color:var(--rtn-ink2);margin-left:3px}.ctxp button.on{background:rgba(102,151,214,.14);color:#2F64B0;font-weight:700;border-color:transparent}.ctxp button:hover{background:rgba(102,151,214,.07)}
+/* v10.4 상세에서도 영역(큰 묶음)·그 영역 문제(세부) 보이기 */.dst{margin-top:12px;border-top:1px solid var(--rtn-line);padding-top:12px}.dst .cl{font-size:12px;color:var(--rtn-ink2);margin:0 0 6px}.dst .cl small{font-size:11px}.dst ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}.dst button{display:flex;align-items:center;gap:10px;width:100%;font:inherit;text-align:left;background:#fff;border:1px solid var(--rtn-line);border-radius:10px;padding:8px 10px;cursor:pointer}.dst button:hover{background:rgba(102,151,214,.07)}.dst .no{flex:0 0 22px;height:22px;border-radius:50%;background:rgba(102,151,214,.14);color:#2F64B0;font-weight:700;font-size:12px;display:grid;place-items:center}.dst .sn{flex:1;font-size:13.5px;font-weight:600;color:var(--rtn-ink)}.dst .sn small{display:block;font-size:11.5px;font-weight:400;color:var(--rtn-ink2)}.dst b{font-size:12.5px;color:#2F64B0;white-space:nowrap}ol.vc>li.hl{outline:2px solid #6697D6;outline-offset:2px;transition:outline-color .3s}
+.ctx{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--rtn-line);border-radius:12px;background:rgba(102,151,214,.04)}.ctx .stabs{margin-top:0}.ctx .cl{font-size:11.5px;color:var(--rtn-ink2);margin:0 0 6px}.ctxp{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.ctxp button{font:inherit;font-size:12.5px;font-weight:500;color:var(--rtn-ink);background:#fff;border:1px solid var(--rtn-line);border-radius:8px;padding:3px 8px;cursor:pointer}.ctxp button em{font-style:normal;font-size:11px;color:var(--rtn-ink2);margin-left:3px}.ctxp button.on{background:rgba(102,151,214,.14);color:#2F64B0;font-weight:700;border-color:transparent}.ctxp button:hover{background:rgba(102,151,214,.07)}
 .stabs button{font:inherit;font-size:12.5px;font-weight:600;color:var(--rtn-ink2);background:#fff;border:1px solid var(--rtn-line);border-radius:999px;padding:4px 10px;cursor:pointer}
 .stabs button em{font-style:normal;font-family:var(--rtn-mono);font-size:11px;margin-left:4px}
 .stabs button.on{background:rgba(102,151,214,.14);border-color:transparent;color:var(--rtn-indigo);font-weight:700}
@@ -312,7 +313,7 @@ footer b{color:var(--rtn-ink)}
 
 <footer><div class="wrap">
   <b>리더뉴 지속가능 INDEX</b> · (주)파이브세컨즈 · 설계(Designed) by KSAI 한국지속가능혁신원<br>
-  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서·공시·기사 원문 그대로 옮기는 것을 원칙으로 하며, 기사 인용 전에는 각 INDEX의 원문 링크로 확인해 주십시오. · v10.4
+  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서·공시·기사 원문 그대로 옮기는 것을 원칙으로 하며, 기사 인용 전에는 각 INDEX의 원문 링크로 확인해 주십시오. · v10.5
 </div></footer>
 <script>
 /* ── 아임웹 삽입 연동 · 리덱스 표준 브리지 v1 (climate·map·pr과 같은 방식) ──
@@ -386,7 +387,7 @@ footer b{color:var(--rtn-ink)}
     function pt(r,a){return [cx+r*Math.sin(a),cy-r*Math.cos(a)]}
     function nrm(a){return ((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI)}
     function col(p,l){return 'hsl('+Math.round(214-50*p.h)+','+(l<80?48:60)+'%,'+l+'%)'} /* 05 색 묶음: 파랑(214)→청록→민트(164) — 문제 구분용, 값과 무관 */
-    var defs='',body='',a=0,last=null,arcs=[];
+    var defs='',body='',a=0,last=null,arcs=[];var SELG=SELID?((P.filter(function(p){return p.id===SELID})[0]||{}).g||''):'';
     [.25,.5,1].forEach(function(f){body+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rad(max*f)+'" fill="none" stroke="#E7EDF5"/>'});
     P.forEach(function(p,i){
       if(p.g!==last){if(last!==null)arcs[arcs.length-1].a1=a;a+=GAP*da/(i?1:2);arcs.push({g:p.g,a0:a,ps:[]});last=p.g}
@@ -397,17 +398,19 @@ footer b{color:var(--rtn-ink)}
       body+='<a href="'+URL[k]+'?item='+encodeURIComponent(p.id)+'" target="_top" data-id="'+esc(p.id)+'"><path class="w'+(p.id===SELID?' sel':'')+'" data-t="'+esc(p.n+' · 수록 사업 '+fmt(p.v)+'건')+'" d="M'+q0+'L'+q1+'A'+r+','+r+' 0 0 1 '+q2+'L'+q3+'A'+r0+','+r0+' 0 0 0 '+q0+'Z" fill="url(#g'+k+i+')" stroke="#fff" stroke-width="1"/></a>';
       var na=nrm(m),deg=na*180/Math.PI,rt=na<Math.PI;
       if(!mob){      var lp=pt(Rmax+8,m);
-      body+='<text x="'+lp[0]+'" y="'+lp[1]+'" transform="rotate('+(rt?deg-90:deg+90)+' '+lp[0]+' '+lp[1]+')" text-anchor="'+(rt?'start':'end')+'" dominant-baseline="central" font-size="'+fs+'" font-weight="700" fill="#18264A" pointer-events="none">'+esc(mob?p.m:p.s)+(mob?'':'<tspan fill="#2F64B0" font-weight="700" font-size="'+(fs-1.5)+'"> '+p.v+'</tspan>')+'</text>';}
+      var isS=p.id===SELID,inG=SELG&&p.g===SELG,lc=!SELID?'#18264A':isS?'#2F64B0':inG?'#18264A':'#A7B1C4',lf=isS?fs+2:fs;
+      body+='<text x="'+lp[0]+'" y="'+lp[1]+'" transform="rotate('+(rt?deg-90:deg+90)+' '+lp[0]+' '+lp[1]+')" text-anchor="'+(rt?'start':'end')+'" dominant-baseline="central" font-size="'+lf+'" font-weight="'+(isS?800:700)+'" fill="'+lc+'" pointer-events="none"'+(isS?' text-decoration="underline"':'')+'>'+esc(mob?p.m:p.s)+(mob?'':'<tspan fill="'+(SELID&&!inG?'#A7B1C4':'#2F64B0')+'" font-weight="700" font-size="'+(lf-1.5)+'"> '+p.v+'</tspan>')+'</text>';}
       a+=da;
     });
     arcs[arcs.length-1].a1=a;
     arcs.forEach(function(g,j){
       var mid=g.ps[Math.floor(g.ps.length/2)], c='hsl('+Math.round(214-50*mid.h)+',42%,58%)';
       var s0=pt(Rg,g.a0+da*.1),s1=pt(Rg,g.a1-da*.1),big=(g.a1-g.a0)>Math.PI?1:0;
-      body+='<path d="M'+s0+'A'+Rg+','+Rg+' 0 '+big+' 1 '+s1+'" fill="none" stroke="'+c+'" stroke-width="'+(mob?2.5:3.5)+'" stroke-linecap="round"/>';
+      var gOn=SELG&&g.g===SELG,gDim=SELG&&!gOn;if(gOn)c='#2F64B0';else if(gDim)c='#D3DBE8';
+      body+='<path d="M'+s0+'A'+Rg+','+Rg+' 0 '+big+' 1 '+s1+'" fill="none" stroke="'+c+'" stroke-width="'+(gOn?(mob?4.5:6):(mob?2.5:3.5))+'" stroke-linecap="round"/>';
       {var mm=nrm((g.a0+g.a1)/2),bottom=mm>Math.PI/2&&mm<Math.PI*1.5,rr=Rg+(bottom?14:7);
         var e0=pt(rr,bottom?g.a1:g.a0),e1=pt(rr,bottom?g.a0:g.a1);
-        body+='<path id="ga'+k+j+'" d="M'+e0+'A'+rr+','+rr+' 0 '+big+' '+(bottom?0:1)+' '+e1+'" fill="none"/><text font-size="'+(mob?10:fs-.5)+'" font-weight="700" fill="#566583" letter-spacing="'+(mob?0:1)+'"><textPath href="#ga'+k+j+'" startOffset="50%" text-anchor="middle">'+esc(g.g)+'</textPath></text>'}
+        body+='<path id="ga'+k+j+'" d="M'+e0+'A'+rr+','+rr+' 0 '+big+' '+(bottom?0:1)+' '+e1+'" fill="none"/><text font-size="'+(gOn?(mob?11.5:fs+1.5):(mob?10:fs-.5))+'" font-weight="'+(gOn?800:700)+'" fill="'+(gOn?'#2F64B0':gDim?'#A7B1C4':'#566583')+'" letter-spacing="'+(mob?0:1)+'"><textPath href="#ga'+k+j+'" startOffset="50%" text-anchor="middle">'+esc(g.g)+'</textPath></text>'}
     });
     body+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r0-3)+'" fill="#fff"/><text x="'+cx+'" y="'+(cy-6)+'" text-anchor="middle" font-size="'+(mob?9:11.5)+'" fill="#566583">'+CEN[k]+'</text><text x="'+cx+'" y="'+(cy+(mob?10:14))+'" text-anchor="middle" font-size="'+(mob?15:20)+'" font-weight="800" fill="#18264A">'+P.length+'</text>';
     svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML='<defs>'+defs+'</defs>'+body; svg.classList.toggle('has',!!SELID);
@@ -459,6 +462,7 @@ footer b{color:var(--rtn-ink)}
       dp.innerHTML='<button type="button" class="back" data-back="1">← '+CEN[k]+' 목록</button>'+ctx(k,sp)
         +'<div class="dh"><span class="badge b-'+k+'">'+esc(P.group||sp[2])+'</span><h3>'+esc(P.name||sp[1])+'</h3><p title="리더뉴 INDEX가 모은 사업 수입니다. 많고 적음이 잘하고 못함을 뜻하지 않습니다.">리더뉴 INDEX 수록 사업 <b>'+fmt(sp[3])+'</b>건 · 단계 '+ST.length+'개</p></div>'
         +(sc?'<ul class="sc">'+sc+'</ul>':'')
+        +(ST.length?'<div class="dst"><p class="cl">밸류체인 '+ST.length+'단계 · 단계별 수록 사업 <small>(누르면 아래 단계로)</small></p><ol>'+ST.map(function(s,i){return '<li><button type="button" data-st="'+i+'"><span class="no">'+(i+1)+'</span><span class="sn">'+esc(s[0])+(s[1]?'<small>'+esc(s[1])+'</small>':'')+'</span><b>'+RS[i].length+'건</b></button></li>'}).join('')+'</ol></div>':'')
         +'<div class="dact"><a class="p" href="'+esc(orgsURL(k,P.name||sp[1],P.group||sp[2]))+'" target="_top">참여 기관 보기 →</a><a class="s" href="'+esc(URL[k]+'?item='+encodeURIComponent(id))+'" target="_top">'+NAME[k]+' 단계별 사업</a><a class="s" href="https://rethenew.com/index-ask?from=sustain100&item='+encodeURIComponent(id)+'" target="_top">이 문제 연결 요청</a><button type="button" class="s cp" data-cp="'+esc(id)+'">링크 복사</button></div>';
       var CAT=[['all','전체'],['g','지자체'],['c','기업'],['p','기관'],['e','대학'],['n','협단체'],['x','그 밖']];
       var f=VF[id]||VFD||'all';
@@ -485,6 +489,7 @@ footer b{color:var(--rtn-ink)}
       try{navigator.clipboard.writeText(link).then(done,function(){prompt('링크',link)})}catch(x){prompt('링크',link)}return}
     if(b.getAttribute('data-back')){toParent({type:'rtn-pick',k:CUR,id:null});SELID=null;$('vc').hidden=true;setURL(CUR,null,true);rose();plist();ping();return}
     if(b.hasAttribute('data-g')){GSEL[CUR]=b.getAttribute('data-g');if(SELID){SELID=null;$('vc').hidden=true;setURL(CUR,null,true);rose();toParent({type:'rtn-pick',k:CUR,id:null,group:GSEL[CUR]})}plist();ping();return}
+    if(b.hasAttribute('data-st')){var li=document.querySelectorAll('#vc ol.vc>li')[+b.getAttribute('data-st')];if(li){if(EMB){var y=li.getBoundingClientRect().top+(window.scrollY||0);toParent({type:'rtn-scroll',y:y})}else li.scrollIntoView({behavior:'smooth',block:'start'});li.classList.add('hl');setTimeout(function(){li.classList.remove('hl')},1600)}return}
     if(b.getAttribute('data-id'))openP(CUR,b.getAttribute('data-id'))});
   $('rsvg').addEventListener('click',function(e){var a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();openP(CUR,a.getAttribute('data-id'))});
   document.querySelector('.btabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-x');if(k===CUR)return;
