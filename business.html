@@ -359,7 +359,7 @@ footer b{color:var(--rtn-ink)}
     done:'<g>'+BODY+'<path d="M30,38.2 Q35.5,32.7 41,38.2" fill="none" stroke="#1E2F55" stroke-width="3.6" stroke-linecap="round"/><path d="M49.5,38.2 Q55,32.7 60.5,38.2" fill="none" stroke="#1E2F55" stroke-width="3.6" stroke-linecap="round"/></g>',
     empty:'<g>'+BODY+'<rect x="36.4" y="35.8" width="4.2" height="10.4" rx="2.1" fill="#1E2F55"/><rect x="55.9" y="35.8" width="4.2" height="10.4" rx="2.1" fill="#1E2F55"/></g>'};
   function face(k){return '<svg viewBox="-4 -4 108 108" role="img" aria-label="쉼표">'+FACE[k]+'</svg>'}
-  var faceEl=$('face'); faceEl.innerHTML='<img src="assets/comma3d_240.webp" alt="">'; function setFace(k){faceEl.className='sface k-'+k} setFace('base');
+  var faceEl=$('face'); faceEl.innerHTML='<img src="assets/comma3d_240.webp" alt="리뉴">'; function setFace(k){faceEl.className='sface k-'+k} setFace('base');
 
   var qi=$('q'), res=$('res'), scope='all', sel=-1, oShow=8, pShow=6;
   function norm(s){return String(s||'').replace(/\(주\)|㈜|주식회사|\(재\)|\(사\)|재단법인|사단법인|\s/g,'').toLowerCase()}
