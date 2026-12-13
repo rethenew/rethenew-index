@@ -30,8 +30,8 @@ sh('git','fetch','-q','origin','main',BR)
 base=sh('git','merge-base','origin/main',f'origin/{BR}').strip()
 tip=sh('git','rev-parse','--short',f'origin/{BR}').strip()
 log.append(f'- 브랜치 끝 {tip} · 갈라진 곳 {base[:7]} · main {sh("git","rev-parse","--short","origin/main").strip()}')
-room=[l.split('\t') for l in sh('git','diff','--name-status','--no-renames',base,f'origin/{BR}').splitlines() if l]
-mainch={l for l in sh('git','diff','--name-only','--no-renames',base,'origin/main').splitlines() if l}
+room=[l.split('\t') for l in sh('git','-c','core.quotepath=off','diff','--name-status','--no-renames',base,f'origin/{BR}').splitlines() if l]
+mainch={l for l in sh('git','-c','core.quotepath=off','diff','--name-only','--no-renames',base,'origin/main').splitlines() if l}
 take=[]
 for st,p in room:
     if gen(p): log.append(f'- 무시(총괄 도구가 다시 만듦): {p}'); continue
