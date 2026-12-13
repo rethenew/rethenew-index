@@ -6,7 +6,7 @@
 <title>리더뉴 지속가능 INDEX</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-/* 관문 v8.2 (12/13 12:40 · 단장님 ⓐ 「과도하다」 — 3D 유리 쉼표는 검색창 얼굴 한 곳만(움직임 표정), 로고는 평면 쉼표, 첫 칸 큰 그림 뺌) · v8.1 (12:30 3D 그림 반영) · 관문 v8 (12/12 23:55 · 04 #21 2단계 · #22 색 교체): 단장님 「리더뉴 쉼표 캐릭터·색감으로 전체 변경」「검색 기능을 더 명확하게, 결과 화면을 고급스럽게」.
+/* 관문 v8.3 (12/13 13:00 · 단장님 「채팅방에 예) 대신 '지속가능한 사업, 이제 리뉴에게 물어보세요'」「문제·기업·공공기관·단체 이름으로 찾기 삭제」 — 검색창 자리글 교체(휴대폰은 「리뉴에게 물어보세요」), 첫 칸 안내 줄 삭제) · v8.2 (12/13 12:40 · 단장님 ⓐ 「과도하다」 — 3D 유리 쉼표는 검색창 얼굴 한 곳만(움직임 표정), 로고는 평면 쉼표, 첫 칸 큰 그림 뺌) · v8.1 (12:30 3D 그림 반영) · 관문 v8 (12/12 23:55 · 04 #21 2단계 · #22 색 교체): 단장님 「리더뉴 쉼표 캐릭터·색감으로 전체 변경」「검색 기능을 더 명확하게, 결과 화면을 고급스럽게」.
    색 = 대시보드/05 §2(23:52 값), 쉼표 = 쉼표/02 23:50판 SVG 그대로.
    검색: 범위 고르기(전체·문제·기업·공공기관·그 밖 기관) + 결과를 본문 안 패널로(문제 카드: 단계별 수록 사업 · 기관 행: 열 수 있는 INDEX). 숫자는 데이터 그대로 센 값, 계산·순위 없음.
    v7(11/30): 팩트 점검 — 모든 건수 「리더뉴 INDEX 수록·기준일」, AI 판정 고지. v6(10/16): 메인 2 + 원천 6 */
@@ -190,11 +190,10 @@ footer b{color:var(--rtn-ink)}
 
 <section class="hero"><div class="wrap">
   <h1>사회·환경 문제와 대응 사업,<br><em>리더뉴 지속가능 INDEX</em></h1>
-  <p class="sub">문제 · 기업 · 공공기관 · 단체 이름으로 찾기</p>
   <form class="sbox" id="sform" role="search" autocomplete="off">
     <div class="srow">
       <span class="sface" id="face" aria-hidden="true"></span>
-      <input id="q" type="search" placeholder="예) 돌봄, 폐플라스틱, 한국전력공사" aria-label="검색어" aria-controls="res">
+      <input id="q" type="search" placeholder="지속가능한 사업, 이제 리뉴에게 물어보세요" aria-label="검색어" aria-controls="res">
       <button class="sgo" type="submit">검색</button>
     </div>
     <div class="scope" id="scope" role="tablist" aria-label="검색 범위">
@@ -241,7 +240,7 @@ footer b{color:var(--rtn-ink)}
 
 <footer><div class="wrap">
   <b>리더뉴 지속가능 INDEX</b> · (주)파이브세컨즈 · 설계(Designed) by KSAI 한국지속가능혁신원<br>
-  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서·공시·기사 원문 그대로 옮기는 것을 원칙으로 하며, 기사 인용 전에는 각 INDEX의 원문 링크로 확인해 주십시오. · v8.2
+  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서·공시·기사 원문 그대로 옮기는 것을 원칙으로 하며, 기사 인용 전에는 각 INDEX의 원문 링크로 확인해 주십시오. · v8.3
 </div></footer>
 <script>
 /* ── 아임웹 삽입 연동 · 리덱스 표준 브리지 v1 (climate·map·pr과 같은 방식) ──
@@ -359,6 +358,7 @@ footer b{color:var(--rtn-ink)}
     done:'<g>'+BODY+'<path d="M30,38.2 Q35.5,32.7 41,38.2" fill="none" stroke="#1E2F55" stroke-width="3.6" stroke-linecap="round"/><path d="M49.5,38.2 Q55,32.7 60.5,38.2" fill="none" stroke="#1E2F55" stroke-width="3.6" stroke-linecap="round"/></g>',
     empty:'<g>'+BODY+'<rect x="36.4" y="35.8" width="4.2" height="10.4" rx="2.1" fill="#1E2F55"/><rect x="55.9" y="35.8" width="4.2" height="10.4" rx="2.1" fill="#1E2F55"/></g>'};
   function face(k){return '<svg viewBox="-4 -4 108 108" role="img" aria-label="쉼표">'+FACE[k]+'</svg>'}
+  if(innerWidth<560)$('q').placeholder='리뉴에게 물어보세요';
   var faceEl=$('face'); faceEl.innerHTML='<img src="assets/comma3d_240.webp" alt="리뉴">'; function setFace(k){faceEl.className='sface k-'+k} setFace('base');
 
   var qi=$('q'), res=$('res'), scope='all', sel=-1, oShow=8, pShow=6;
