@@ -1225,7 +1225,9 @@ html.rtn .lres .lrh .lsort{margin-left:auto}
 .lcat.on small,.lpick:not(.one):not(.mapm) .lcat.on small{background:linear-gradient(90deg,#2F64B0,#3683B8,#2B8C84)!important;color:#fff!important;border-radius:999px;padding:1px 8px}
 html.rtn .pgp.on .pgbar i,.pgp.on .pgbar i{background:#2F64B0!important}
 
-/* 12/14 100대 판 합침 */.pgb{position:relative;margin:6px 0 4px;min-height:480px;border-radius:14px}.pgbw{position:absolute;z-index:2;display:none}.pgbw iframe{display:block;width:100%;border:0;background:transparent}.pgbx{margin:2px 0 14px}
+/* 12/14 100대 판 합침 */.pgbd{position:relative;margin:6px 0 4px;min-height:480px;border:0;padding:0;background:none}.pgbw{position:absolute;z-index:2;display:none}.pgbw iframe{display:block;width:100%;border:0;background:transparent}.pgbx{margin:2px 0 14px}
+
+/* 12/14 #30 검색창 리뉴 3D 얼굴 */.lsbox img.cm3d{width:36px;height:36px;flex:0 0 36px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(47,100,176,.18))}
 </style>
 <style>
 .lsrch{display:flex;gap:12px;align-items:center;margin-bottom:14px}.lsrch input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;font:inherit;font-size:15px}.lsrch input:focus{outline:none;border-color:var(--fg)}.lsrch span{color:var(--mute);font-size:13px;white-space:nowrap}
@@ -2110,7 +2112,7 @@ function listView(){
  const recent=LSG('ix_recent',[]).filter(i=>IX[i]&&!(IX[i][16]>=0)).slice(0,5);
  const HOME=LF==='전체'&&LM==='sub'&&!LQC;const MLAB={sub:LF==='지자체'?'시·도별':LF==='기업'?'산업군별':LF==='공공기관'?'부처별':'산업군 · 부처별 · 시·도별',grp:'100대 지속가능문제별',abc:'가나다순',map:'지도로'}[LM]||'';
  const top=(PICK?pickHead():HOME?bento(recent):`<div class="lhd"><h1>${LF==='전체'?'전체 기관':LF} <small>${base.length}곳</small></h1><p>${MLAB}로 보는 중 · 왼쪽 메뉴에서 바꿀 수 있습니다</p></div>`)+
- `<div class="ls2"><div class="lsbox"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label for="lq" class="sr">기관 찾기</label><input id="lq" type="search" placeholder="기관명 · 지역명 · 사회·환경 문제 · 사업명 · 업종 · 초성" value="${E(LQC)}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="lac"><kbd>/</kbd></div><div id="lac" class="lac" role="listbox" hidden></div></div>`+(HOME&&!PICK?homeTiles():'')+
+ `<div class="ls2"><div class="lsbox"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label for="lq" class="sr">기관 찾기</label><input id="lq" type="search" placeholder="${innerWidth<560?'리뉴에게 물어보세요':'지속가능한 사업, 이제 리뉴에게 물어보세요'}" title="기관명 · 지역명 · 사회·환경 문제 · 사업명 · 업종 · 초성" value="${E(LQC)}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="lac"><kbd>/</kbd></div><div id="lac" class="lac" role="listbox" hidden></div></div>`+(HOME&&!PICK?homeTiles():'')+
  
  `<div class="lseg">${[['전체',VIS.length],['기업',NC],['공공기관',NP],['지자체',NL]].map(([k,n])=>`<button data-lf="${k}" class="${LF===k?'on':''}">${k} <small>${n}</small></button>`).join('')}<span class="lsep"></span>${[['sub',LF==='지자체'?'시·도로':'산업군 · 부처별 · 시·도로'],...(LF==='지자체'?[['map','지도로'],['grp','100대 지속가능문제로']]:[['grp','100대 지속가능문제로']]),['abc','가나다로']].map(([k,l])=>`<button data-lm="${k}" class="sm ${LM===k?'on':''}">${l}</button>`).join('')}</div>`;
  if(LM==='map'&&LF!=='지자체')LM='sub';const MAPM=LM==='map';if(MAPM){LM='sub';if(!GEO)geoLoad().then(()=>{if(LISTH())render()})}
@@ -2179,7 +2181,7 @@ function pgMap(C){if(LV&&PGM[LV])PGSIDE=PGM[LV].split(' · ')[0];const segs=pgSe
  <div class="pgd"><p class="pge">${PGSIDE} · 영역 ${String(k).padStart(2,'0')}</p><h2>${E(PGAR)}</h2><p class="pgds">${ps.length}개 문제 · 참여 기관 ${tot}곳 · 막대는 참여 기관 수</p>
  <ul>${ps.map(([n,c])=>`<li><button class="pgp${n===LV?' on':''}" data-lv="${E(n)}" ${c?'':'disabled'}><span class="pgn">${E(n)}</span><span class="pgbar"><i style="width:${Math.max(c?4:0,Math.round(c/mx*100))}%"></i></span><b>${c}곳</b></button></li>`).join('')}</ul><p class="pgnx">문제를 누르면 아래에 참여 기관 카드가 나옵니다 ↓</p></div></div></div>`}
 /* 12/14 단장님 — 100대 지속가능문제 보기 = 관문(business.html) 판을 이 화면에 합침 · 판 하나(원본 business.html ?embed=1) · 아래 참여 기관 카드는 판에서 고른 문제를 따라감 */
-function pgBoard(C){pgMap(C);return `<div class="pgb" id="pgbH" aria-label="리더뉴 100대 지속가능문제 판"></div><p class="pgnx pgbx">판에서 문제를 고르면 아래에 그 문제의 참여 기관 카드가 나옵니다 ↓</p>`}
+function pgBoard(C){pgMap(C);return `<div class="pgbd" id="pgbH" aria-label="리더뉴 100대 지속가능문제 판"></div><p class="pgnx pgbx">판에서 문제를 고르면 아래에 그 문제의 참여 기관 카드가 나옵니다 ↓</p>`}
 const PGA={'제복 근무자(소방·경찰·군)':'소방관·경찰관'},PGB=Object.fromEntries(Object.entries(PGA).map(([a,b])=>[b,a]));
 let PGW=null,PGF=null,PGH=0,BPICK=null,PGQ=0;
 function pgX(){return PGSIDE==='환경문제'?'env':'issue'}
@@ -2195,6 +2197,7 @@ function pgSync(){const h=document.getElementById('pgbH');
  PGQ=0;pgPlace()}
 addEventListener('message',e=>{if(!PGF||e.source!==PGF.contentWindow)return;const d=e.data||{};
  if(d.type==='rtn-height'){const v=Number(d.height)||0;if(v>200&&Math.abs(v-PGH)>4){PGH=v;pgPlace();try{window.__pingHeight&&window.__pingHeight()}catch(x){}}return}
+ if(d.type==='rtn-scroll'){const r=PGF.getBoundingClientRect();const t=Math.max(0,r.top+scrollY+(Number(d.y)||0)-80);scrollTo({top:t,behavior:'smooth'});if(parent!==window)try{parent.postMessage({type:'rtn-scroll',top:t,y:t},'*')}catch(x){}return}
  if(d.type==='rtn-pick'){const side=d.k==='env'?'환경문제':'사회문제';let nv=LV;
   if(d.id){const nm=PGA[d.name]||d.name;if(PGM[nm]){nv=nm;const s=PGM[nm].split(' · ');PGSIDE=s[0];PGAR=s[1]||''}else{PGSIDE=side;PGAR=d.group||'';nv=''}}
   else if(d.group){PGSIDE=side;PGAR=d.group;nv=''}else if(PGSIDE!==side){PGSIDE=side;PGAR='';nv=''}else return;
@@ -2519,7 +2522,7 @@ function catSel(){const n=document.querySelector('.lpick:not(.one):not(.mapm)>na
 let LCOPEN=false;
 function catFold(){const n=document.querySelector('.lpick:not(.one):not(.mapm)>nav.lcats');if(!n||innerWidth<901)return;n.classList.remove('fold');if(n.scrollHeight<=140)return;const on=n.querySelector('.lcat.on');const deep=on&&on.offsetTop-n.offsetTop>100;if(!LCOPEN&&!deep)n.classList.add('fold');const b=document.createElement('button');b.type='button';b.className='lcfold';b.textContent=(LCOPEN||deep)?'분류 접기 ▲':'분류 모두 보기 ▼';b.onclick=()=>{LCOPEN=!(LCOPEN||!n.classList.contains('fold'));n.classList.toggle('fold',!LCOPEN);b.textContent=LCOPEN?'분류 접기 ▲':'분류 모두 보기 ▼'};n.after(b)}
 const CMEYE='<svg class="cmeye" viewBox="-4 -4 108 108" aria-hidden="true"><defs><linearGradient id=\"rtnGe\" x1=\".1\" y1=\"0\" x2=\".6\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6697D6\"/><stop offset=\".55\" stop-color=\"#6EADCF\"/><stop offset=\"1\" stop-color=\"#88D4C4\"/></linearGradient></defs><g class="rtn-base"><path d=\"M82,42 C82,61 73,76 52,84 C56,80 57,77 55.6,73.5 A32,32 0 1 1 82,42 Z\" fill=\"url(#rtnGe)\"/><rect class=\"rtn-eye\" x=\"33.40\" y=\"30.80\" width=\"4.2\" height=\"10.4\" rx=\"2.1\" fill=\"#1E2F55\"/><rect class=\"rtn-eye\" x=\"52.90\" y=\"30.80\" width=\"4.2\" height=\"10.4\" rx=\"2.1\" fill=\"#1E2F55\"/></g></svg>';
-function headSkin(){const m=document.getElementById('main');if(m&&!m.querySelector('.ihead'))m.insertAdjacentHTML('afterbegin','<header class="ihead"><span class="t">리더뉴 INDEX</span><span class="itag">공개 · 기업·기관·지자체</span><span class="asof">매일 새벽 5시 갱신</span></header>');const b=document.querySelector('.ls2 .lsbox');if(b&&!b.querySelector('.cmeye')){const g=b.querySelector('svg');if(g)g.outerHTML=CMEYE}}
+function headSkin(){const m=document.getElementById('main');if(m&&!m.querySelector('.ihead'))m.insertAdjacentHTML('afterbegin','<header class="ihead"><span class="t">리더뉴 INDEX</span><span class="itag">공개 · 기업·기관·지자체</span><span class="asof">매일 새벽 5시 갱신</span></header>');const b=document.querySelector('.ls2 .lsbox');if(b&&!b.querySelector('.cmeye')){const g=b.querySelector('svg');if(g)g.outerHTML='<img class="cmeye cm3d" src="../assets/comma3d_240.webp" alt="" aria-hidden="true" width="36" height="36">'}}
 
 /* 12/13 13:54 — 기관 카드 작게 + 12곳씩 화살표로 넘기기 (PC) */
 let LPGN=0,LPGK='';
