@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/fonts/freesentation.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-/* 관문 v9.5 (12/13 15:30 · 단장님 휴대폰 화면 — 검색 범위·예시 칩이 두 줄로 꺾임 → 휴대폰에서 한 줄 옆으로 밀기) · v9.4 (12/13 14:35 · 단장님 「세로 스크롤 너무 지저분하다」 — 단계 칸 안 스크롤 없앰, 5건씩 ‹ 1/n › 넘기기(휴대폰 3건), 오른쪽 규모 칸 글자·출처가 칸 밖으로 넘치던 것 줄바꿈) · v9.3 (12/13 14:25 · 단장님 「밸류체인 위에 어디가 많고 적은지 한눈에」「세로로 길게 내려와 불편, 1번 왼쪽에 지자체·기업·기관·대학·협단체 선택지」 — 밸류체인 위 단계별 수록 막대(0건은 빗금), 왼쪽 주최 구분 세로 선택(문제별 건수), 단계 칸 사업 목록은 칸 안에서 넘겨 보기) · v9.2 (12/13 14:10 · 단장님 「이런 UI/UX 체크가 필요하다」 — 검색 범위 고른 표시를 #28 모양으로, 예시 칩은 그 문제를 바로 열기, 검색 결과가 문제 1건이면 Enter로 바로 열기, 결과 카드 1개면 폭 전체, 머리 건수 중복 삭제) · v9.1 (12/13 14:00 · 단장님 「숫자가 안 보여」「클릭하면 원래 나오는 밸류체인이 반드시, 1~5 버튼이 아니라 전체가 다 보여야」 — 조각 안 숫자 삭제(바깥 이름 옆 숫자만, 진하게), 상세 아래 밸류체인 전 단계를 한 줄로: 단계·부제·수록 수 막대·필요·사업 4건+더 보기) · v9 (12/13 13:50 · 단장님 「누르면 다른 페이지로 가고, 완성도가 없다」 — 문제 보드: 사회·환경 탭 하나의 큰 차트 + 오른쪽 칸(영역별 목록 → 누르면 같은 화면 안 상세: 규모·단계·단계별 사업·연결 요청), 검색 결과 문제도 같은 칸에서 열림, 안내문 줄임) · v8.4 (12/13 13:15 · 단장님 「폰트 일괄 반영」 — 프리젠테이션 9굵기를 assets/fonts/에 두고 불러옴, 나눔고딕은 대체 글꼴로만) · v8.3 (12/13 13:00 · 단장님 「채팅방에 예) 대신 '지속가능한 사업, 이제 리뉴에게 물어보세요'」「문제·기업·공공기관·단체 이름으로 찾기 삭제」 — 검색창 자리글 교체(휴대폰은 「리뉴에게 물어보세요」), 첫 칸 안내 줄 삭제) · v8.2 (12/13 12:40 · 단장님 ⓐ 「과도하다」 — 3D 유리 쉼표는 검색창 얼굴 한 곳만(움직임 표정), 로고는 평면 쉼표, 첫 칸 큰 그림 뺌) · v8.1 (12:30 3D 그림 반영) · 관문 v8 (12/12 23:55 · 04 #21 2단계 · #22 색 교체): 단장님 「리더뉴 쉼표 캐릭터·색감으로 전체 변경」「검색 기능을 더 명확하게, 결과 화면을 고급스럽게」.
+/* 관문 v10 (12/13 17:50 · 단장님 「다 정리해서 반영」 — 공통 머리 줄(assets/rtn-header.js), 첫 문장 = 할 일, 문제를 열면 주소 ?item=·뒤로 가기·링크 복사, 휴대폰 차트는 글자 없이 작게(고르기는 목록), AI·출처 꼬리표 조용하게·한 칸 한 번, 수록 건수 뜻 풀이, 문제별 작은 파일 data/p/) · v9.5 (12/13 15:30 · 단장님 휴대폰 화면 — 검색 범위·예시 칩이 두 줄로 꺾임 → 휴대폰에서 한 줄 옆으로 밀기) · v9.4 (12/13 14:35 · 단장님 「세로 스크롤 너무 지저분하다」 — 단계 칸 안 스크롤 없앰, 5건씩 ‹ 1/n › 넘기기(휴대폰 3건), 오른쪽 규모 칸 글자·출처가 칸 밖으로 넘치던 것 줄바꿈) · v9.3 (12/13 14:25 · 단장님 「밸류체인 위에 어디가 많고 적은지 한눈에」「세로로 길게 내려와 불편, 1번 왼쪽에 지자체·기업·기관·대학·협단체 선택지」 — 밸류체인 위 단계별 수록 막대(0건은 빗금), 왼쪽 주최 구분 세로 선택(문제별 건수), 단계 칸 사업 목록은 칸 안에서 넘겨 보기) · v9.2 (12/13 14:10 · 단장님 「이런 UI/UX 체크가 필요하다」 — 검색 범위 고른 표시를 #28 모양으로, 예시 칩은 그 문제를 바로 열기, 검색 결과가 문제 1건이면 Enter로 바로 열기, 결과 카드 1개면 폭 전체, 머리 건수 중복 삭제) · v9.1 (12/13 14:00 · 단장님 「숫자가 안 보여」「클릭하면 원래 나오는 밸류체인이 반드시, 1~5 버튼이 아니라 전체가 다 보여야」 — 조각 안 숫자 삭제(바깥 이름 옆 숫자만, 진하게), 상세 아래 밸류체인 전 단계를 한 줄로: 단계·부제·수록 수 막대·필요·사업 4건+더 보기) · v9 (12/13 13:50 · 단장님 「누르면 다른 페이지로 가고, 완성도가 없다」 — 문제 보드: 사회·환경 탭 하나의 큰 차트 + 오른쪽 칸(영역별 목록 → 누르면 같은 화면 안 상세: 규모·단계·단계별 사업·연결 요청), 검색 결과 문제도 같은 칸에서 열림, 안내문 줄임) · v8.4 (12/13 13:15 · 단장님 「폰트 일괄 반영」 — 프리젠테이션 9굵기를 assets/fonts/에 두고 불러옴, 나눔고딕은 대체 글꼴로만) · v8.3 (12/13 13:00 · 단장님 「채팅방에 예) 대신 '지속가능한 사업, 이제 리뉴에게 물어보세요'」「문제·기업·공공기관·단체 이름으로 찾기 삭제」 — 검색창 자리글 교체(휴대폰은 「리뉴에게 물어보세요」), 첫 칸 안내 줄 삭제) · v8.2 (12/13 12:40 · 단장님 ⓐ 「과도하다」 — 3D 유리 쉼표는 검색창 얼굴 한 곳만(움직임 표정), 로고는 평면 쉼표, 첫 칸 큰 그림 뺌) · v8.1 (12:30 3D 그림 반영) · 관문 v8 (12/12 23:55 · 04 #21 2단계 · #22 색 교체): 단장님 「리더뉴 쉼표 캐릭터·색감으로 전체 변경」「검색 기능을 더 명확하게, 결과 화면을 고급스럽게」.
    색 = 대시보드/05 §2(23:52 값), 쉼표 = 쉼표/02 23:50판 SVG 그대로.
    검색: 범위 고르기(전체·문제·기업·공공기관·그 밖 기관) + 결과를 본문 안 패널로(문제 카드: 단계별 수록 사업 · 기관 행: 열 수 있는 INDEX). 숫자는 데이터 그대로 센 값, 계산·순위 없음.
    v7(11/30): 팩트 점검 — 모든 건수 「리더뉴 INDEX 수록·기준일」, AI 판정 고지. v6(10/16): 메인 2 + 원천 6 */
@@ -118,7 +118,7 @@ mark{background:linear-gradient(transparent 55%,rgba(136,212,196,.55) 55%);color
 .stg .v{text-align:right;font-family:var(--rtn-mono);font-size:12px;color:var(--rtn-ink)}
 .stg li.hit .nm{font-weight:600}
 .pc .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
-.ai{font-family:var(--rtn-mono);font-size:11px;font-weight:600;color:var(--rtn-indigo);background:rgba(102,151,214,.12);border-radius:5px;padding:2px 7px}
+.ai{font-size:11.5px;font-weight:600;color:var(--rtn-ink2);background:rgba(102,151,214,.10);border-radius:6px;padding:2px 8px;white-space:nowrap}
 .go{font-size:13.5px;font-weight:600;color:var(--rtn-indigo);white-space:nowrap}
 
 .oc{display:flex;gap:12px;align-items:flex-start;padding:12px 10px;border-radius:12px;text-decoration:none;border:1px solid transparent}
@@ -166,7 +166,7 @@ mark{background:linear-gradient(transparent 55%,rgba(136,212,196,.55) 55%);color
 .sc{list-style:none;display:grid;gap:6px;margin-top:12px}
 .sc li{font-size:13px;color:var(--rtn-ink2);background:#fff;border:1px solid var(--rtn-line);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere;min-width:0}
 .sc li b{font-family:var(--rtn-mono);font-size:15px;color:var(--rtn-ink);margin-right:6px}
-.sc a,.src{display:inline-block;max-width:100%;font-family:var(--rtn-mono);font-size:11px;font-weight:600;color:var(--rtn-indigo);background:rgba(136,212,196,.18);border-radius:5px;padding:1px 6px;text-decoration:none;margin-left:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.sc a,.src{display:inline-block;max-width:100%;font-size:11.5px;font-weight:600;color:var(--rtn-indigo);background:rgba(136,212,196,.18);border-radius:5px;padding:1px 6px;text-decoration:none;margin-left:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 .stabs{display:flex;gap:4px;flex-wrap:wrap;margin-top:14px}
 .stabs button{font:inherit;font-size:12.5px;font-weight:600;color:var(--rtn-ink2);background:#fff;border:1px solid var(--rtn-line);border-radius:999px;padding:4px 10px;cursor:pointer}
 .stabs button em{font-style:normal;font-family:var(--rtn-mono);font-size:11px;margin-left:4px}
@@ -215,7 +215,7 @@ mark{background:linear-gradient(transparent 55%,rgba(136,212,196,.55) 55%);color
   .flow{grid-template-columns:repeat(var(--n,5),minmax(0,1fr))}.flow>div{height:122px}.flow .fn{font-size:11px}.flow .fv{font-size:12px}}
 .dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .dact a{font-size:13.5px;font-weight:600;text-decoration:none;border-radius:10px;padding:8px 12px}
-.dact a.p{color:#fff;background:var(--rtn-grad)}.dact a.s{color:var(--rtn-indigo);background:#fff;border:1px solid var(--rtn-line)}
+.dact a.p{color:#fff;background:var(--rtn-grad)}.dact .s{font:inherit;font-size:13.5px;font-weight:600;color:var(--rtn-indigo);background:#fff;border:1px solid var(--rtn-line);border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none}
 .tip{position:fixed;pointer-events:none;background:var(--rtn-ink);color:#fff;font-size:12.5px;padding:6px 9px;border-radius:8px;z-index:20;white-space:nowrap}
 
 /* 원천 INDEX */
@@ -251,9 +251,7 @@ footer b{color:var(--rtn-ink)}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div class="topin">
-  <div class="logo"><svg viewBox="-4 -4 108 108" aria-hidden="true"><use href="#cm"/></svg>리더뉴 지속가능 <span>INDEX</span></div>
-</div></div></header>
+<script src="assets/rtn-header.js" data-page="sustain100" data-from="business"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="rtnG" x1=".1" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#6697D6"/><stop offset=".55" stop-color="#6EADCF"/><stop offset="1" stop-color="#88D4C4"/></linearGradient>
@@ -261,7 +259,7 @@ footer b{color:var(--rtn-ink)}
 </defs></svg>
 
 <section class="hero"><div class="wrap">
-  <h1>사회·환경 문제와 대응 사업,<br><em>리더뉴 지속가능 INDEX</em></h1>
+  <h1>우리 지역·우리 문제에 맞는<br><em>사업과 실행 파트너 찾기</em></h1>
   <form class="sbox" id="sform" role="search" autocomplete="off">
     <div class="srow">
       <span class="sface" id="face" aria-hidden="true"></span>
@@ -285,7 +283,7 @@ footer b{color:var(--rtn-ink)}
     </div>
     <div class="bgrid">
       <div><div class="rbox"><svg id="rsvg" aria-label="문제별 수록 사업 장미 차트"></svg></div>
-      <p class="rnote"><span>조각 길이 = 문제별 수록 사업 수</span><span class="ai">사업↔문제 연결 · 리더뉴 분석(AI 판정)</span></p></div>
+      <p class="rnote"><span>조각 길이 = 리더뉴가 모은 문제별 사업 수</span></p></div>
       <aside class="dp" id="dp" aria-live="polite"></aside>
     </div>
     <div class="vcw" id="vc" hidden></div>
@@ -373,9 +371,9 @@ footer b{color:var(--rtn-ink)}
   var CUR='issue', SELID=null, DATA={}, DSTG={};
   function rose(){
     var k=CUR, S=SUM&&SUM[k], svg=$('rsvg'); if(!S)return;
-    var box=svg.parentNode.clientWidth||500, mob=box<460;
+    var box=svg.parentNode.clientWidth||500, mob=box<460; svg.style.maxWidth=mob?'300px':''; svg.style.margin=mob?'0 auto':'';
     var W=box, H=W, cx=W/2, cy=H/2;
-    var fs=mob?8.6:Math.max(10,Math.min(12.5,W/46)), lw=fs*(mob?5.8:7.6);
+    var fs=mob?8.6:Math.max(10,Math.min(12.5,W/46)), lw=mob?0:fs*7.6;
     var R=W/2-(mob?4:14), Rg=R-6, Rmax=Rg-lw-14, r0=Rmax*.14;
     var P=S.P.map(function(p,i){return {id:p[0],n:p[1],g:p[2],v:p[3],s:p[7]||p[1],m:p[8]||p[7]||p[1],h:i/Math.max(1,S.P.length-1)}});
     var G=(S.G||[]).filter(function(g){return P.some(function(p){return p.g===g})});
@@ -395,8 +393,8 @@ footer b{color:var(--rtn-ink)}
       defs+='<radialGradient id="g'+k+i+'" gradientUnits="userSpaceOnUse" cx="'+cx+'" cy="'+cy+'" r="'+Math.max(r,r0+1)+'"><stop offset="0" stop-color="'+col(p,95)+'"/><stop offset="'+(r0/r).toFixed(2)+'" stop-color="'+col(p,90)+'"/><stop offset="1" stop-color="'+col(p,72)+'"/></radialGradient>';
       body+='<a href="'+URL[k]+'?item='+encodeURIComponent(p.id)+'" target="_top" data-id="'+esc(p.id)+'"><path class="w'+(p.id===SELID?' sel':'')+'" data-t="'+esc(p.n+' · 수록 사업 '+fmt(p.v)+'건')+'" d="M'+q0+'L'+q1+'A'+r+','+r+' 0 0 1 '+q2+'L'+q3+'A'+r0+','+r0+' 0 0 0 '+q0+'Z" fill="url(#g'+k+i+')" stroke="#fff" stroke-width="1"/></a>';
       var na=nrm(m),deg=na*180/Math.PI,rt=na<Math.PI;
-      var lp=pt(Rmax+8,m);
-      body+='<text x="'+lp[0]+'" y="'+lp[1]+'" transform="rotate('+(rt?deg-90:deg+90)+' '+lp[0]+' '+lp[1]+')" text-anchor="'+(rt?'start':'end')+'" dominant-baseline="central" font-size="'+fs+'" font-weight="700" fill="#18264A" pointer-events="none">'+esc(mob?p.m:p.s)+(mob?'':'<tspan fill="#2F64B0" font-weight="700" font-size="'+(fs-1.5)+'"> '+p.v+'</tspan>')+'</text>';
+      if(!mob){      var lp=pt(Rmax+8,m);
+      body+='<text x="'+lp[0]+'" y="'+lp[1]+'" transform="rotate('+(rt?deg-90:deg+90)+' '+lp[0]+' '+lp[1]+')" text-anchor="'+(rt?'start':'end')+'" dominant-baseline="central" font-size="'+fs+'" font-weight="700" fill="#18264A" pointer-events="none">'+esc(mob?p.m:p.s)+(mob?'':'<tspan fill="#2F64B0" font-weight="700" font-size="'+(fs-1.5)+'"> '+p.v+'</tspan>')+'</text>';}
       a+=da;
     });
     arcs[arcs.length-1].a1=a;
@@ -422,27 +420,33 @@ footer b{color:var(--rtn-ink)}
     $('dp').innerHTML='<div class="stabs" style="margin-top:0">'+GS.map(function(x){return '<button type="button" data-g="'+esc(x)+'"'+(x===g?' class="on"':'')+'>'+esc(x)+'<em>'+by[x].length+'</em></button>'}).join('')+'</div>'
       +'<div class="dl" style="margin-top:12px">'+by[g].map(function(p){return '<button type="button" data-id="'+esc(p[0])+'">'+esc(p[7]||p[1])+'<span>수록 사업 '+fmt(p[3])+'</span></button>'}).join('')+'</div>'}
   /* 오른쪽 칸 ② 문제 상세 — 다른 페이지로 넘어가지 않고 여기서 */
-  function loadD(k){if(DATA[k])return Promise.resolve(DATA[k]);
+  var PONE={};
+  function loadFull(k){if(DATA[k])return Promise.resolve(DATA[k]);
     return fetch('data/'+k+'.json').then(function(r){return r.ok?r.json():null}).then(function(d){DATA[k]=d&&(d.D||d);return DATA[k]}).catch(function(){return null})}
+  function loadP(k,id){var key=k+'/'+id;if(PONE[key])return Promise.resolve(PONE[key]);
+    return fetch('data/p/'+k+'/'+encodeURIComponent(id)+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+      .then(function(x){if(x){PONE[key]=x;return x}return loadFull(k).then(function(D){return D&&(D.P||[]).filter(function(p){return p.id===id})[0]})})}
   function rowLink(r){var id=(r.ids||[])[0]||'',pre=id.split(':')[0],M={csr:'csr',company:'company',public:'public',climate:'climate'};
     return M[pre]?'https://rethenew.com/'+M[pre]+'?item='+encodeURIComponent(id)+(r.o?'&org='+encodeURIComponent(r.o):''):''}
   var VMORE={}, VF={};
-  function openP(k,id){
+  function setURL(k,id,push){try{var u=new URL(location.href);if(id){u.searchParams.set('item',id);u.searchParams.set('x',k)}else{u.searchParams.delete('item');u.searchParams.delete('x')}
+    if(u.href!==location.href)history[push?'pushState':'replaceState']({k:k,id:id},'',u.href)}catch(e){}}
+  function openP(k,id,nopush){setURL(k,id,!nopush);
     if(k!==CUR){CUR=k;document.querySelectorAll('.btabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-x')===k)})}
     SELID=id;rose();meta();
     var sp=(SUM[k].P||[]).filter(function(p){return p[0]===id})[0];if(!sp)return;
     var dp=$('dp'),vc=$('vc');
     dp.innerHTML='<button type="button" class="back" data-back="1">← '+CEN[k]+' 목록</button><div class="dh"><span class="badge b-'+k+'">'+esc(sp[2])+'</span><h3>'+esc(sp[1])+'</h3><p>리더뉴 INDEX 수록 사업 <b>'+fmt(sp[3])+'</b>건</p></div><p class="rd" style="margin-top:12px">불러오는 중…</p>';
     vc.hidden=true;ping();
-    loadD(k).then(function(D){if(SELID!==id)return;var P=D&&(D.P||[]).filter(function(p){return p.id===id})[0];
+    loadP(k,id).then(function(P){if(SELID!==id)return;
       if(!P){dp.querySelector('.rd').textContent='상세를 불러오지 못했습니다';return}
       var ST=P.stages||[],RS=ST.map(function(s,i){return (P.rows||[]).filter(function(r){return (r.st||[]).indexOf(i+1)>=0})});
       var mx=Math.max.apply(null,RS.map(function(r){return r.length}).concat([1]));
       var src=P.src||{},sc=(P.scale||[]).slice(0,3).map(function(x){var s=src[x[3]];return '<li><b>'+esc(x[0])+esc(x[1])+'</b>'+esc(x[2])+(s?'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">출처 · '+esc(s[0])+'</a>':'')+'</li>'}).join('');
       dp.innerHTML='<button type="button" class="back" data-back="1">← '+CEN[k]+' 목록</button>'
-        +'<div class="dh"><span class="badge b-'+k+'">'+esc(P.group||sp[2])+'</span><h3>'+esc(P.name||sp[1])+'</h3><p>리더뉴 INDEX 수록 사업 <b>'+fmt(sp[3])+'</b>건 · 단계 '+ST.length+'개</p></div>'
+        +'<div class="dh"><span class="badge b-'+k+'">'+esc(P.group||sp[2])+'</span><h3>'+esc(P.name||sp[1])+'</h3><p title="리더뉴 INDEX가 모은 사업 수입니다. 많고 적음이 잘하고 못함을 뜻하지 않습니다.">리더뉴 INDEX 수록 사업 <b>'+fmt(sp[3])+'</b>건 · 단계 '+ST.length+'개</p></div>'
         +(sc?'<ul class="sc">'+sc+'</ul>':'')
-        +'<div class="dact"><a class="p" href="'+esc(URL[k]+'?item='+encodeURIComponent(id))+'" target="_top">'+NAME[k]+' 화면에서 보기 →</a><a class="s" href="https://rethenew.com/index-ask?from=sustain100&item='+encodeURIComponent(id)+'" target="_top">이 문제 연결 요청</a></div>';
+        +'<div class="dact"><a class="p" href="'+esc(URL[k]+'?item='+encodeURIComponent(id))+'" target="_top">'+NAME[k]+' 화면에서 보기 →</a><a class="s" href="https://rethenew.com/index-ask?from=sustain100&item='+encodeURIComponent(id)+'" target="_top">이 문제 연결 요청</a><button type="button" class="s cp" data-cp="'+esc(id)+'">링크 복사</button></div>';
       var CAT=[['all','전체'],['g','지자체'],['c','기업'],['p','기관'],['e','대학'],['n','협단체'],['x','그 밖']];
       var f=VF[id]||'all';
       function keep(r){return f==='all'||(r.k||'x')===f}
@@ -463,12 +467,17 @@ footer b{color:var(--rtn-ink)}
   $('vc').addEventListener('click',function(e){var v=e.target.closest('button[data-vf]');if(v){VF[SELID]=v.getAttribute('data-vf');openP(CUR,SELID);return}
     var b=e.target.closest('button[data-pg]');if(!b)return;var key=SELID+'-'+(VF[SELID]||'all')+'-'+b.getAttribute('data-pg');VMORE[key]=Math.max(0,(VMORE[key]||0)+(+b.getAttribute('data-d')));openP(CUR,SELID)});
   $('dp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-    if(b.getAttribute('data-back')){SELID=null;$('vc').hidden=true;rose();plist();ping();return}
+    if(b.getAttribute('data-cp')){var link='https://rethenew.com/sustain100?item='+encodeURIComponent(b.getAttribute('data-cp'))+'&x='+CUR;
+      var done=function(){b.textContent='복사됨';setTimeout(function(){b.textContent='링크 복사'},1600)};
+      try{navigator.clipboard.writeText(link).then(done,function(){prompt('링크',link)})}catch(x){prompt('링크',link)}return}
+    if(b.getAttribute('data-back')){SELID=null;$('vc').hidden=true;setURL(CUR,null,true);rose();plist();ping();return}
     if(b.hasAttribute('data-g')){GSEL[CUR]=b.getAttribute('data-g');plist();ping();return}
     if(b.getAttribute('data-id'))openP(CUR,b.getAttribute('data-id'))});
   $('rsvg').addEventListener('click',function(e){var a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();openP(CUR,a.getAttribute('data-id'))});
   document.querySelector('.btabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-x');if(k===CUR)return;
-    CUR=k;SELID=null;$('vc').hidden=true;document.querySelectorAll('.btabs button').forEach(function(x){x.classList.toggle('on',x===b)});drawAll()});
+    CUR=k;SELID=null;$('vc').hidden=true;setURL(k,null,false);document.querySelectorAll('.btabs button').forEach(function(x){x.classList.toggle('on',x===b)});drawAll()});
+  window.addEventListener('popstate',function(){if(!SUM)return;var u=new URLSearchParams(location.search),id=u.get('item'),k=u.get('x')||CUR;
+    if(id&&SUM[k])openP(k,id,true);else{SELID=null;$('vc').hidden=true;rose();plist();ping()}});
   var rt=null; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(drawAll,150)});
   var tip=$('tip');
   ['touchstart','scroll','click'].forEach(function(ev){window.addEventListener(ev,function(){tip.hidden=true},{passive:true,capture:true})});
@@ -520,7 +529,7 @@ footer b{color:var(--rtn-ink)}
       +'<div class="tg"><span class="badge b-'+h.k+'">'+NAME[h.k]+'</span><span class="badge b-grp">'+esc(p[2])+'</span></div>'
       +'<h4>'+hl(p[1],t)+'</h4><p class="mt">리더뉴 INDEX 수록 사업 <b>'+fmt(p[3])+'</b>건</p>'
       +'<ol class="stg">'+ST.map(function(s,j){return '<li'+(j===h.st?' class="hit"':'')+'><span class="no">'+(j+1)+'</span><span class="nm">'+hl(s,j===h.st?t:'')+'</span><span class="bar"><i style="width:'+Math.round(100*(SV[j]||0)/mx)+'%"></i></span><span class="v">'+fmt(SV[j]||0)+'</span></li>'}).join('')+'</ol>'
-      +'<div class="ft"><span class="ai">단계 구분 · 리더뉴 분석(AI 판정)</span><span class="go">이 화면에서 보기 →</span></div></a>'}
+      +'<div class="ft"><span></span><span class="go">밸류체인 보기 →</span></div></a>'}
   function ocard(h,t){var o=h.o,L=links(o),m=[o.kind];
     if(o.industry_main||o.industry)m.push(o.industry_main||o.industry);else if(o.ministry)m.push(o.ministry);
     if(o.region)m.push(o.region+(o.sigungu?' '+o.sigungu:''));
@@ -570,6 +579,9 @@ footer b{color:var(--rtn-ink)}
     if(!m)return; var F=m.files||{};
     document.querySelectorAll('[data-k]').forEach(function(el){var a=el.getAttribute('data-k').split(':'),c=F[a[0]]&&F[a[0]].counts,v=c&&c[a[1]]; if(typeof v==='number'&&v>0)el.textContent=fmt(v)});
     SUM=m.summary||null; drawAll(); examples(); if(qi.value.trim())go();
+    (function(){var u=new URLSearchParams(location.search),id=u.get('item'),k=u.get('x');if(!id||!SUM)return;
+      if(!k||!SUM[k])k=['issue','env'].filter(function(x){return SUM[x]&&SUM[x].P.some(function(p){return p[0]===id})})[0];
+      if(k)openP(k,id,true)})();
   }).catch(function(){});
 })();
 </script>
