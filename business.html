@@ -249,6 +249,8 @@ footer b{color:var(--rtn-ink)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<script>/* 12/14 susindex 합치기 — ?embed=1 이면 판(#board)만 */if(/[?&]embed=1(&|$)/.test(location.search))document.documentElement.classList.add('emb1')</script>
+<style>html.emb1 .rtnh,html.emb1 .hero,html.emb1 #res,html.emb1 .srcs,html.emb1 main>.note,html.emb1 .cta,html.emb1 footer,html.emb1 .dact a.p{display:none!important}html.emb1 main.wrap{padding-top:0;padding-bottom:0;max-width:none}html.emb1 .board{margin-top:0}html.emb1 body{background:transparent}</style>
 </head>
 <body>
 <script src="assets/rtn-header.js" data-page="sustain100" data-from="business"></script>
@@ -309,7 +311,7 @@ footer b{color:var(--rtn-ink)}
 
 <footer><div class="wrap">
   <b>리더뉴 지속가능 INDEX</b> · (주)파이브세컨즈 · 설계(Designed) by KSAI 한국지속가능혁신원<br>
-  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서·공시·기사 원문 그대로 옮기는 것을 원칙으로 하며, 기사 인용 전에는 각 INDEX의 원문 링크로 확인해 주십시오. · v9
+  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서·공시·기사 원문 그대로 옮기는 것을 원칙으로 하며, 기사 인용 전에는 각 INDEX의 원문 링크로 확인해 주십시오. · v10.3
 </div></footer>
 <script>
 /* ── 아임웹 삽입 연동 · 리덱스 표준 브리지 v1 (climate·map·pr과 같은 방식) ──
@@ -432,12 +434,15 @@ footer b{color:var(--rtn-ink)}
   var ORGALIAS={'제복 근무자(소방·경찰·군)':'소방관·경찰관'};
   function orgsURL(k,name,grp){return 'https://rethenew.com/susindex?view=100&item='+encodeURIComponent(ORGALIAS[name]||name)+'&side='+encodeURIComponent(k==='env'?'환경문제':'사회문제')+'&area='+encodeURIComponent(grp||'')}
   var VMORE={}, VF={};
-  function setURL(k,id,push){try{var u=new URL(location.href);if(id){u.searchParams.set('item',id);u.searchParams.set('x',k)}else{u.searchParams.delete('item');u.searchParams.delete('x')}
+  var EMB=document.documentElement.classList.contains('emb1');
+  function toParent(m){if(EMB&&window.parent!==window){try{window.parent.postMessage(m,'*')}catch(e){}}}
+  function setURL(k,id,push){if(EMB)return;try{var u=new URL(location.href);if(id){u.searchParams.set('item',id);u.searchParams.set('x',k)}else{u.searchParams.delete('item');u.searchParams.delete('x')}
     if(u.href!==location.href)history[push?'pushState':'replaceState']({k:k,id:id},'',u.href)}catch(e){}}
   function openP(k,id,nopush){setURL(k,id,!nopush);
     if(k!==CUR){CUR=k;document.querySelectorAll('.btabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-x')===k)})}
     SELID=id;rose();meta();
     var sp=(SUM[k].P||[]).filter(function(p){return p[0]===id})[0];if(!sp)return;
+    toParent({type:'rtn-pick',k:k,id:id,name:sp[1],group:sp[2]});
     var dp=$('dp'),vc=$('vc');
     dp.innerHTML='<button type="button" class="back" data-back="1">← '+CEN[k]+' 목록</button><div class="dh"><span class="badge b-'+k+'">'+esc(sp[2])+'</span><h3>'+esc(sp[1])+'</h3><p>리더뉴 INDEX 수록 사업 <b>'+fmt(sp[3])+'</b>건</p></div><p class="rd" style="margin-top:12px">불러오는 중…</p>';
     vc.hidden=true;ping();
@@ -473,12 +478,12 @@ footer b{color:var(--rtn-ink)}
     if(b.getAttribute('data-cp')){var link='https://rethenew.com/sustain100?item='+encodeURIComponent(b.getAttribute('data-cp'))+'&x='+CUR;
       var done=function(){b.textContent='복사됨';setTimeout(function(){b.textContent='링크 복사'},1600)};
       try{navigator.clipboard.writeText(link).then(done,function(){prompt('링크',link)})}catch(x){prompt('링크',link)}return}
-    if(b.getAttribute('data-back')){SELID=null;$('vc').hidden=true;setURL(CUR,null,true);rose();plist();ping();return}
+    if(b.getAttribute('data-back')){toParent({type:'rtn-pick',k:CUR,id:null});SELID=null;$('vc').hidden=true;setURL(CUR,null,true);rose();plist();ping();return}
     if(b.hasAttribute('data-g')){GSEL[CUR]=b.getAttribute('data-g');plist();ping();return}
     if(b.getAttribute('data-id'))openP(CUR,b.getAttribute('data-id'))});
   $('rsvg').addEventListener('click',function(e){var a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();openP(CUR,a.getAttribute('data-id'))});
   document.querySelector('.btabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-x');if(k===CUR)return;
-    CUR=k;SELID=null;$('vc').hidden=true;setURL(k,null,false);document.querySelectorAll('.btabs button').forEach(function(x){x.classList.toggle('on',x===b)});drawAll()});
+    CUR=k;SELID=null;$('vc').hidden=true;setURL(k,null,false);toParent({type:'rtn-pick',k:k,id:null});document.querySelectorAll('.btabs button').forEach(function(x){x.classList.toggle('on',x===b)});drawAll()});
   window.addEventListener('popstate',function(){if(!SUM)return;var u=new URLSearchParams(location.search),id=u.get('item'),k=u.get('x')||CUR;
     if(id&&SUM[k])openP(k,id,true);else{SELID=null;$('vc').hidden=true;rose();plist();ping()}});
   var rt=null; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(drawAll,150)});
@@ -582,6 +587,12 @@ footer b{color:var(--rtn-ink)}
     if(!m)return; var F=m.files||{};
     document.querySelectorAll('[data-k]').forEach(function(el){var a=el.getAttribute('data-k').split(':'),c=F[a[0]]&&F[a[0]].counts,v=c&&c[a[1]]; if(typeof v==='number'&&v>0)el.textContent=fmt(v)});
     SUM=m.summary||null; drawAll(); examples(); if(qi.value.trim())go();
+    function byName(k,nm){var R={};Object.keys(ORGALIAS).forEach(function(a){R[ORGALIAS[a]]=a});nm=R[nm]||nm;var ks=k?[k]:['issue','env'];
+      for(var i=0;i<ks.length;i++){var S=SUM[ks[i]];var p=S&&S.P.filter(function(p){return p[1]===nm})[0];if(p)return [ks[i],p[0]]}return null}
+    function pickOpen(x,nm){var k=x==='env'||x==='issue'?x:null;var f=nm&&byName(k,nm);if(f){openP(f[0],f[1],true);return}
+      if(k&&k!==CUR){var b=document.querySelector('.btabs button[data-x="'+k+'"]');if(b)b.click()}}
+    if(EMB){var u0=new URLSearchParams(location.search);if(u0.get('pick')||u0.get('x'))pickOpen(u0.get('x'),u0.get('pick'));
+      window.addEventListener('message',function(e){var d=e&&e.data;if(d&&d.type==='rtn-open'&&SUM)pickOpen(d.x,d.pick)});}
     (function(){var u=new URLSearchParams(location.search),id=u.get('item'),k=u.get('x');if(!id||!SUM)return;
       if(!k||!SUM[k])k=['issue','env'].filter(function(x){return SUM[x]&&SUM[x].P.some(function(p){return p[0]===id})})[0];
       if(k)openP(k,id,true)})();
