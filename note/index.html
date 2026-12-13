@@ -1224,6 +1224,8 @@ html.rtn .lres .lrh .lsort{margin-left:auto}
 .lcat.on b,.lcat.on span{color:#2F64B0!important}
 .lcat.on small,.lpick:not(.one):not(.mapm) .lcat.on small{background:linear-gradient(90deg,#2F64B0,#3683B8,#2B8C84)!important;color:#fff!important;border-radius:999px;padding:1px 8px}
 html.rtn .pgp.on .pgbar i,.pgp.on .pgbar i{background:#2F64B0!important}
+
+/* 12/14 100대 판 합침 */.pgb{position:relative;margin:6px 0 4px;min-height:480px;border-radius:14px}.pgbw{position:absolute;z-index:2;display:none}.pgbw iframe{display:block;width:100%;border:0;background:transparent}.pgbx{margin:2px 0 14px}
 </style>
 <style>
 .lsrch{display:flex;gap:12px;align-items:center;margin-bottom:14px}.lsrch input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;font:inherit;font-size:15px}.lsrch input:focus{outline:none;border-color:var(--fg)}.lsrch span{color:var(--mute);font-size:13px;white-space:nowrap}
@@ -2130,7 +2132,7 @@ function listView(){if(LM==='grp'&&LF==='지자체')LF='전체';
  const rows=L.map(r=>{if(r[2]==='L'){const dz=String(r[13]||'').split('|').filter(Boolean).slice(0,3);return `<div class="lrw"><a class="lrn" href="${OH()}${r[0]}"><em class="lk">${E(KN[r[2]])}${r[3]?' · '+E(r[3]):''}</em><i class="lo">${E(r[1].replace(/^\(?(주|재)\)?/,"").slice(0,2))}</i><b>${E(r[1])}</b><small>${E(meta(r))}</small></a><div class="lpg"><b>${r[3]==='광역'?'시·도 전역 ':''}지역문제 ${r[5]}개</b><small>${r[12]?'사회공헌 기관 '+r[12]+'곳':'확인된 사회공헌 기관 없음'}</small></div><div class="lgr">${dz.map(x=>`<span>${E(x)}</span>`).join('')}</div><span class="lnw"></span>${PICK?`<a class="lgo pk" href="#desk-${r[0]}">이 기관 NOTE 열기 →</a>`:`<button class="lcmp${CMP.includes(r[0])?' on':''}" data-cmp="${r[0]}" aria-pressed="${CMP.includes(r[0])}">${CMP.includes(r[0])?'비교 담음 ✓':'비교 담기'}</button><a class="lgo" href="#o-${r[0]}">지자체 페이지</a>`}</div>`}const on=CMP.includes(r[0]);const op=String(r[14]||'').split('|');const gp=GPJ?GPJ.get(r[0])||GPJ.get(r[1]):null;const g=(r[10]||'').split('|').filter(Boolean).slice(0,3);
   return `<div class="lrw"><a class="lrn" href="${OH()}${r[0]}"><em class="lk">${E(KN[r[2]])}${r[3]?' · '+E(r[3]):''}</em><i class="lo">${E(r[1].replace(/^\(?(주|재)\)?/,"").slice(0,2))}</i><b>${E(r[1])}</b><small>${E(meta(r))}</small></a><div class="lpg">${GPJ?(gp&&gp.length?`<b>${E(gp[0])}</b><small>${E(LV)} 관련 사업${gp.length>1?` 외 ${gp.length-1}개`:''}</small>`:`<small class="nil">사업명 미상</small>`):op[0]?`<b>${E(op[0])}</b><small>${op[1]}년부터</small>`:r[19]?`<b>${E(r[19])}</b>`:''}</div><div class="lgr">${g.map(x=>`<span>${E(x)}</span>`).join('')}</div><span class="lnw">${r[15]?(GPJ?'기관 전체 최근 소식 ':'최근 소식 ')+E(r[15]):'최근 소식 없음'}</span>${PICK?`<a class="lgo pk" href="#desk-${r[0]}">이 기관 NOTE 열기 →</a>`:`<button class="lcmp${on?' on':''}" data-cmp="${r[0]}" aria-pressed="${on}" aria-label="${E(r[1])} ${on?'비교에서 빼기':'비교에 담기'}">${on?'비교 담음 ✓':'비교 담기'}</button><a class="lgo" href="#o-${r[0]}">기관 페이지</a>`}</div>`}).join('');
  if(MAPM)LM='map';
- return top+(!PICK&&LQC&&!/^[ㄱ-ㅎ]+$/.test(LQC)&&LQC.length>=2?sxSection(LQC):'')+(LM==='grp'?pgMap(C):'')+`<div class="lpick${LM==='grp'?' one':LM==='abc'?' abc':MAPM?' mapm':''}" id="lpick">${LM==='grp'?'':MAPM&&!LQC?`<nav class="lcats lkr" aria-label="시·도 지도">${krMap(LV,C)}</nav>`:`<nav class="lcats" aria-label="분류">${cats}</nav>`}<section class="lres"><div class="lrh"><h2>${title} <small>${L.length}곳</small></h2>${MAPM&&!LQC?'':`<span class="lsort">${(LF==='지자체'?[['a','가나다순']]:LM==='grp'?[['n','최근 소식 순'],['a','가나다순']]:[['n','최근 소식 순'],['o','오래 이어온 순'],['a','가나다순']]).map(([k,l])=>`<button data-ls="${k}" class="${LS===k?'on':''}">${l}</button>`).join('')}</span>`}</div>${MAPM&&!LQC?pvMap(L):''}${GST&&STG&&STG[LV]?gStrip(LV,GST):''}${rows?`<div class="lcards">${rows}</div>`:'<p class="note">찾는 기관이 없습니다.</p>'}</section></div>`+(PICK?'':cmpBar())}
+ return top+(!PICK&&LQC&&!/^[ㄱ-ㅎ]+$/.test(LQC)&&LQC.length>=2?sxSection(LQC):'')+(LM==='grp'?pgBoard(C):'')+`<div class="lpick${LM==='grp'?' one':LM==='abc'?' abc':MAPM?' mapm':''}" id="lpick">${LM==='grp'?'':MAPM&&!LQC?`<nav class="lcats lkr" aria-label="시·도 지도">${krMap(LV,C)}</nav>`:`<nav class="lcats" aria-label="분류">${cats}</nav>`}<section class="lres"><div class="lrh"><h2>${title} <small>${L.length}곳</small></h2>${MAPM&&!LQC?'':`<span class="lsort">${(LF==='지자체'?[['a','가나다순']]:LM==='grp'?[['n','최근 소식 순'],['a','가나다순']]:[['n','최근 소식 순'],['o','오래 이어온 순'],['a','가나다순']]).map(([k,l])=>`<button data-ls="${k}" class="${LS===k?'on':''}">${l}</button>`).join('')}</span>`}</div>${MAPM&&!LQC?pvMap(L):''}${GST&&STG&&STG[LV]?gStrip(LV,GST):''}${rows?`<div class="lcards">${rows}</div>`:'<p class="note">찾는 기관이 없습니다.</p>'}</section></div>`+(PICK?'':cmpBar())}
 let GEO=null,GEOP=null;function geoLoad(){if(!GEOP)GEOP=fetch('geo.json?v=b3482df34f').then(r=>r.json()).then(d=>{GEO=d}).catch(()=>{GEOP=null});return GEOP}
 const KRC={se:'서울',bs:'부산',dg:'대구',dj:'대전',us:'울산',sj:'세종',gg:'경기',gw:'강원',cb:'충북',cn:'충남',jb:'전북',jn:'전남',gb:'경북',gn:'경남',jj:'제주',ic:'인천'};
 function krMap(lv,C){if(!GEO)return '<p class="note">지도를 불러오는 중…</p>';const code=Object.keys(KRC).find(k=>KRC[k]===lv);let b=GEO.kr.replace(/data-prov="(\w+)"/g,(m,c)=>`${m} data-mpv="${KRC[c]||''}"`);if(code)b=b.replace(new RegExp('class="krg"( data-prov="'+code+'")','g'),'class="krg on"$1');return `<p class="lkh">시·도를 누르세요</p><svg class="krmap" viewBox="0 0 1000 935" role="img" aria-label="전국 시도 지도">${b}</svg><p class="note">지도: 리더뉴 지역문제 MAP</p>`}
@@ -2176,6 +2178,27 @@ function pgMap(C){if(LV&&PGM[LV])PGSIDE=PGM[LV].split(' · ')[0];const segs=pgSe
  <div class="pgwh"><div class="pgw">${pgWheel(segs)}<div class="pgleg">${mine.map(g=>`<button class="${g.ar===PGAR?'on':''}" data-pgar="${E(g.ar)}" data-pgsd="${g.sd}"><i style="background:${PGC[g.ar]}"></i>${E(g.ar)} <small>${g.ns.length}</small></button>`).join('')}</div></div>
  <div class="pgd"><p class="pge">${PGSIDE} · 영역 ${String(k).padStart(2,'0')}</p><h2>${E(PGAR)}</h2><p class="pgds">${ps.length}개 문제 · 참여 기관 ${tot}곳 · 막대는 참여 기관 수</p>
  <ul>${ps.map(([n,c])=>`<li><button class="pgp${n===LV?' on':''}" data-lv="${E(n)}" ${c?'':'disabled'}><span class="pgn">${E(n)}</span><span class="pgbar"><i style="width:${Math.max(c?4:0,Math.round(c/mx*100))}%"></i></span><b>${c}곳</b></button></li>`).join('')}</ul><p class="pgnx">문제를 누르면 아래에 참여 기관 카드가 나옵니다 ↓</p></div></div></div>`}
+/* 12/14 단장님 — 100대 지속가능문제 보기 = 관문(business.html) 판을 이 화면에 합침 · 판 하나(원본 business.html ?embed=1) · 아래 참여 기관 카드는 판에서 고른 문제를 따라감 */
+function pgBoard(C){pgMap(C);return `<div class="pgb" id="pgbH" aria-label="리더뉴 100대 지속가능문제 판"></div><p class="pgnx pgbx">판에서 문제를 고르면 아래에 그 문제의 참여 기관 카드가 나옵니다 ↓</p>`}
+const PGA={'제복 근무자(소방·경찰·군)':'소방관·경찰관'},PGB=Object.fromEntries(Object.entries(PGA).map(([a,b])=>[b,a]));
+let PGW=null,PGF=null,PGH=0,BPICK=null,PGQ=0;
+function pgX(){return PGSIDE==='환경문제'?'env':'issue'}
+function pgPlace(){if(!PGW)return;const h=document.getElementById('pgbH');if(!h){if(PGW.style.display!=='none')PGW.style.display='none';return}
+ const hh=Math.max(PGH||0,480)+'px';if(h.style.height!==hh)h.style.height=hh;const r=h.getBoundingClientRect();
+ const t=Math.round(r.top+scrollY)+'px',l=Math.round(r.left+scrollX)+'px',w=Math.round(r.width)+'px';
+ if(PGW.style.display!=='block')PGW.style.display='block';if(PGW.style.top!==t)PGW.style.top=t;if(PGW.style.left!==l)PGW.style.left=l;if(PGW.style.width!==w)PGW.style.width=w;if(PGF.style.height!==hh)PGF.style.height=hh}
+function pgSync(){const h=document.getElementById('pgbH');
+ if(h&&!PGW){PGW=document.createElement('div');PGW.className='pgbw';PGF=document.createElement('iframe');PGF.title='리더뉴 100대 지속가능문제 판';PGF.setAttribute('loading','eager');
+  BPICK=LV;PGF.src='../business.html?embed=1&x='+pgX()+(LV?'&pick='+encodeURIComponent(LV):'');PGW.appendChild(PGF);document.body.appendChild(PGW)}
+ else if(h&&PGF&&LV&&LV!==BPICK){BPICK=LV;if(!PGQ)try{PGF.contentWindow.postMessage({type:'rtn-open',x:pgX(),pick:LV},'*')}catch(e){}}
+ PGQ=0;pgPlace()}
+addEventListener('message',e=>{if(!PGF||e.source!==PGF.contentWindow)return;const d=e.data||{};
+ if(d.type==='rtn-height'){const v=Number(d.height)||0;if(v>200&&Math.abs(v-PGH)>4){PGH=v;pgPlace();try{window.__pingHeight&&window.__pingHeight()}catch(x){}}return}
+ if(d.type==='rtn-pick'){const side=d.k==='env'?'환경문제':'사회문제';let nv=LV;
+  if(d.id){const nm=PGA[d.name]||d.name;if(PGM[nm]){nv=nm;const s=PGM[nm].split(' · ');PGSIDE=s[0];PGAR=s[1]||''}else{PGSIDE=side;PGAR=d.group||'';nv=''}}
+  else if(PGSIDE!==side){PGSIDE=side;PGAR='';nv=''}else return;
+  LV=nv;LQC='';PGQ=1;if(LM==='grp'&&LISTH()){const y=scrollY;render().then(()=>scrollTo(0,y))}}});
+addEventListener('resize',()=>pgPlace());setInterval(pgPlace,400);
 let SXOPEN={};
 let SXG=[],SXL=null;
 function sxGroups(H,q){const l=q.toLowerCase();const M=new Map();for(const [i,k,lab,view] of H){const key=k+'\u0001'+lab;let g=M.get(key);if(!g){g={k,lab,ids:new Map()};M.set(key,g)}if(!g.ids.has(i))g.ids.set(i,view)}
@@ -2526,6 +2549,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
  if(og){const nm=og.replace(/^[A-Z]:/,'').replace(/\s/g,'');const r=IX.find(r=>r&&String(r[1]).replace(/\s/g,'')===nm);if(r){history.replaceState(null,'','#o-'+r[0]);return}}
  if(vw==='100'||(it&&PGM[it])){LM='grp';if(it&&PGM[it]){LV=it;const s=PGM[it].split(' · ');PGSIDE=s[0];PGAR=s[1]||''}else{const sd=q.get('side'),ar=q.get('area');if(sd)PGSIDE=sd;if(ar)PGAR=ar}history.replaceState(null,'','#list')}
 }catch(e){}})();
+{const r2=render;render=async function(){const x=await r2.apply(this,arguments);try{pgSync()}catch(e){}return x}}
 addEventListener('hashchange',()=>{render().then(()=>scrollTo(0,0))});render();
 
 </script><style>html.nonote .dkbtn,html.nonote .bt-d,html.nonote .zzb,html.nonote .zzo,html.nonote .zzr,html.nonote #trialBar,html.nonote .dktag{display:none!important}</style>
