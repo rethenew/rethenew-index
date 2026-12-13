@@ -252,7 +252,7 @@ footer b{color:var(--rtn-ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>/* 12/14 susindex 합치기 — ?embed=1 이면 판(#board)만 */if(/[?&]embed=1(&|$)/.test(location.search))document.documentElement.classList.add('emb1')</script>
-<style>html.emb1 .rtnh,html.emb1 .hero,html.emb1 #res,html.emb1 .srcs,html.emb1 main>.note,html.emb1 .cta,html.emb1 footer,html.emb1 .dact a.p{display:none!important}html.emb1 main.wrap{padding-top:0;padding-bottom:0;max-width:none}html.emb1 .board{margin-top:0}html.emb1 body{background:transparent}</style>
+<style>html.emb1 .rtnh,html.emb1 .hero,html.emb1 #res,html.emb1 .srcs,html.emb1 main>.note,html.emb1 .cta,html.emb1 footer,html.emb1 .dact a.p{display:none!important}html.emb1 main.wrap{padding:0;max-width:none;width:100%;margin:0}html.emb1 .board{box-shadow:none}html.emb1 .board{margin-top:0}html.emb1 body{background:transparent}</style>
 </head>
 <body>
 <script src="assets/rtn-header.js" data-page="sustain100" data-from="business"></script>
@@ -313,7 +313,7 @@ footer b{color:var(--rtn-ink)}
 
 <footer><div class="wrap">
   <b>리더뉴 지속가능 INDEX</b> · (주)파이브세컨즈 · 설계(Designed) by KSAI 한국지속가능혁신원<br>
-  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서·공시·기사 원문 그대로 옮기는 것을 원칙으로 하며, 기사 인용 전에는 각 INDEX의 원문 링크로 확인해 주십시오. · v10.5
+  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서·공시·기사 원문 그대로 옮기는 것을 원칙으로 하며, 기사 인용 전에는 각 INDEX의 원문 링크로 확인해 주십시오. · v10.6
 </div></footer>
 <script>
 /* ── 아임웹 삽입 연동 · 리덱스 표준 브리지 v1 (climate·map·pr과 같은 방식) ──
@@ -377,7 +377,7 @@ footer b{color:var(--rtn-ink)}
     var k=CUR, S=SUM&&SUM[k], svg=$('rsvg'); if(!S)return;
     var box=svg.parentNode.clientWidth||500, mob=box<460; svg.style.maxWidth=mob?'340px':''; svg.style.margin=mob?'0 auto':'';
     var W=box, H=W, cx=W/2, cy=H/2;
-    var fs=mob?8.6:Math.max(10,Math.min(12.5,W/46)), lw=mob?0:fs*7.6;
+    var fs=mob?8.6:Math.max(10,Math.min(12.5,W/46)), lw=mob?0:fs*8.4;
     var R=W/2-(mob?18:14), Rg=R-6, Rmax=Rg-lw-14, r0=Rmax*.14;
     var P=S.P.map(function(p,i){return {id:p[0],n:p[1],g:p[2],v:p[3],s:p[7]||p[1],m:p[8]||p[7]||p[1],h:i/Math.max(1,S.P.length-1)}});
     var G=(S.G||[]).filter(function(g){return P.some(function(p){return p.g===g})});
@@ -398,8 +398,8 @@ footer b{color:var(--rtn-ink)}
       body+='<a href="'+URL[k]+'?item='+encodeURIComponent(p.id)+'" target="_top" data-id="'+esc(p.id)+'"><path class="w'+(p.id===SELID?' sel':'')+'" data-t="'+esc(p.n+' · 수록 사업 '+fmt(p.v)+'건')+'" d="M'+q0+'L'+q1+'A'+r+','+r+' 0 0 1 '+q2+'L'+q3+'A'+r0+','+r0+' 0 0 0 '+q0+'Z" fill="url(#g'+k+i+')" stroke="#fff" stroke-width="1"/></a>';
       var na=nrm(m),deg=na*180/Math.PI,rt=na<Math.PI;
       if(!mob){      var lp=pt(Rmax+8,m);
-      var isS=p.id===SELID,inG=SELG&&p.g===SELG,lc=!SELID?'#18264A':isS?'#2F64B0':inG?'#18264A':'#A7B1C4',lf=isS?fs+2:fs;
-      body+='<text x="'+lp[0]+'" y="'+lp[1]+'" transform="rotate('+(rt?deg-90:deg+90)+' '+lp[0]+' '+lp[1]+')" text-anchor="'+(rt?'start':'end')+'" dominant-baseline="central" font-size="'+lf+'" font-weight="'+(isS?800:700)+'" fill="'+lc+'" pointer-events="none"'+(isS?' text-decoration="underline"':'')+'>'+esc(mob?p.m:p.s)+(mob?'':'<tspan fill="'+(SELID&&!inG?'#A7B1C4':'#2F64B0')+'" font-weight="700" font-size="'+(lf-1.5)+'"> '+p.v+'</tspan>')+'</text>';}
+      var isS=p.id===SELID,inG=SELG&&p.g===SELG,lc=!SELID?'#18264A':isS?'#2F64B0':inG?'#18264A':'#A7B1C4',lf=fs;
+      body+='<text x="'+lp[0]+'" y="'+lp[1]+'" transform="rotate('+(rt?deg-90:deg+90)+' '+lp[0]+' '+lp[1]+')" text-anchor="'+(rt?'start':'end')+'" dominant-baseline="central" font-size="'+lf+'" font-weight="'+(isS?800:700)+'" fill="'+lc+'" pointer-events="none"'+'>'+esc(mob?p.m:p.s)+(mob?'':'<tspan fill="'+(SELID&&!inG?'#A7B1C4':'#2F64B0')+'" font-weight="700" font-size="'+(lf-1.5)+'"> '+p.v+'</tspan>')+'</text>';}
       a+=da;
     });
     arcs[arcs.length-1].a1=a;
