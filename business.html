@@ -371,10 +371,10 @@ footer b{color:var(--rtn-ink)}
   var CUR='issue', SELID=null, DATA={}, DSTG={};
   function rose(){
     var k=CUR, S=SUM&&SUM[k], svg=$('rsvg'); if(!S)return;
-    var box=svg.parentNode.clientWidth||500, mob=box<460; svg.style.maxWidth=mob?'300px':''; svg.style.margin=mob?'0 auto':'';
+    var box=svg.parentNode.clientWidth||500, mob=box<460; svg.style.maxWidth=mob?'340px':''; svg.style.margin=mob?'0 auto':'';
     var W=box, H=W, cx=W/2, cy=H/2;
     var fs=mob?8.6:Math.max(10,Math.min(12.5,W/46)), lw=mob?0:fs*7.6;
-    var R=W/2-(mob?4:14), Rg=R-6, Rmax=Rg-lw-14, r0=Rmax*.14;
+    var R=W/2-(mob?18:14), Rg=R-6, Rmax=Rg-lw-14, r0=Rmax*.14;
     var P=S.P.map(function(p,i){return {id:p[0],n:p[1],g:p[2],v:p[3],s:p[7]||p[1],m:p[8]||p[7]||p[1],h:i/Math.max(1,S.P.length-1)}});
     var G=(S.G||[]).filter(function(g){return P.some(function(p){return p.g===g})});
     P.sort(function(a,b){return G.indexOf(a.g)-G.indexOf(b.g)});
@@ -402,9 +402,9 @@ footer b{color:var(--rtn-ink)}
       var mid=g.ps[Math.floor(g.ps.length/2)], c='hsl('+Math.round(214-50*mid.h)+',42%,58%)';
       var s0=pt(Rg,g.a0+da*.1),s1=pt(Rg,g.a1-da*.1),big=(g.a1-g.a0)>Math.PI?1:0;
       body+='<path d="M'+s0+'A'+Rg+','+Rg+' 0 '+big+' 1 '+s1+'" fill="none" stroke="'+c+'" stroke-width="'+(mob?2.5:3.5)+'" stroke-linecap="round"/>';
-      if(!mob){var mm=nrm((g.a0+g.a1)/2),bottom=mm>Math.PI/2&&mm<Math.PI*1.5,rr=Rg+(bottom?14:7);
+      {var mm=nrm((g.a0+g.a1)/2),bottom=mm>Math.PI/2&&mm<Math.PI*1.5,rr=Rg+(bottom?14:7);
         var e0=pt(rr,bottom?g.a1:g.a0),e1=pt(rr,bottom?g.a0:g.a1);
-        body+='<path id="ga'+k+j+'" d="M'+e0+'A'+rr+','+rr+' 0 '+big+' '+(bottom?0:1)+' '+e1+'" fill="none"/><text font-size="'+(fs-.5)+'" font-weight="800" fill="#566583" letter-spacing="1"><textPath href="#ga'+k+j+'" startOffset="50%" text-anchor="middle">'+esc(g.g)+'</textPath></text>'}
+        body+='<path id="ga'+k+j+'" d="M'+e0+'A'+rr+','+rr+' 0 '+big+' '+(bottom?0:1)+' '+e1+'" fill="none"/><text font-size="'+(mob?10:fs-.5)+'" font-weight="700" fill="#566583" letter-spacing="'+(mob?0:1)+'"><textPath href="#ga'+k+j+'" startOffset="50%" text-anchor="middle">'+esc(g.g)+'</textPath></text>'}
     });
     body+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r0-3)+'" fill="#fff"/><text x="'+cx+'" y="'+(cy-6)+'" text-anchor="middle" font-size="'+(mob?9:11.5)+'" fill="#566583">'+CEN[k]+'</text><text x="'+cx+'" y="'+(cy+(mob?10:14))+'" text-anchor="middle" font-size="'+(mob?15:20)+'" font-weight="800" fill="#18264A">'+P.length+'</text>';
     svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML='<defs>'+defs+'</defs>'+body; svg.classList.toggle('has',!!SELID);
