@@ -149,6 +149,7 @@ mark{background:linear-gradient(transparent 55%,rgba(136,212,196,.55) 55%);color
 .btabs button.on em{background:var(--rtn-grad);color:#fff}
 .rd{font-size:13px;color:var(--rtn-ink2)}.rd .asof{color:var(--rtn-ink3);font-size:12px}.rd b{font-family:var(--rtn-mono);color:var(--rtn-ink)}
 .bgrid{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:22px;margin-top:14px;align-items:start}
+/* v10.7 넓은 화면(susindex 판 전체 폭) — 장미는 940px까지만 키우고 남는 폭은 오른쪽 상세 칸으로 */@media(min-width:1800px){.bgrid{grid-template-columns:minmax(0,940px) minmax(0,1fr);gap:32px}}
 @media(max-width:900px){.bgrid{grid-template-columns:1fr}}
 .rbox svg{display:block;width:100%;height:auto;overflow:visible}
 .rbox .w{cursor:pointer;transition:opacity .15s}
@@ -313,7 +314,7 @@ footer b{color:var(--rtn-ink)}
 
 <footer><div class="wrap">
   <b>리더뉴 지속가능 INDEX</b> · (주)파이브세컨즈 · 설계(Designed) by KSAI 한국지속가능혁신원<br>
-  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서·공시·기사 원문 그대로 옮기는 것을 원칙으로 하며, 기사 인용 전에는 각 INDEX의 원문 링크로 확인해 주십시오. · v10.6
+  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서·공시·기사 원문 그대로 옮기는 것을 원칙으로 하며, 기사 인용 전에는 각 INDEX의 원문 링크로 확인해 주십시오. · v10.7
 </div></footer>
 <script>
 /* ── 아임웹 삽입 연동 · 리덱스 표준 브리지 v1 (climate·map·pr과 같은 방식) ──
