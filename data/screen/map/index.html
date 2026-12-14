@@ -270,6 +270,18 @@ html.rtn #main{width:100%;max-width:1920px;margin-left:auto;margin-right:auto;bo
 .xside .xnav a{display:block;font-size:14px;font-weight:600;color:var(--fg);text-decoration:none;border-radius:10px;padding:9px 12px;cursor:pointer}
 .xside .xnav a:hover{background:var(--soft)}
 .xside .xnav a.on{background:var(--accs);color:var(--acc);font-weight:800}
+.lcards .lpg b em.ge{font-style:normal;font-weight:700;color:var(--rtn-indigo,#2F64B0)}
+.lcards .lgr span.fc{background:#fff;border:1px solid var(--line2);color:var(--fg)}
+.lcards{align-items:stretch}
+.lcards>.lrw{height:auto;align-self:stretch}
+.fx{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 12px}
+.fx .fxl{font-size:12px;font-weight:700;color:var(--mute);margin-right:4px;display:inline-flex;align-items:center}
+.fx .fxl .ai{margin-left:4px}
+.fx .fxs{width:1px;height:18px;background:var(--line2);margin:0 4px}
+.fx button{font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line2);background:#fff;color:var(--sub);border-radius:999px;padding:4px 11px;cursor:pointer;white-space:nowrap}
+.fx button small{font-size:11.5px;color:var(--mute);margin-left:2px}
+.fx button.on{background:var(--rtn-indigo,#2F64B0);border-color:transparent;color:#fff}
+.fx button.on small{color:#fff}
 .lcards .lrw .lnw.gx::before{content:none}
 .lcards .lrw .lnw.gx{display:block;text-align:left;margin:0;padding:6px 0 0;border-top:1px solid var(--line);grid-area:w}
 .lnw.gx b{color:var(--fg);font-weight:800}
@@ -295,7 +307,7 @@ html.rtn #main{width:100%;max-width:1920px;margin-left:auto;margin-right:auto;bo
 .ol a:hover{border-color:var(--fg)}
 .fdl{font-size:13px;line-height:1.7}
 .fdl b{font-weight:800}
-.srcl{font-size:11.5px;color:var(--mute);margin:8px 0 0}
+.srcl{font-size:11.5px;color:var(--mute);margin:-6px 0 12px}
 .srcl a{color:var(--mute)}
 .more{font:inherit;font-size:12.5px;font-weight:800;color:var(--sub);background:none;border:0;padding:6px 0 0;cursor:pointer}
 footer.ft{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
@@ -322,7 +334,7 @@ footer.ft{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font
 </div>
 <script>
 {
-let D=null,V='sido',PS='',GF='',FP='',PG=0,OPEN={w:false,f:false};
+let D=null,V='sido',PS='',GF='',FP='',PG=0,CF='',OPEN={w:false,f:false};
 const N=12, SUS='https://rethenew.com/susindex#o-';
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AI='<span class="ai">리더뉴 분석(AI 판정)</span>';
@@ -335,27 +347,24 @@ function provs(){const C={};D.L.forEach(x=>{(C[x.p]=C[x.p]||[]).push(x)});return
 function card(x){
   const ty=x.t==='광역'?'광역':x.n.endsWith('군')?'군':x.n.endsWith('구')?'구':'시';
   const em=empty(x);
+  const chips=x.dz.slice(0,3).map(s=>`<span>${E(s)}</span>`).join('')+(x.f?`<span class="fc">기금 ${E(x.f[1])}</span>`:'');
   return `<div class="lrw"><a class="lrn" href="${SUS}${x.i}" target="_top"><em class="lk">지자체 · ${ty}</em><i class="lo">${E(x.n.slice(0,2))}</i><b>${E(x.n)}</b><small></small></a>`+
-   `<div class="lpg"><b>${x.t==='광역'&&!x.g?'시·도 전역 ':''}지역문제 ${x.np}개</b><small>${x.no?'사회공헌 기관 '+x.no+'곳':'확인된 사회공헌 기관 없음'}</small>${x.f?`<small class="fd">${E(x.f[0])} ${E(x.f[1])}</small>`:''}</div>`+
-   `<div class="lgr">${x.dz.slice(0,3).map(s=>`<span>${E(s)}</span>`).join('')}</div>`+
-   (x.g&&x.g.length?`<span class="lnw gx">${em.length?`기관 활동 없는 분야 <b>${em.length}개</b> · ${E(em.slice(0,2).join(' · '))}${em.length>2?' 외':''}`:'수록된 분야 모두 기관 활동 있음'}</span>`:'')+`</div>`}
+   `<div class="lpg"><b>${x.t==='광역'&&!x.g?'시·도 전역 ':''}지역문제 ${x.np}개${em.length?` <em class="ge">· 비어 있는 분야 ${em.length}개</em>`:''}</b><small>${x.no?'사회공헌 기관 '+x.no+'곳':'확인된 사회공헌 기관 없음'}</small></div>`+
+   `<div class="lgr">${chips}</div><span class="lnw"></span></div>`}
 function pager(n,bot){if(n<=N)return '';const a=PG*N+1,b=Math.min(n,(PG+1)*N);
   return `<div class="lpgr${bot?' lpgb':''}"><button type="button" data-pg="-1" aria-label="이전 ${N}곳"${PG?'':' disabled'}><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></button><span>${a}–${b} <small>/ ${n}</small></span><button type="button" data-pg="1" aria-label="다음 ${N}곳"${b<n?'':' disabled'}><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></button></div>`}
 function gapTable(B,clickable){
   const G={};B.forEach(x=>(x.g||[]).forEach(g=>{const o=G[g[0]]=G[g[0]]||[0,0,0];o[0]++;o[1]+=g[1];if(!g[2])o[2]++}));
   return [G,`<table class="gp"><thead><tr><th>분야</th><th>문제 수록</th><th>기관 활동 없음</th></tr></thead><tbody>${D.fields.filter(f=>G[f]).map(f=>`<tr${clickable?` data-gf="${E(f)}" class="${f===GF?'on':''}"`:''}><td>${E(f)}</td><td>${G[f][0]}곳</td><td>${G[f][2]}곳</td></tr>`).join('')}</tbody></table>`]}
-function board(K){
+function filt(K){
   const B=K.filter(base);if(!B.length)return '';
-  const np=B.reduce((s,x)=>s+x.np,0);const [G,tb]=gapTable(B,false);
-  const W=new Map();B.forEach(x=>(x.w||[]).forEach(w=>{if(!W.has(w[0]))W.set(w[0],w[1])}));
-  const wl=[...W.entries()].sort((a,b)=>a[0].localeCompare(b[0],'ko'));
-  const F=B.filter(x=>x.f);
-  return `<div class="bd"><div class="bdl">`+
-   `<div class="card"><h2>지역문제 <small>시·군·구 ${B.length}곳 · ${np}개 · 리더뉴 INDEX 수록</small></h2><div class="fl">${D.fields.filter(f=>G[f]).map(f=>`<span>${E(f)}<b>${G[f][1]}</b></span>`).join('')}</div><p class="srcl">분야 ${AI}</p></div>`+
-   `<div class="card"><h2>와서 돕는 곳 <small>기관 ${wl.length}곳 · 리더뉴 INDEX 수록</small></h2>${wl.length?`<div class="ol">${(OPEN.w?wl:wl.slice(0,24)).map(([n,i])=>i>=0?`<a href="${SUS}${i}" target="_top">${E(n)}</a>`:`<span>${E(n)}</span>`).join('')}</div>${wl.length>24?`<button class="more" data-more="w">${OPEN.w?'접기':'나머지 '+(wl.length-24)+'곳'}</button>`:''}`:'<p class="note">아직 수록된 기관 활동이 없습니다</p>'}</div></div>`+
-   `<div class="card"><h2>비어 있는 분야 ${AI}</h2>${tb}</div>`+
-   `<div class="card"><h2>쓸 수 있는 재원 <small>지방소멸대응기금 2026 배분 ${F.length}곳</small></h2>${F.length?`<div class="fdl">${(OPEN.f?F:F.slice(0,10)).map(x=>`<b>${E(x.n.replace(/^\S+\s/,''))}</b> ${E(x.f[1])}`).join(' · ')}</div>${F.length>10?`<button class="more" data-more="f">${OPEN.f?'접기':'나머지 '+(F.length-10)+'곳'}</button>`:''}${F[0].f[3]?`<p class="srcl">출처: <a href="${E(F[0].f[3])}" target="_blank" rel="noopener">${E(F[0].f[2])}</a></p>`:''}`:'<p class="note">이 시·도에 수록된 배분 지자체가 없습니다</p>'}</div>`+
-   `</div>`}
+  const G={};B.forEach(x=>empty(x).forEach(f=>{G[f]=(G[f]||0)+1}));
+  const nf=B.filter(x=>x.f).length;
+  const c=(k,l,n)=>`<button type="button" data-cf="${E(k)}" class="${CF===k?'on':''}">${E(l)} <small>${n}</small></button>`;
+  const src=CF==='$fund'?(B.find(x=>x.f)||{}).f:null;
+  return `<div class="fx"><span class="fxl">비어 있는 분야 ${AI}</span>${c('','전체',K.length)}${D.fields.filter(f=>G[f]).map(f=>c(f,f,G[f])).join('')}${nf?`<span class="fxs"></span>${c('$fund','지방소멸대응기금 배분',nf)}`:''}</div>`+
+   (src&&src[3]?`<p class="srcl">출처: <a href="${E(src[3])}" target="_blank" rel="noopener">${E(src[2])}</a></p>`:'')}
+function applyCF(K){if(!CF)return K;return K.filter(x=>CF==='$fund'?!!x.f:empty(x).indexOf(CF)>=0)}
 function list(title,cnt,K,top){const n=K.length;if(PG*N>=n)PG=0;
   return `<div class="lrh"><h2>${title} <small>${cnt}</small></h2><span class="lsort"><button data-ls="a" class="on">가나다순</button></span>${pager(n)}</div>${top||''}<div class="lcards">${K.slice(PG*N,PG*N+N).map(card).join('')||''}</div>${n?pager(n,1):'<p class="note">해당 지자체가 없습니다</p>'}`}
 function draw(){
@@ -370,21 +379,22 @@ function draw(){
     $('selw').hidden=false;$('sell').textContent='비어 있는 분야';
     sel.innerHTML=D.fields.filter(f=>G[f]).map(f=>`<option value="${E(f)}"${f===GF?' selected':''}>${E(f)} (${G[f][2]})</option>`).join('');
   }else $('selw').hidden=true;
-  if(V==='sido'){const K=P.find(p=>p[0]===PS)[1].slice().sort((a,b)=>(a.t==='광역'?0:1)-(b.t==='광역'?0:1)||ko(a,b));h=list(E(PS),K.length+'곳',K,PG?'':board(K))}
+  if(V==='sido'){const K=P.find(p=>p[0]===PS)[1].slice().sort((a,b)=>(a.t==='광역'?0:1)-(b.t==='광역'?0:1)||ko(a,b));const K2=applyCF(K);h=list(E(PS)+(CF?' · '+E(CF==='$fund'?'지방소멸대응기금 배분':'비어 있는 분야 '+CF):''),K2.length+'곳',K2,filt(K))}
   else if(V==='gap'){const B=D.L.filter(base);const K=B.filter(x=>(x.g||[]).some(g=>g[0]===GF&&!g[2])).sort(ko);const [,tb]=gapTable(B,true);
-    h=list(`${E(GF)} · 기관 활동 없는 지자체`,K.length+'곳',K,PG?'':`<div class="bd" style="grid-template-columns:minmax(0,1fr)"><div class="card"><h2>비어 있는 분야 ${AI} <small>시·군·구 기준 · 리더뉴 INDEX 수록</small></h2>${tb}</div></div>`)}
+    h=list(`${E(GF)} · 비어 있는 지자체`,K.length+'곳',K,`<div class="fx"><span class="fxl">${AI} 그 분야 지역문제는 수록 · 외부 기관 활동 0건</span></div>`)}
   else if(V==='fund'){const K=D.L.filter(x=>x.f&&(!FP||x.p===FP)).sort(ko);const s=K[0]&&K[0].f[3]?`<p class="srcl" style="margin:-2px 0 10px">출처: <a href="${E(K[0].f[3])}" target="_blank" rel="noopener">${E(K[0].f[2])}</a></p>`:'';
     h=list(`지방소멸대응기금 2026 배분${FP?' · '+E(FP):''}`,K.length+'곳',K,s)}
   else{const K=D.L.slice().sort(ko);h=list('전체',K.length+'곳',K,'')}
   $('res').innerHTML=h;ping()}
-function go(v){V=v;PG=0;OPEN={w:false,f:false};try{history.replaceState(null,'','#'+v)}catch(e){}draw()}
+function go(v){V=v;PG=0;CF='';OPEN={w:false,f:false};try{history.replaceState(null,'','#'+v)}catch(e){}draw()}
 function start(d){D=d;
   const h=(location.hash||'').slice(1);if(['sido','gap','fund','abc'].includes(h))V=h;
   $('nav').addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(!a)return;e.preventDefault();go(a.dataset.v)});
-  $('sel').addEventListener('change',e=>{if(V==='sido')PS=e.target.value;else if(V==='gap')GF=e.target.value;else FP=e.target.value;PG=0;OPEN={w:false,f:false};draw()});
+  $('sel').addEventListener('change',e=>{CF='';if(V==='sido')PS=e.target.value;else if(V==='gap')GF=e.target.value;else FP=e.target.value;PG=0;OPEN={w:false,f:false};draw()});
   $('res').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){OPEN[m.dataset.more]=!OPEN[m.dataset.more];draw();return}
     const p=e.target.closest('[data-pg]');if(p&&!p.disabled){PG+=+p.dataset.pg;draw();$('res').scrollIntoView({block:'start'});return}
-    const r=e.target.closest('tr[data-gf]');if(r){GF=r.dataset.gf;PG=0;draw()}});
+    const r=e.target.closest('tr[data-gf]');if(r){GF=r.dataset.gf;PG=0;draw();return}
+    const c=e.target.closest('[data-cf]');if(c){CF=c.dataset.cf;PG=0;draw()}});
   draw()}
 fetch('lg.json',{cache:'no-cache'}).then(r=>r.json()).then(start).catch(()=>{$('res').innerHTML='<p class="note">자료를 불러오지 못했습니다</p>';ping()});
 }
