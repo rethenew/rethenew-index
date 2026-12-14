@@ -1,6 +1,32 @@
 # index · room-note → main : ✅ 반영
 
-- 브랜치 끝 93d4732 · 갈라진 곳 afde8ac · main afde8ac
+- 브랜치 끝 3ec8635 · 갈라진 곳 5ee89ef · main 5ee89ef
+- 반영: note/assoc/index.html
 - 반영: note/index.html
-- 검사 note/index.html: 1,547,989바이트 · 스크립트 3개 문법 확인
-- 상태: success · 2026-12-14 09:29 KST · 실행 https://github.com/rethenew/rethenew-index/actions/runs/49185284915
+- 반영: note/univ/ev.json
+- 반영: note/univ/index.html
+- 반영: note/univ/index.json
+- 반영: note/univ/links2.json
+- 반영: note/univ/rtn.css
+- 반영: note/univ/s/0.json
+- 반영: note/univ/s/1.json
+- 반영: note/univ/s/10.json
+- 반영: note/univ/s/11.json
+- 반영: note/univ/s/12.json
+- 반영: note/univ/s/13.json
+- 반영: note/univ/s/14.json
+- 반영: note/univ/s/15.json
+- 반영: note/univ/s/2.json
+- 반영: note/univ/s/3.json
+- 반영: note/univ/s/4.json
+- 반영: note/univ/s/5.json
+- 반영: note/univ/s/6.json
+- 반영: note/univ/s/7.json
+- 반영: note/univ/s/8.json
+- 반영: note/univ/s/9.json
+- 반영: note/univ/search.json
+- 반영: note/univ/style.css
+- 검사 note/assoc/index.html: 2,971,787바이트 · 스크립트 1개 문법 확인
+- 검사 note/index.html: 1,556,020바이트 · 스크립트 3개 문법 확인
+- 검사 note/univ/index.html: 61,649바이트 · 스크립트 1개 문법 확인
+- 상태: success · 2026-12-14 09:59 KST · 실행 https://github.com/rethenew/rethenew-index/actions/runs/49188570888
