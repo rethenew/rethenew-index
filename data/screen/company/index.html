@@ -40,7 +40,7 @@ a.lrn:hover b{text-decoration:underline}
 .lgr span{font-size:11px;font-weight:700;background:#F4F7FC;color:#566583;border-radius:999px;padding:1px 7px}
 @media (max-width:600px){#cosc{padding:16px 14px 32px}.lres{padding:14px}.lcards{grid-template-columns:minmax(0,1fr)}}
 #nav{display:flex;gap:6px;max-width:1240px;margin:16px auto 0;padding:0 28px}#nav a{font-size:12.5px;font-weight:700;border:1px solid #D3DDEE;background:#fff;color:#566583;border-radius:999px;padding:5px 11px;text-decoration:none}#nav a.on{background:rgba(102,151,214,.14);border-color:transparent;color:#2F64B0}
-#cosc>*{margin-bottom:16px}
+#cosc>*,#cosc>[data-v]>*{margin-bottom:16px}
 #cosc .lcfsel{display:flex;gap:10px 16px;flex-wrap:wrap}
 #cosc .lcf{flex:1 1 220px;min-width:0}
 #cosc .lcf input{flex:1;min-width:0;font:inherit;font-size:14px;font-weight:700;color:inherit;background:#fff;border:1px solid #D3DDEE;border-radius:10px;padding:9px 10px}
@@ -58,10 +58,17 @@ a.lrn:hover b{text-decoration:underline}
 #cosc .cosc-foot a{color:#2F64B0}
 #cosc .empty{color:#8b90a0;margin:6px 2px}
 #cosc .lcfsel{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.92);border-radius:20px;box-shadow:0 10px 30px rgba(50,100,160,.10);padding:14px 20px}
-#cosc .cosc-g{margin:2px 0 14px;align-items:center}
+#cosc .cosc-g{margin:2px 0 14px;align-items:center;flex-wrap:wrap;row-gap:6px}
+#cosc .lsort{flex-wrap:wrap}
 #cosc .cosc-g .cosc-ai{margin:0 0 0 6px}
 #cosc .lpg b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 #cosc .lnw{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#cosc .cosc-gl{font-size:11.5px;font-weight:800;color:#8b90a0;margin:0 2px 0 10px}
+#cosc .lcards{align-items:stretch}
+#cosc .lcards>.lrw{height:100%;min-height:0;min-width:0;overflow:hidden}
+#cosc .lcards .lgr{flex-wrap:nowrap;overflow:hidden;margin-top:auto;min-width:0;max-width:100%}
+#cosc .lcards .lgr span{white-space:nowrap}
+#cosc .lnw{min-height:2.9em}
 </style>
 </head>
 <body>
@@ -70,7 +77,7 @@ a.lrn:hover b{text-decoration:underline}
  <div data-v="sub">
   <div class="lpick one"><div class="lcfsel"><label class="lcf on"><span>기업 · 업종</span><select id="ind"></select></label></div></div>
   <section class="lres" id="secC">
-    <div class="lrh"><h2 id="ch"></h2><div class="lsort" id="side"><button data-s="S" class="on">사회문제</button><button data-s="E">환경문제</button></div></div>
+    <div class="lrh"><h2 id="ch"></h2><span class="cosc-ai">문제 연결 · 리더뉴 분석(AI 판정)</span></div>
     <div class="lsort cosc-g" id="gpills"></div>
     <div class="lcards" id="ccards"></div>
     <div class="cosc-pg" id="cpg"></div>
@@ -129,25 +136,24 @@ function pickRow(i){
   rs.sort(function(a,b){return (isRep(b[4])?2:b[4]?1:0)-(isRep(a[4])?2:a[4]?1:0)});
   return rs}
 function drawG(){
-  var G=D.meta.grps,ns=D.meta.nso,cs=inds()[S.ind]||[],a=S.side==='S'?0:ns,z=S.side==='S'?ns:G.length,cnt={};
+  var G=D.meta.grps,ns=D.meta.nso,cs=inds()[S.ind]||[],cnt={};
   cs.forEach(function(c){c[3].forEach(function(g){cnt[g]=(cnt[g]||0)+1})});
-  var h='<button data-g=""'+(S.g===null?' class="on"':'')+'>전체 '+cs.length+'</button>';
-  for(var g=a;g<z;g++){if(cnt[g])h+='<button data-g="'+g+'"'+(S.g===g?' class="on"':'')+'>'+esc(G[g])+' '+cnt[g]+'</button>'}
-  $('#gpills').innerHTML=h+'<span class="cosc-ai">문제 연결 · 리더뉴 분석(AI 판정)</span>';
+  var h='<button data-g=""'+(S.g===null?' class="on"':'')+'>전체 '+cs.length+'</button>',seg=function(t,a,z){var x='';for(var g=a;g<z;g++)if(cnt[g])x+='<button data-g="'+g+'"'+(S.g===g?' class="on"':'')+'>'+esc(G[g])+' '+cnt[g]+'</button>';return x?'<span class="cosc-gl">'+t+'</span>'+x:''};
+  $('#gpills').innerHTML=h+seg('사회문제',0,ns)+seg('환경문제',ns,G.length);
 }
 function drawC(){
   var G=D.meta.grps;
   var cs=D.co.map(function(c,i){return [i,c]}).filter(function(x){return x[1][2]===S.ind&&(S.g===null||x[1][3].indexOf(S.g)>=0)});
   cs.sort(function(a,b){return a[1][1].localeCompare(b[1][1],'ko')});
-  $('#ch').innerHTML=esc(S.ind)+(S.g!==null?' · '+esc(G[S.g]):'')+' <small>'+cs.length+'곳</small>';
+  $('#ch').innerHTML=esc(S.ind)+' 기업은 '+(S.g!==null?esc(G[S.g])+' 문제에 무엇을 하나':'어떤 문제에 쓰나')+' <small>'+cs.length+'곳</small>';
   $('#ccards').innerHTML=cs.slice(S.cp*PER,(S.cp+1)*PER).map(function(x){
     var i=x[0],c=x[1],rs=pickRow(i),r=rs[0],sub={};
     rs.forEach(function(q){sub[q[2]]=1});
-    var lines=r?['<b>'+esc(r[3])+'</b>','<small>'+(isRep(r[4])?'<a href="'+esc(r[4])+'" target="_blank" rel="noopener">지속가능경영보고서</a>':src(r[4]))+(rs.length>1?' · 외 '+(rs.length-1)+'건':'')+'</small>']:[];
+    var lines=r?['<b>'+esc(r[3])+'</b>','<small>'+(isRep(r[4])?'<a href="'+esc(r[4])+'" target="_blank" rel="noopener">지속가능경영보고서</a>':src(r[4]))+(rs.length>1?' · 외 '+(rs.length-1)+'건':'')+'</small>']:['<b class="nil">수록된 사업 없음</b>','<small class="nil">—</small>'];
     var m=D.money.filter(function(q){return q[0]===i&&(S.g===null||q[1].indexOf(S.g)>=0)})[0],sp=c[5],nw='';
     if(m)nw=esc(m[3])+(m[4]?' '+esc(m[4]):'')+' <b>'+esc(m[5])+(m[6]?' '+esc(m[6]):'')+'</b> · <a href="'+KIND+esc(m[8])+'" target="_blank" rel="noopener">p.'+esc(m[7])+'</a>';
     else if(sp)nw=esc(sp[5]||'사회공헌 지출')+' '+esc(sp[0])+' <b>'+esc(sp[1])+' '+esc(sp[2])+'</b> · '+(sp[4]?'<a href="'+KIND+esc(sp[4])+'" target="_blank" rel="noopener">p.'+esc(sp[3])+'</a>':'p.'+esc(sp[3]));
-    return card('기업 · '+c[2],c[1],'#o-'+c[6],lines,nw,Object.keys(sub).slice(0,3))}).join('')||'<p class="empty">아직 수록된 기업이 없습니다</p>';
+    return card('기업 · '+c[2],c[1],'#o-'+c[6],lines,nw||'<span class="nil">원문 금액 없음</span>',Object.keys(sub).slice(0,2))}).join('')||'<p class="empty">아직 수록된 기업이 없습니다</p>';
   pager($('#cpg'),cs.length,S.cp,function(p){S.cp=p;drawC();ping()});
 }
 
@@ -185,7 +191,6 @@ function pickCo(name){
 function bind(){
   $('#gpills').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;var v=b.getAttribute('data-g');S.g=v===''?null:+v;S.cp=0;drawG();drawC();ping()});
   $('#ind').addEventListener('change',function(){S.ind=this.value;S.g=null;S.cp=0;drawG();drawC();ping()});
-  $('#side').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.side=b.getAttribute('data-s');S.g=null;S.cp=0;on(this,b);drawG();drawC();ping()});
   $('#wsort').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.wk=b.getAttribute('data-k');S.wp=0;on(this,b);drawW();ping()});
   $('#sites').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;on(this,b);setReg(b.getAttribute('data-r'))});
   $('#cq').addEventListener('change',function(){pickCo(this.value.trim())});
