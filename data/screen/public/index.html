@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko" class="rtn nonote noai">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공공기관 사회적가치 사업</title>
+<meta name="claude:search" content="리더뉴 INDEX susindex 공공기관 본문 칸입니다. 소관 부처·100대 지속가능문제·본사 시·도를 고르면 그 기관들의 사회적가치 사업, 지역 상생 사업, 함께한 지자체·기업·복지기관, 본사 지역 공식 문제를 출처와 함께 카드로 보고, 아래에서 기관 카드를 봅니다. 기존 susindex 목록 화면과 같은 카드 디자인입니다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<!-- style.css = susindex 틀(rethenew-index note/index.html)의 화면 규칙 그대로. 노트 방 틀에 붙일 때는 틀 CSS를 쓴다 -->
+<link rel="stylesheet" href="style.css">
+<style>
+/* 추가 칸만 — 기존 susindex 카드(.lres·.lrw·.lsort·.lpgr)를 그대로 쓰고, 사업 카드 안 내용만 더함 */
+.pmain{max-width:1240px;margin:0 auto;padding:20px max(2.5vw,16px) 28px}
+.pmain .lres{margin-top:14px}
+.lres h2 .xhai{margin-left:6px;vertical-align:2px}
+.pv{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card);box-shadow:var(--sh)}
+.pv .po{font-size:12.5px;color:var(--sub);text-decoration:none;font-weight:700}
+.pv .po:hover{color:var(--nv)}
+.pv b{font-size:15.5px;line-height:1.35}
+.pv p{font-size:13.5px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.pv .pk{font:12.5px 'IBM Plex Mono',monospace;color:var(--fg)}
+.pv .pm{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:12px 'IBM Plex Mono',monospace;color:var(--sub)}
+.pv .xsrc{text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:4px}
+.ppr{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.ppr div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.ppr h3{font-size:14px;margin:0 0 6px}
+.ppr li{list-style:none;font-size:13.5px;margin:5px 0}
+.ppr .xsrc{display:block;white-space:normal;overflow-wrap:anywhere;margin-top:2px;text-decoration:none}
+.ppr ul{padding:0;margin:0}
+.pempty{color:var(--sub);font-size:14px;padding:6px 0}
+.pmain .lsort{flex-wrap:wrap}
+.pmain .lrh{min-width:0}
+/* 휴대폰: 기존 susindex는 고르기 칸을 숨김 → 이 화면에서만 보이게 (넓은 화면은 기존 모양 그대로) */
+@media(max-width:600px){
+.pmain .lsort button{flex:0 0 auto}
+.pmain .lpick:not([hidden]),.pmain .lcfsel,.pmain .lcf{display:block!important}
+.pmain .lcf select{width:100%;font:inherit;font-size:15px;font-weight:700;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px}
+.pmain .lcf span{font-size:12.5px;color:var(--sub)}
+}
+#nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+#nav a{font-size:13px;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:6px 13px;text-decoration:none}
+#nav a.on{background:var(--nv);border-color:var(--nv);color:#fff}
+html.inframe #nav{display:none}
+.pmain{padding-top:0}
+</style>
+</head>
+<body>
+<main class="pmain" id="main">
+  <!-- 왼쪽 메뉴(세부 필터): 노트 방 틀이 susindex 왼쪽 메뉴로 옮겨 보여 줌. 화면 단독으로 열 때만 위에 보임 -->
+  <nav id="nav" class="lsort" aria-label="세부 필터"><a href="#dept" data-m="dept">부처별</a><a href="#grp" data-m="grp">100대 지속가능문제</a><a href="#reg" data-m="reg">시·도별</a><a href="#abc" data-m="abc">가나다순</a></nav>
+  <div class="lpick"><div class="lcfsel"><label class="lcf on"><span id="psell">공공기관 · 소관 부처</span><select id="psel"></select></label></div></div>
+  <div id="pview"></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return '원문'}};
+const CATS=['지역 상생','본업 사회문제 해결','동반성장·일자리','환경경영','안전·윤리'];
+const PB=[['지자체·정부',/지자체|정부|교육청|부처/],['공공기관',/공공|공기업|산하|공단/],['기업',/기업|은행|기업체/],['복지·비영리',/복지|비영리|재단|법인|단체|센터|모금|보훈|협의체|시설|협동조합/],['대학·학교',/대학|학교|교육/]];
+const pbucket=t=>{for(const [n,r] of PB) if(r.test(t||'')) return n; return '기타';};
+const PER=12;
+let D,st={m:'dept',dept:'',reg:'',grp:'',cat:'',pb:'',srt:'n',pg:{}};
+const ping=()=>{try{window.__pingHeight&&window.__pingHeight()}catch(e){}};
+const group=f=>{const g={};D.orgs.forEach((o,k)=>{const v=f(o);if(v)(g[v]=g[v]||[]).push(k)});return g;};
+function pager(key,n){
+  const p=st.pg[key]||0,last=Math.max(0,Math.ceil(n/PER)-1);
+  if(n<=PER) return `<div class="lpgr"><span>1–${n} <small>/ ${n}</small></span></div>`;
+  return `<div class="lpgr"><button type="button" data-pg="${key}" data-d="-1" aria-label="이전" ${p<=0?'disabled':''}><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></button><span>${p*PER+1}–${Math.min(n,(p+1)*PER)} <small>/ ${n}</small></span><button type="button" data-pg="${key}" data-d="1" aria-label="다음" ${p>=last?'disabled':''}><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></button></div>`;
+}
+const page=(key,L)=>{const p=Math.min(st.pg[key]||0,Math.max(0,Math.ceil(L.length/PER)-1));st.pg[key]=p;return L.slice(p*PER,(p+1)*PER);};
+/* 사업 카드 (새로 더한 칸) — 사실은 원문 그대로, 분류는 리더뉴 분석 */
+function pcard(x){
+  const o=D.orgs[x[0]];
+  const kp=x[7].map(a=>`${esc(a[0])} ${esc(a[1])}${esc(a[2])}`).join(' · ');
+  return `<article class="pv"><a class="po" href="#o-${o[0]}">${esc(o[1])}</a><b>${esc(x[1])}</b>${x[3]?`<p>${esc(x[3])}</p>`:''}${kp?`<div class="pk">${kp}</div>`:''}
+  <div class="pm">${x[2]?`<span class="xhai">${esc(x[2])}</span>`:''}${x[4]?`<span>${/^\d{4}$/.test(x[4])?esc(x[4])+'년부터':esc(x[4])}</span>`:''}${x[6]?`<a class="xsrc" href="${esc(x[6])}" target="_blank" rel="noopener">출처 · ${esc(x[5]||host(x[6]))}</a>`:`<span class="xsrc">출처 · ${esc(x[5])}</span>`}</div></article>`;
+}
+function partCard(p){
+  const o=D.orgs[p[0]];
+  return `<article class="pv"><b>${esc(p[1])}</b>${p[2]?`<div class="pm" style="margin-top:0"><span>${esc(p[2])}</span></div>`:''}<a class="po" href="#o-${o[0]}">함께한 기관 · ${esc(o[1])}</a>${p[3]?`<p>${esc(p[3])}</p>`:''}<div class="pm"><a class="xsrc" href="${esc(p[5])}" target="_blank" rel="noopener">출처 · ${esc(host(p[5]))}</a></div></article>`;
+}
+/* 기관 카드 — 기존 susindex 카드 그대로 */
+function orgCard(k){
+  const o=D.orgs[k];
+  return `<div class="lrw"><a class="lrn" href="#o-${o[0]}"><em class="lk">공공기관 · ${esc(o[5])}</em><i class="lo">${esc(o[1].slice(0,2))}</i><b>${esc(o[1])}</b><small>공공기관 · ${esc(o[2])}</small></a>${o[7]?`<div class="lpg"><b>${esc(o[7])}</b>${o[8]?`<small>${esc(o[8])}년부터</small>`:''}</div>`:''}${o[6].length?`<div class="lgr">${o[6].slice(0,3).map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}${o[9]?`<span class="lnw">최근 소식 ${esc(o[9])}</span>`:''}<a class="lgo" href="#o-${o[0]}">기관 페이지</a></div>`;
+}
+function orgSec(title,ks){
+  const S={n:(a,b)=>(D.orgs[b][9]||'').localeCompare(D.orgs[a][9]||''),o:(a,b)=>(D.orgs[a][8]||'9999').localeCompare(D.orgs[b][8]||'9999'),a:(a,b)=>D.orgs[a][1].localeCompare(D.orgs[b][1],'ko')};
+  const L=ks.slice().sort(S[st.srt]);
+  return `<section class="lres"><div class="lrh"><h2>${esc(title)} <small>${L.length}곳</small></h2><span class="lsort"><button data-ls="n" class="${st.srt==='n'?'on':''}">최근 소식 순</button><button data-ls="o" class="${st.srt==='o'?'on':''}">오래 이어온 순</button><button data-ls="a" class="${st.srt==='a'?'on':''}">가나다순</button></span>${pager('org',L.length)}</div><div class="lcards">${page('org',L).map(orgCard).join('')}</div></section>`;
+}
+function itemSec(title,its,key,filterCats){
+  const c={};its.forEach(x=>{const k=x[2]||'분류 전';c[k]=(c[k]||0)+1});
+  const ks=CATS.filter(k=>c[k]).concat(c['분류 전']?['분류 전']:[]);
+  const L=st.cat&&filterCats?its.filter(x=>(x[2]||'분류 전')===st.cat):its;
+  const chips=filterCats&&ks.length>1?`<span class="lsort"><button data-cat="" class="${!st.cat?'on':''}">전체 ${its.length}</button>${ks.map(k=>`<button data-cat="${esc(k)}" class="${st.cat===k?'on':''}">${esc(k)} ${c[k]}</button>`).join('')}</span>`:'';
+  return `<section class="lres"><div class="lrh"><h2>${title} <small>수록 ${L.length}건</small><span class="xhai">분류 · 리더뉴 분석(AI 판정)</span></h2>${chips}${pager(key,L.length)}</div>${L.length?`<div class="pgrid">${page(key,L).map(pcard).join('')}</div>`:'<div class="pempty">아직 출처가 붙은 사업이 없습니다</div>'}</section>`;
+}
+function vDept(){
+  const g=group(o=>o[2]);
+  const ds=Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b,'ko'));
+  if(!st.dept) st.dept=ds[0];
+  sel('공공기관 · 소관 부처',ds.map(d=>[d,`${d} (${g[d].length})`]),st.dept);
+  const set=new Set(g[st.dept]);
+  return itemSec(`${esc(st.dept)} 소관 기관의 사회적가치 사업`,D.items.filter(x=>set.has(x[0])),'it',true)+orgSec(st.dept,g[st.dept]);
+}
+function vReg(){
+  const g=group(o=>o[3]);
+  const rs=Object.keys(g).sort((a,b)=>g[b].length-g[a].length);
+  if(!st.reg) st.reg=rs[0];
+  sel('공공기관 · 본사 시·도',rs.map(r=>[r,`${r} (${g[r].length})`]),st.reg);
+  const ks=g[st.reg],set=new Set(ks);
+  const loc=D.items.filter(x=>set.has(x[0])&&x[2]==='지역 상생');
+  const ps=D.parts.filter(p=>set.has(p[0]));
+  const pc={};ps.forEach(p=>{const b=pbucket(p[2]);pc[b]=(pc[b]||0)+1});
+  const PL=st.pb?ps.filter(p=>pbucket(p[2])===st.pb):ps;
+  const sgs={};ks.forEach(k=>{const o=D.orgs[k];if(o[4])(sgs[o[4]]=sgs[o[4]]||[]).push(k)});
+  const probs=Object.keys(sgs).sort((a,b)=>sgs[b].length-sgs[a].length).map(sg=>{const p=D.prob[st.reg+' '+sg]||[];return p.length?`<div><h3>${esc(sg)} <small>본사 ${sgs[sg].length}곳</small></h3><ul>${p.map(t=>`<li>${esc(t[0])} <a class="xsrc" href="${esc(t[3])}" target="_blank" rel="noopener">출처 · ${esc(t[2])}</a></li>`).join('')}</ul></div>`:''}).join('');
+  const bs=PB.map(b=>b[0]).concat('기타').filter(b=>pc[b]);
+  return itemSec(`${esc(st.reg)} 본사 기관의 지역 상생 사업`,loc,'loc',false)
+   +`<section class="lres"><div class="lrh"><h2>함께한 곳 <small>수록 ${PL.length}건</small></h2><span class="lsort"><button data-pb="" class="${!st.pb?'on':''}">전체 ${ps.length}</button>${bs.map(b=>`<button data-pb="${esc(b)}" class="${st.pb===b?'on':''}">${esc(b)} ${pc[b]}</button>`).join('')}</span>${pager('pt',PL.length)}</div>${PL.length?`<div class="pgrid">${page('pt',PL).map(partCard).join('')}</div>`:'<div class="pempty">아직 출처가 붙은 협력 기록이 없습니다</div>'}</section>`
+   +`<section class="lres"><div class="lrh"><h2>본사 지역 공식 문제</h2></div>${probs?`<div class="ppr">${probs}</div>`:'<div class="pempty">아직 공식 문제 자료가 없습니다</div>'}</section>`
+   +orgSec(st.reg,ks);
+}
+function vGrp(){
+  const g={};D.orgs.forEach((o,k)=>o[10].forEach(a=>(g[a]=g[a]||[]).push(k)));
+  const ps=Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b,'ko'));
+  if(!st.grp) st.grp=ps[0];
+  sel('공공기관 · 100대 지속가능문제 (리더뉴 분석·AI 판정)',ps.map(p=>[p,`${p} (${g[p].length})`]),st.grp);
+  const set=new Set(g[st.grp]);
+  return itemSec(`「${esc(st.grp)}」 사업`,D.items.filter(x=>(x[8]||[]).includes(st.grp)),'it',true)+orgSec(st.grp,g[st.grp]);
+}
+function vAbc(){ $('.lpick').hidden=true; return orgSec('전체',D.orgs.map((o,k)=>k)); }
+function sel(label,opts,v){ $('.lpick').hidden=false;$('#psell').textContent=label;$('#psel').innerHTML=opts.map(([k,t])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`).join(''); }
+function render(){
+  document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.m===st.m);a.setAttribute('aria-current',a.dataset.m===st.m?'page':'false')});
+  $('#pview').innerHTML=st.m==='reg'?vReg():st.m==='abc'?vAbc():st.m==='grp'?vGrp():vDept();
+  ping();
+}
+$('#psel').addEventListener('change',e=>{if(st.m==='reg')st.reg=e.target.value;else if(st.m==='grp')st.grp=e.target.value;else st.dept=e.target.value;st.cat='';st.pb='';st.pg={};render();});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.pg){st.pg[d.pg]=(st.pg[d.pg]||0)+(+d.d);}
+  else if(d.cat!==undefined){st.cat=d.cat;st.pg.it=0;}
+  else if(d.pb!==undefined){st.pb=d.pb;st.pg.pt=0;}
+  else if(d.ls){st.srt=d.ls;st.pg.org=0;}
+  else return;
+  render();
+});
+if(window.parent!==window)document.documentElement.classList.add('inframe');
+const MODES=['dept','grp','reg','abc'];
+function fromHash(){const h=location.hash.slice(1);if(MODES.includes(h)&&h!==st.m){st.m=h;st.cat='';st.pb='';st.pg={};if(D)render();}}
+window.addEventListener('hashchange',fromHash);fromHash();
+fetch('screen.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  D=d;render();
+}).catch(()=>{$('#pview').innerHTML='<div class="pempty">자료를 불러오지 못했습니다</div>';});
+}
+</script>
+</body>
+</html>
