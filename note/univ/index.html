@@ -3,7 +3,14 @@
 <title>리더뉴 INDEX · 대학 (내부 미리보기)</title>
 <meta name="claude:search" content="리더뉴 INDEX 대학 연구 연계 내부 미리보기 페이지입니다. 대학·전문대학·대학원대학을 연구 분야, 정부사업 선정, 시도로 찾고 연구소·장비·교육과정 이름으로 검색하며, 대학별 연계 프로필에서 연구 분야·공동활용 장비·산학협력·기술이전·인재 연계 공시를 연도별로 보고, 정부사업 선정·KCI 발행 학술지·리더뉴 INDEX 기관 연결을 함께 봅니다. 대학알리미 공시 데이터를 모은 대학 디렉터리이자 기관 프로필 형식입니다.">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="rtn.css"></head><body>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="rtn.css"><style>/* 12/14 10:13 단장님 — 기준 줄은 제목 오른쪽, 매니저는 검색창 옆, 두 칸 반반 */
+.uhrow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}.uhrow .uh1{margin:0}.uhrow .uhello{margin:0 0 6px;white-space:nowrap}
+.uaskrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);gap:14px;align-items:stretch;margin:14px 0 0}.uaskrow .uask{margin:0!important}
+.uaskrow .umgrc{margin:0!important;padding:12px 16px!important;display:flex;align-items:center}.uaskrow .umgr{width:100%;gap:12px}.uaskrow .umgr h2{font-size:15px;margin:0}
+.uaskrow+.uchips{margin-top:12px}.c6{grid-column:span 6}.ubento{align-items:start}.ubento .ucard{height:auto}
+@media(max-width:900px){.uaskrow{grid-template-columns:1fr}.c6{grid-column:span 12}}
+</style>
+</head><body>
 <div class="uglow ug1"></div><div class="uglow ug2"></div><div class="uglow ug3"></div><div class="uscrim" id="uscrim"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rtnG" x1=".1" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#6697D6"/><stop offset=".55" stop-color="#6EADCF"/><stop offset="1" stop-color="#88D4C4"/></linearGradient><symbol id="ucomma" viewBox="-4 -4 108 108"><path d="M82,42 C82,61 73,76 52,84 C56,80 57,77 55.6,73.5 A32,32 0 1 1 82,42 Z" fill="url(#rtnG)"/><rect x="33.40" y="30.80" width="4.2" height="10.4" rx="2.1" fill="#1E2F55"/><rect x="52.90" y="30.80" width="4.2" height="10.4" rx="2.1" fill="#1E2F55"/></symbol></defs></svg>
 <div class="app">
@@ -126,11 +133,11 @@ function uHome(P,lab,eq){
  if(!home)return ST.q?ask:'<div class="lhd"><h1>'+(ST.q?'「'+esc(ST.q)+'」 검색':esc(ST.hj==='전체'?'대학 전체':ST.hj)+' <small>'+fmt(P.length)+'곳</small>')+'</h1></div>'+ask;
  var has=function(k){return P.filter(function(i){var l=LK[i];return l&&l[k]&&(!Array.isArray(l[k])||l[k].length);}).length;};
  var rows=[['국가 R&amp;D 과제 (한국연구재단 이알앤디)','nn'],['산업기술 R&amp;D 과제 (KEIT)','nk'],['공공 용역 수행 (나라장터)','nproc'],['이전·판매 희망 기술 (IP-Market, 95곳 조회)','ipm'],['라이즈 수행 (한국대학신문 연재)','anc'],['BK21 교육연구단·팀','bk'],['리더뉴 INDEX 기관 연결','org']];
- return '<p class="uhello">대학알리미 공시DATA 2026.12.11 기준</p><h1 class="uh1">대학 '+fmt(P.length)+'곳의 <em>연구·장비·산학협력</em></h1>'+ask+
+ return '<div class="uhrow"><h1 class="uh1">대학 '+fmt(P.length)+'곳의 <em>연구·장비·산학협력</em></h1><p class="uhello">대학알리미 공시DATA 2026.12.11 기준</p></div><div class="uaskrow">'+ask+'<div class="ucard uglass umgrc"><div class="umgr">'+UCOMMA+'<div style="flex:1"><h2>리더뉴 매니저</h2><div class="usub">정정·추가 요청</div></div><a class="ubtn pri" href="https://rethenew.com/index-ask?from=univ" target="_top" rel="noopener">요청하기</a></div></div></div>'+
  '<div class="uchips"><span class="lb">궁금한 것</span>'+['수소','배터리','해양','돌봄','탄소중립','반도체'].map(function(k){return '<button type="button" class="uchip" data-q="'+k+'">'+k+'</button>';}).join('')+'</div>'+
- '<div class="ubento"><div class="ucard uglass c8"><h2>연결 자료가 있는 대학</h2><div class="ukv">'+rows.map(function(r){return '<span>'+r[0]+'</span><b>'+fmt(has(r[1]))+'곳</b>';}).join('')+'</div><div class="foot"><button type="button" class="ubtn pri sm" data-lm="gov">정부사업 선정별</button><button type="button" class="ubtn sec sm" data-lm="org">INDEX 기관별</button></div></div>'+
- '<div class="ucard uglass c4"><h2>공시 목록 건수</h2><div class="ukv"><span>부설연구소</span><b>'+fmt(lab)+'</b><span>공동활용 장비</span><b>'+fmt(eq)+'</b></div><span class="utag src" style="align-self:flex-start">출처 · 대학알리미</span><div class="foot"><button type="button" class="ubtn sec sm" data-lm="reg">시·도별</button></div></div>'+
- '<div class="ucard uglass c12"><div class="umgr">'+UCOMMA+'<div style="flex:1"><h2>리더뉴 매니저</h2><div class="usub">정정·추가 요청</div></div><a class="ubtn pri" href="https://rethenew.com/index-ask?from=univ" target="_top" rel="noopener">요청하기</a></div></div></div>';
+ '<div class="ubento"><div class="ucard uglass c6"><h2>연결 자료가 있는 대학</h2><div class="ukv">'+rows.map(function(r){return '<span>'+r[0]+'</span><b>'+fmt(has(r[1]))+'곳</b>';}).join('')+'</div><div class="foot"><button type="button" class="ubtn pri sm" data-lm="gov">정부사업 선정별</button><button type="button" class="ubtn sec sm" data-lm="org">INDEX 기관별</button></div></div>'+
+ '<div class="ucard uglass c6"><h2>공시 목록 건수</h2><div class="ukv"><span>부설연구소</span><b>'+fmt(lab)+'</b><span>공동활용 장비</span><b>'+fmt(eq)+'</b></div><span class="utag src" style="align-self:flex-start">출처 · 대학알리미</span><div class="foot"><button type="button" class="ubtn sec sm" data-lm="reg">시·도별</button></div></div>'+
+ '</div>';
 }
 document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-q]');if(!c)return;e.preventDefault();ST.q=c.dataset.q;BST.sel=null;BST.t=null;BST.lim={};list();});
 document.addEventListener('submit',function(e){if(e.target.id!=='uask')return;e.preventDefault();ST.q=document.getElementById('lq').value.trim();var r=document.getElementById('lr');ST.r=r?r.value:'';BST.sel=null;BST.t=null;BST.lim={};list();});
