@@ -470,7 +470,7 @@ html.emb aside { position: static; height: auto; border-top: 1px solid rgb(227, 
 #cosc .lnw b { color: rgb(24, 38, 74); }
 #cosc .lcfsel { background: rgba(255, 255, 255, 0.66); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.92); border-radius: 20px; box-shadow: rgba(50, 100, 160, 0.1) 0px 10px 30px; padding: 14px 20px; }
 /* 리덱스 지역문제 (2026-12-14 22시) — susindex 공공기관 칸과 같은 배열: 제목 → 검색창·범위 탭 → 시·도 고르기 → 지역문제 칸 → 지자체 목록 */
-#pubadd .pc .xhai.gx{color:#9A3B2E;background:rgba(200,90,70,.10)}
+#pubadd .pc .xhai.gx{color:#2F64B0;background:rgba(47,100,176,.12)}
 #main>.lpick{margin-bottom:16px}
 @media(max-width:600px){html.emb .lhd,html.emb .lscope{display:none}}
 html.emb footer.ft{display:none}
@@ -488,7 +488,7 @@ html.emb .xapp{max-width:none!important;padding:0 0 24px!important;margin:0!impo
 .mbox{position:relative;flex:1 1 auto;display:flex;min-height:560px}
 .mmap svg.jg{width:100%;height:auto;flex:1 1 auto;display:block}
 .mmap svg.krmap{width:100%;height:0;flex:1 1 auto;min-height:560px;display:block}
-svg.krmap .krg{fill:#C9DAF0;stroke:#fff;stroke-width:calc(1.2px * var(--k,1.6));transition:fill .15s}
+svg.krmap .krg{fill:#D3E4F1;stroke:#fff;stroke-width:calc(1.2px * var(--k,1.6));transition:fill .15s}
 svg.krmap .krg.go{cursor:pointer}
 svg.krmap .krg.go:hover{fill:#2F64B0}
 svg.krmap .krg.khit,svg.krmap .krg.khit:hover{fill:transparent!important}
@@ -508,34 +508,37 @@ svg.krmap .klead{stroke:#C9D3E2;fill:none}
 .mcs b{color:var(--ink)}
 .mcs a{color:var(--pc)}
 .mcard .mg{display:flex;flex-wrap:wrap;gap:5px}
-.mcard .mg span{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:rgba(200,85,61,.12);color:#A8402B}
-.mcard .mg span.ok{background:rgba(102,151,214,.16);color:#2F64B0}
-.mcard a.mgo{align-self:flex-start;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,#2F64B0,#3E8C9A);border-radius:10px;padding:7px 12px;text-decoration:none;margin-top:2px}
+.mcard .mg span{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#EAF4F7;color:#2F64B0}
+.mcard .mg span.on{background:linear-gradient(90deg,#6697D6,#6EADCF 55%,#88D4C4);color:#fff}
+.mcard .mg span.ok{background:#DDF7EE;color:#157A62}
+.mcard a.mgo{align-self:flex-start;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(110deg,#2F64B0 0%,#3683B8 55%,#2B8C84 100%);border-radius:10px;padding:7px 12px;text-decoration:none;margin-top:2px}
 .mcx{position:absolute;right:8px;top:6px;font:inherit;font-size:18px;line-height:1;border:0;background:none;color:#9AA6BA;cursor:pointer;padding:4px}
+.lgr2{display:inline-flex;align-items:center;gap:6px}.mleg .lgr2 i{display:inline-block;width:120px;height:10px;border-radius:5px;margin:0}.lgr2 em{font-style:normal;font-size:11.5px;color:var(--sub)}
 .lg4{display:inline-flex;align-items:center;gap:0;border-radius:6px;overflow:hidden}
 .lg4 i{display:inline-block;width:28px;height:10px;margin:0;border-radius:0}
 .lg4 em{font-style:normal;font-size:11px;color:var(--sub);margin:0 6px 0 3px}
 .lgn i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid #DDE3EC}
 .mlist ul.one{grid-template-columns:minmax(0,1fr);max-height:none}
 .mrow.nat{grid-template-columns:64px minmax(0,1fr) 80px}
-.mrow.fld{grid-template-columns:120px minmax(0,1fr) 92px;padding:11px 8px}
+.mrow.fld{grid-template-columns:120px minmax(0,1fr) 110px;padding:11px 8px}
 .mrow.fld .mnm{display:flex;flex-direction:column;gap:1px;font-weight:700}
 .mrow.fld .mnm small{font-size:11.5px;font-weight:500;color:var(--sub)}
 .mrow.fld b{font-size:13px;color:var(--sub)}
-.mrow.fld b em{font-style:normal;font-weight:800;color:#C8553D;font-size:14px}
-.mrow.fld.on{background:rgba(200,85,61,.08);box-shadow:inset 3px 0 0 #C8553D;color:var(--ink)}
+.mrow.fld b em{font-style:normal;font-weight:800;color:#18264A;font-size:14px}
+.mrow.fld.on{background:rgba(47,100,176,.08);box-shadow:inset 3px 0 0 #2F64B0;color:var(--ink)}
 .fbar{display:block;height:14px}
-.fbar i.a{display:block;height:100%;background:#DCE8F7;border-radius:4px;overflow:hidden}
-.fbar i.b{display:block;height:100%;background:#C8553D;border-radius:4px 0 0 4px}
+.fbar{background:#EEF3F8;border-radius:4px;overflow:hidden}
+.fbar>i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#88D4C4,#6EADCF 50%,#6697D6)}
+.fbar.sm{height:8px}
 .mnote{margin:10px 2px 0;font-size:12px;color:var(--sub)}
-svg.krmap .krg.n0{fill:#EEF1F6}svg.krmap .krg.n1{fill:#9EC0E8}svg.krmap .krg.n2{fill:#5B8FD3}svg.krmap .krg.n3{fill:#1F4E96}
+svg.krmap .krg.n0{fill:#EEF3F8}svg.krmap .krg.n1{fill:#88D4C4}svg.krmap .krg.n2{fill:#6EADCF}svg.krmap .krg.n3{fill:#2F64B0}
 svg.krmap .krg.go[class*=" n"]:hover{fill-opacity:.85;stroke:#18264A;stroke-width:calc(2px * var(--k,1.6))}
 .sbar{display:block;height:10px}
-.sbar i.a{display:block;height:100%;background:#DCE8F7;border-radius:5px;overflow:hidden}
-.sbar i.b{display:block;height:100%;background:#C8553D;border-radius:5px 0 0 5px}
+.sbar i.a{display:block;height:100%;background:#DCE6F6;border-radius:5px;overflow:hidden}
+.sbar i.b{display:block;height:100%;background:#2F64B0;border-radius:5px 0 0 5px}
 .mhd .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px}
-.mhd .sw.a{background:#DCE8F7}.mhd .sw.b{background:#C8553D}
-.mhd .dots{display:inline-flex;vertical-align:1px}.mhd .dots i{width:8px;height:8px;border-radius:50%;background:#C8553D;display:inline-block}
+.mhd .sw.a{background:#DCE6F6}.mhd .sw.b{background:#2F64B0}
+.mhd .dots{display:inline-flex;vertical-align:1px}.mhd .dots i{width:8px;height:8px;border-radius:50%;background:#2F64B0;display:inline-block}
 .mhd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px;flex-wrap:wrap}
 .mhd b{font-size:18px;font-weight:800;color:var(--ink)}
 .mhd small{font-size:12.5px;color:var(--sub)}
@@ -543,31 +546,31 @@ svg.krmap .krg.go[class*=" n"]:hover{fill-opacity:.85;stroke:#18264A;stroke-widt
 .mlist ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-content:start;max-height:520px;overflow:auto;border-top:1px solid var(--line)}
 .mlist li{border-bottom:1px solid var(--line);min-width:0}
 .mlist li.x{grid-column:1/-1}
-.mrow{width:100%;font:inherit;display:grid;grid-template-columns:minmax(0,1fr) auto 46px;gap:10px;align-items:center;padding:9px 8px;border:0;background:transparent;color:var(--ink);cursor:pointer;text-align:left;font-size:14px}
+.mrow{width:100%;font:inherit;display:grid;grid-template-columns:minmax(0,1fr) 72px 40px;gap:10px;align-items:center;padding:9px 8px;border:0;background:transparent;color:var(--ink);cursor:pointer;text-align:left;font-size:14px}
 .mrow:hover{background:#F2F6FC}
 .mrow.on{background:rgba(102,151,214,.16);box-shadow:inset 3px 0 0 var(--pc);color:var(--pc);font-weight:800}
 .mrow .dots{display:inline-flex;gap:3px}
 .mrow .dots i{width:8px;height:8px;border-radius:50%;background:#E1E7F0}
-.mrow .dots i.f{background:#C8553D}
+.mrow .dots i.f{background:#2F64B0}
 .mrow b{font-size:12.5px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;color:var(--sub)}
 .mxp{padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px;background:#F5F8FD}
 .mxp .ms{font-size:13px;color:var(--sub)}
 .mxp .ms b{color:var(--ink)}
 .mxp .ms a{color:var(--pc)}
 .mxp .mg{display:flex;flex-wrap:wrap;gap:5px}
-.mxp .mg span{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:rgba(200,85,61,.12);color:#A8402B}
-.mxp .mg span.ok{background:rgba(102,151,214,.16);color:#2F64B0}
-.mxp a.mgo{align-self:flex-start;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,#2F64B0,#3E8C9A);border-radius:10px;padding:7px 12px;text-decoration:none}
+.mxp .mg span{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:rgba(47,100,176,.12);color:#2F64B0}
+.mxp .mg span.ok{background:#DDF7EE;color:#157A62}
+.mxp a.mgo{align-self:flex-start;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(110deg,#2F64B0 0%,#3683B8 55%,#2B8C84 100%);border-radius:10px;padding:7px 12px;text-decoration:none}
 .mleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--sub);margin:10px 0 0;align-items:center}
 .mleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .mmap{overflow:hidden}
 @media(max-width:1100px){.mbox{min-height:420px}.mmap svg.krmap{min-height:420px}.tg{grid-template-columns:minmax(0,1fr)}#mapcol{order:2}.tg .rc{display:contents}.tg .rc>.ls2{order:0}.tg .rc>.lpick{order:1}#listcol{order:3}.mmap svg.jg{min-height:420px}}
 @media(max-width:600px){.mmap svg.jg{min-height:340px}.mlist ul{grid-template-columns:minmax(0,1fr);max-height:360px}}
-svg.jg .rg{fill:#F2F4F8;stroke:#fff;stroke-width:calc(1.2px * var(--k,1.5))}
+svg.jg .rg{fill:#EEF3F8;stroke:#fff;stroke-width:calc(1.2px * var(--k,1.5))}
 svg.jg .rg.go{cursor:pointer;transition:filter .15s}
-svg.jg .rg.g0{fill:#DCE8F7}svg.jg .rg.g1{fill:#9EC0E8}svg.jg .rg.g2{fill:#5B8FD3}svg.jg .rg.g3{fill:#1F4E96}svg.jg .rg.g4{fill:#F2F4F8}
-svg.jg .rg.go:hover{filter:brightness(1.08);stroke:#18264A;stroke-width:calc(2px * var(--k,1.5))}
-svg.jg .rg.sel{stroke:#E0533A;stroke-width:calc(3.5px * var(--k,1.5))}
+svg.jg .rg.g0{fill:#DCE6F6}svg.jg .rg.g1{fill:#88D4C4}svg.jg .rg.g2{fill:#6EADCF}svg.jg .rg.g3{fill:#2F64B0}svg.jg .rg.g4{fill:#EEF3F8}
+svg.jg .rg.go:hover{filter:brightness(1.05);filter:brightness(1.08);stroke:#18264A;stroke-width:calc(2px * var(--k,1.5))}
+svg.jg .rg.sel{stroke:#18264A;stroke-width:calc(3.5px * var(--k,1.5))}
 svg.jg .lb{font-size:calc(12.5px * var(--k,1.5));font-weight:800;fill:#18264A;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:calc(3px * var(--k,1.5));stroke-linejoin:round}
 svg.jg .lb.hide{display:none}
 .mtip{position:absolute;z-index:3;pointer-events:none;background:#18264A;color:#fff;border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.45;max-width:230px}
@@ -667,7 +670,7 @@ function card(x){
   const em=empty(x);
   const chips=x.dz.slice(0,3).map(s=>`<span>${E(s)}</span>`).join('')+(x.f?`<span class="fc">기금 ${E(x.f[1])}</span>`:'');
   return `<div class="lrw"><a class="lrn" href="${SUS}${x.i}" target="_top"><em class="lk">지자체 · ${ty}</em><i class="lo">${E(x.n.slice(0,2))}</i><b>${E(x.n)}</b><small></small></a>`+
-   `<div class="lpg"><b>${x.t==='광역'&&!x.g?'시·도 전역 ':''}지역문제 ${x.np}개${em.length?` <em class="ge">· 비어 있는 분야 ${em.length}개</em>`:''}</b><small>${x.no?'사회공헌 기관 '+x.no+'곳':'확인된 사회공헌 기관 없음'}</small></div>`+
+   `<div class="lpg"><b>${x.t==='광역'&&!x.g?'시·도 전역 ':''}지역문제 ${x.np}개</b><small>${x.no?'사회공헌 기관 '+x.no+'곳':'확인된 사회공헌 기관 없음'}</small></div>`+
    `<div class="lgr">${chips}</div><span class="lnw"></span></div>`}
 function pager(n,bot){if(n<=N)return '';const a=PG*N+1,b=Math.min(n,(PG+1)*N);
   return `<div class="lpgr${bot?' lpgb':''}"><button type="button" data-pg="-1" aria-label="이전 ${N}곳"${PG?'':' disabled'}><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></button><span>${a}–${b} <small>/ ${n}</small></span><button type="button" data-pg="1" aria-label="다음 ${N}곳"${b<n?'':' disabled'}><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></button></div>`}
@@ -677,9 +680,12 @@ function gapTable(B,clickable){
 const _x=0;const ARR=d=>`<svg viewBox="0 0 24 24"><path d="${d<0?'M15 6l-6 6 6 6':'M9 6l6 6-6 6'}"></path></svg>`;
 const KRC={se:'서울',bs:'부산',dg:'대구',dj:'대전',us:'울산',sj:'세종',gg:'경기',gw:'강원',cb:'충북',cn:'충남',jb:'전북',jn:'전남',gb:'경북',gn:'경남',jj:'제주',ic:'인천'};
 const byI={};
-const GC=['#DCE8F7','#9EC0E8','#5B8FD3','#1F4E96','#EEF1F6'];
-const LEG=`<div class="mleg"><span>기관 활동 없는 분야</span><span class="lg4">${['0','1','2','3+'].map((t,k)=>`<i style="background:${GC[k]}"></i><em>${t}</em>`).join('')}</span><span class="lgn"><i style="background:${GC[4]}"></i>자료 없음</span>${AI}</div>`;
-function detail(x){return `<div class="mcard"><button type="button" class="mcx" data-mj="" aria-label="닫기">×</button><p class="mck">${x.t==='광역'?'광역':x.n.endsWith('군')?'군':x.n.endsWith('구')?'구':'시'}</p><h3>${E(x.n)}</h3><p class="mcs"><b>지역문제 ${x.np}개</b> · ${x.no?'사회공헌 기관 '+x.no+'곳':'확인된 사회공헌 기관 없음'}</p>${x.g?`<div class="mg">${x.g.map(g=>`<span class="${g[2]?'ok':''}">${E(g[0])} ${g[2]?'활동 '+g[2]+'건':'활동 없음'}</span>`).join('')}</div>`:''}${x.f?`<p class="mcs">${E(x.f[0])} · <b>${E(x.f[1])}</b>${x.f[3]?` · <a href="${E(x.f[3])}" target="_blank" rel="noopener">원문</a>`:''}</p>`:''}<a class="mgo" href="${SUS}${x.i}" target="_top">지자체 페이지 →</a></div>`}
+const CS=['#C9EBE2','#88D4C4','#6EADCF','#6697D6','#2F64B0'];
+const hx=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+function col(t){if(!(t>0))return '#EEF3F8';t=Math.min(1,t);const u=t*(CS.length-1),k=Math.min(CS.length-2,Math.floor(u)),f=u-k,a=hx(CS[k]),b=hx(CS[k+1]);return '#'+a.map((v,m)=>Math.round(v+(b[m]-v)*f).toString(16).padStart(2,'0')).join('')}
+const qn=(x,f)=>(x.q||[]).filter(q=>!f||q[2]===f).length;
+const LEGC=(lab,mx)=>`<div class="mleg"><span>${lab}</span><span class="lgr2"><em>1</em><i style="background:linear-gradient(90deg,${CS.join(',')})"></i><em>${mx}</em></span><span class="lgn"><i style="background:#EEF3F8"></i>0</span></div>`;
+function detail(x){return `<div class="mcard"><button type="button" class="mcx" data-mj="" aria-label="닫기">×</button><p class="mck">${x.t==='광역'?'광역':x.n.endsWith('군')?'군':x.n.endsWith('구')?'구':'시'}</p><h3>${E(x.n)}</h3><p class="mcs"><b>지역문제 ${x.np}개</b> · ${x.no?'사회공헌 기관 '+x.no+'곳':'확인된 사회공헌 기관 없음'}</p>${x.q&&x.q.length?`<div class="mg">${D.fields.filter(f=>qn(x,f)).map(f=>`<span class="${f===NF?'on':''}">${E(f)} ${qn(x,f)}</span>`).join('')}</div>`:''}${x.f?`<p class="mcs">${E(x.f[0])} · <b>${E(x.f[1])}</b>${x.f[3]?` · <a href="${E(x.f[3])}" target="_blank" rel="noopener">원문</a>`:''}</p>`:''}<a class="mgo" href="${SUS}${x.i}" target="_top">지자체 페이지 →</a></div>`}
 function prepKr(kr){
   // 울릉·독도: 큰 덧그림 → 실제 크기에 가깝게 줄여 동해안 옆에
   kr=kr.replace(/<rect class="kins" x="844"[^>]*\/><text class="kinsc"[^>]*>울릉·독도<\/text>(<path class="krg" data-prov="gb"[^>]*aria-label="울릉·독도"[^>]*>[\s\S]*?<\/path>)/,
@@ -689,26 +695,25 @@ function prepKr(kr){
   return kr}
 function cropKr(){document.querySelectorAll('svg.krmap').forEach(v=>{if(v.dataset.cr)return;try{const b=v.getBBox();if(b.width){v.setAttribute('viewBox',`${(b.x-8).toFixed(0)} ${(b.y-8).toFixed(0)} ${(b.width+16).toFixed(0)} ${(b.height+16).toFixed(0)}`);v.dataset.cr=1}}catch(_){}})}
 function natSec(P){if(!GEO)return '';
-  const B=D.L.filter(base);const [G]=gapTable(B,false);const F=D.fields.filter(f=>G[f]);
-  const cnt={};if(NF)B.forEach(x=>{if(empty(x).indexOf(NF)>=0)cnt[x.p]=(cnt[x.p]||0)+1});
-  const bk=n=>!n?0:n<5?1:n<10?2:3;
-  let kr=prepKr(GEO.kr).replace(/class="krg( khit)?"( data-prov="(\w+)")/g,(m,h,a,c)=>{const p=KRC[c];return `class="krg${h||''}${p?' go':''}${NF&&p&&!h?' n'+bk(cnt[p]||0):''}"${a}`});
-  if(NF)kr=kr.replace(/(<text class="krl[^"]*"[^>]*>)([^<]+)(<\/text>)/g,(m,a,t,b)=>{const p=t==='전남광주'?'전남':t;return KRC&&Object.values(KRC).indexOf(p)>=0?`${a}${t} ${cnt[p]||0}${b}`:m});
-  const lg=NF?`<div class="mleg"><span>${E(NF)} · 기관 활동 없는 지자체 수</span><span class="lgn"><i style="background:#EEF1F6"></i>0</span><span class="lgn"><i style="background:${GC[1]}"></i>1–4</span><span class="lgn"><i style="background:${GC[2]}"></i>5–9</span><span class="lgn"><i style="background:${GC[3]}"></i>10곳 이상</span>${AI}</div>`:'';
-  MAPH=`<div class="mpg mmap"><div class="mhd"><span class="crumb">${NF?`<button type="button" data-nf="">전국</button><i>›</i><b>${E(NF)}</b>`:'<b>전국</b>'}</span><small>${NF?`기관 활동 없는 지자체 ${G[NF][2]}곳 · 시·도를 누르면 시·군·구로`:'시·도를 누르면 시·군·구 지도로'}</small></div><svg class="krmap" viewBox="0 0 1000 935" preserveAspectRatio="xMidYMid meet" role="img" aria-label="전국 시도 지도">${kr}</svg><div class="mtip" id="mtip" hidden></div>${lg}</div>`;
-  const mx=Math.max(...F.map(f=>G[f][0]));
-  const li=F.map(f=>{const o=G[f];return `<li><button type="button" class="mrow fld${NF===f?' on':''}" data-nf="${E(f)}"><span class="mnm">${E(f)}</span><span class="fbar"><i class="a" style="width:${(o[0]/mx*100).toFixed(1)}%"><i class="b" style="width:${(o[0]?o[2]/o[0]*100:0).toFixed(1)}%"></i></i></span><b><em>${o[2]}</em> / ${o[0]}곳</b></button></li>`}).join('');
-  return `<div class="mpg mlist"><div class="mhd"><b>지역문제 ${F.length}개 분야</b><small><i class="sw b"></i>외부 기관 활동 없는 지자체 <i class="sw a"></i>그 분야 문제가 수록된 지자체</small></div><ul class="one">${li}</ul><p class="mnote">시·군·구 ${B.length}곳 기준 · 분야와 활동 여부는 리더뉴 분석(AI 판정) · 분야를 누르면 지도와 아래 목록이 그 분야로 바뀝니다</p></div>`}
+  const C={},T={};D.L.forEach(x=>(x.q||[]).forEach(q=>{C[q[2]]=C[q[2]]||{n:0,L:new Set()};C[q[2]].n++;C[q[2]].L.add(x.i)}));
+  const F=D.fields.filter(f=>C[f]);
+  P.forEach(([p,K])=>{T[p]=K.reduce((a,x)=>a+qn(x,NF),0)});const tm=Math.max(1,...Object.values(T));
+  let kr=prepKr(GEO.kr).replace(/class="krg( khit)?"( data-prov="(\w+)")/g,(m,h,a,c)=>{const p=KRC[c];return `class="krg${h||''}${p?' go':''}"${a}${p&&!h?` style="fill:${col(T[p]/tm)}"`:''}`});
+  kr=kr.replace(/(<text class="krl[^"]*"[^>]*>)([^<]+)(<\/text>)/g,(m,a,t,b)=>{const p=t==='전남광주'?'전남':t;return T[p]!=null?`${a}${t} ${T[p]}${b}`:m});
+  MAPH=`<div class="mpg mmap"><div class="mhd"><span class="crumb">${NF?`<button type="button" data-nf="">전국</button><i>›</i><b>${E(NF)}</b>`:'<b>전국</b>'}</span><small>시·도를 누르면 시·군·구 지도로</small></div><svg class="krmap" viewBox="0 0 1000 935" preserveAspectRatio="xMidYMid meet" role="img" aria-label="전국 시도 지도">${kr}</svg><div class="mtip" id="mtip" hidden></div>${LEGC(`${NF?E(NF)+' ':''}지역문제 수록 건수`,tm)}</div>`;
+  const mx=Math.max(...F.map(f=>C[f].n));
+  const li=F.map(f=>{const o=C[f];return `<li><button type="button" class="mrow fld${NF===f?' on':''}" data-nf="${E(f)}"><span class="mnm">${E(f)}</span><span class="fbar"><i style="width:${(o.n/mx*100).toFixed(1)}%"></i></span><b><em>${o.n}건</em> · ${o.L.size}곳</b></button></li>`}).join('');
+  return `<div class="mpg mlist"><div class="mhd"><b>지역문제 ${F.length}개 분야</b><small>막대 = 수록 지역문제 건수 · 곳 = 그 문제가 있는 지자체</small></div><ul class="one">${li}</ul><p class="mnote">지자체 ${D.L.length}곳 공식 계획·통계 원문에서 모은 지역문제 · 분야를 누르면 지도와 아래 목록이 그 분야로 바뀝니다</p></div>`}
 function mapSec(K){if(!GEO)return '';
   const top=K.find(x=>x.t==='광역');const full=top?top.n:'';const g=GEO.pv[full];if(!g)return '';
   const by={};K.forEach(x=>{if(x.t!=='광역'||x.g)by[x.n.split(' ').slice(1).join(' ')||(x.n.startsWith('세종')?'세종시':x.n)]=x});
-  const ge=x=>x.g?Math.min(3,empty(x).length):4;
-  const pv=g[2].replace(/<path class="rg"([^>]*?)data-n="([^"]+)"/g,(m,a,n)=>{const x=by[n];if(!x)return m;return `<path class="rg go g${ge(x)}${QJ===x.i?' sel':''}"${a}data-n="${n}" data-mj="${x.i}"`});
+  const pm=Math.max(1,...Object.values(by).map(x=>qn(x,NF)));
+  const pv=g[2].replace(/<path class="rg"([^>]*?)data-n="([^"]+)"/g,(m,a,n)=>{const x=by[n];if(!x)return m;return `<path class="rg go${QJ===x.i?' sel':''}"${a}data-n="${n}" data-mj="${x.i}" style="fill:${col(qn(x,NF)/pm)}"`});
   const S=Object.values(by).sort(ko);const sx=QJ!=null?byI[QJ]:null;
   const dots=x=>{if(!x.g)return '<span class="dots"></span>';const e=empty(x).length;return `<span class="dots" title="기관 활동 없는 분야 ${e}개">${x.g.map((g,k)=>`<i class="${k<e?'f':''}"></i>`).join('')}</span>`};
-  MAPH=`<div class="mpg mmap"><div class="mhd"><span class="crumb"><button type="button" data-prov="all">전국</button><i>›</i><b>${E(full)}</b></span><small>시·군·구 ${S.length}곳 · 눌러서 보기</small></div><div class="mbox"><svg class="jg" viewBox="0 0 ${g[0]} ${g[1]}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${E(full)} 시군구 지도">${pv}</svg>${sx?detail(sx):''}<div class="mtip" id="mtip" hidden></div></div>${LEG}</div>`;
-  const li=S.map(x=>`<li><button type="button" class="mrow${QJ===x.i?' on':''}" data-mj="${x.i}"><span class="mnm">${E(x.n.split(' ').slice(1).join(' ')||x.n)}</span>${dots(x)}<b>문제 ${x.np}</b></button></li>`).join('');
-  return `<div class="mpg mlist"><div class="mhd"><b>시·군·구 ${S.length}곳</b><small><span class="dots"><i class="f"></i></span> 기관 활동 없는 분야 · 문제 = 수록 지역문제 수</small></div><ul>${li}</ul></div>`}
+  MAPH=`<div class="mpg mmap"><div class="mhd"><span class="crumb"><button type="button" data-prov="all">전국</button><i>›</i><b>${E(full)}</b></span><small>시·군·구 ${S.length}곳 · 눌러서 보기</small></div><div class="mbox"><svg class="jg" viewBox="0 0 ${g[0]} ${g[1]}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${E(full)} 시군구 지도">${pv}</svg>${sx?detail(sx):''}<div class="mtip" id="mtip" hidden></div></div>${LEGC(`${NF?E(NF)+' ':''}지역문제 수록 건수`,pm)}</div>`;
+  const li=S.map(x=>`<li><button type="button" class="mrow${QJ===x.i?' on':''}" data-mj="${x.i}"><span class="mnm">${E(x.n.split(' ').slice(1).join(' ')||x.n)}</span><span class="fbar sm"><i style="width:${(qn(x,NF)/pm*100).toFixed(1)}%"></i></span><b>${qn(x,NF)}건</b></button></li>`).join('');
+  return `<div class="mpg mlist"><div class="mhd"><b>시·군·구 ${S.length}곳</b><small>${NF?E(NF)+' ':''}지역문제 수록 건수</small></div><ul>${li}</ul></div>`}
 function fitMaps(){cropKr();document.querySelectorAll('svg.jg').forEach(v=>{const kept=[];v.querySelectorAll('.lb').forEach(t=>{t.classList.remove('hide')});requestAnimationFrame(()=>{v.querySelectorAll('.lb').forEach(t=>{const r=t.getBoundingClientRect();if(!r.width)return;const hit=kept.some(k=>!(r.right<k.left-2||r.left>k.right+2||r.bottom<k.top||r.top>k.bottom));if(hit)t.classList.add('hide');else kept.push(r)})})});const on=document.querySelector('.mlist .mrow.on');if(on){const u=on.closest('ul');if(u&&u.scrollHeight>u.clientHeight){u.scrollTop=on.parentNode.offsetTop-u.offsetTop-8}}document.querySelectorAll('svg.jg .rg.sel').forEach(e=>e.parentNode.appendChild(e));document.querySelectorAll('svg.jg,svg.krmap').forEach(v=>{let m=null;try{m=v.getScreenCTM()}catch(_){}if(!m||!m.a)return;v.style.setProperty('--k',(1/m.a).toFixed(2))})}
 function probs(title,K,note){
   if(QJ!=null&&!Q&&V==='sido'){const j=K.find(x=>x.i===QJ);if(j){K=[j];title=`${E(j.n)}의 지역문제<button type="button" class="qj" data-mj="">× ${E(PS)} 전체</button>`}}
@@ -719,8 +724,8 @@ function probs(title,K,note){
   if(QF&&!(QF==='$gap'?ng:C[QF]))QF='';
   const S=R.filter(r=>!QF||(QF==='$gap'?r[2]:r[1][2]===QF));const n=S.length;if(QG*N>=n)QG=0;const a=QG*N+1,b=Math.min(n,(QG+1)*N);
   const ch=(k,l,c)=>`<button type="button" data-qf="${E(k)}" class="${QF===k?'on':''}">${E(l)} ${c}</button>`;
-  const pc=([x,q,g])=>{const ty=x.t==='광역'?'':'';return `<article class="pc"><a class="po" href="${SUS}${x.i}" target="_top">${E(x.n)}</a><b>${E(q[0])}</b><p>${E(q[1])}</p><div class="pm"><span class="xhai">${E(q[2])}</span>${g?'<span class="xhai gx">기관 활동 없음</span>':''}${q[4]?`<a class="xsrc" href="${E(q[4])}" target="_blank" rel="noopener" title="${E(q[3])}">출처 · ${E(q[3])}</a>`:(q[3]?`<span class="xsrc" title="${E(q[3])}">출처 · ${E(q[3])}</span>`:'')}</div></article>`};
-  return `<section class="pa"><div class="pah"><h2>${title}<small>수록 ${R.length}건</small><span class="xhai">빈 분야 · 리더뉴 분석(AI 판정)</span></h2><span class="pchips">${ch('','전체',R.length)}${D.fields.filter(f=>C[f]).map(f=>ch(f,f,C[f])).join('')}${ng?ch('$gap','기관 활동 없는 분야',ng):''}</span>${n>N?`<span class="ppg"><button type="button" data-qp="-1" aria-label="이전"${QG?'':' disabled'}>${ARR(-1)}</button><span>${a}–${b} <small>/ ${n}</small></span><button type="button" data-qp="1" aria-label="다음"${b<n?'':' disabled'}>${ARR(1)}</button></span>`:''}</div>${note||''}<div class="pcards">${S.slice(QG*N,QG*N+N).map(pc).join('')}</div></section>`}
+  const pc=([x,q,g])=>{const ty=x.t==='광역'?'':'';return `<article class="pc"><a class="po" href="${SUS}${x.i}" target="_top">${E(x.n)}</a><b>${E(q[0])}</b><p>${E(q[1])}</p><div class="pm"><span class="xhai">${E(q[2])}</span>${q[4]?`<a class="xsrc" href="${E(q[4])}" target="_blank" rel="noopener" title="${E(q[3])}">출처 · ${E(q[3])}</a>`:(q[3]?`<span class="xsrc" title="${E(q[3])}">출처 · ${E(q[3])}</span>`:'')}</div></article>`};
+  return `<section class="pa"><div class="pah"><h2>${title}<small>수록 ${R.length}건</small></h2><span class="pchips">${ch('','전체',R.length)}${D.fields.filter(f=>C[f]).map(f=>ch(f,f,C[f])).join('')}</span>${n>N?`<span class="ppg"><button type="button" data-qp="-1" aria-label="이전"${QG?'':' disabled'}>${ARR(-1)}</button><span>${a}–${b} <small>/ ${n}</small></span><button type="button" data-qp="1" aria-label="다음"${b<n?'':' disabled'}>${ARR(1)}</button></span>`:''}</div>${note||''}<div class="pcards">${S.slice(QG*N,QG*N+N).map(pc).join('')}</div></section>`}
 function list(title,cnt,K,top){const n=K.length;if(PG*N>=n)PG=0;
   return `<div class="lrh"><h2>${title} <small>${cnt}</small></h2><span class="lsort"><button data-ls="a" class="on">가나다순</button></span>${pager(n)}</div>${top||''}<div class="lcards">${K.slice(PG*N,PG*N+N).map(card).join('')||''}</div>${n?pager(n,1):'<p class="note">해당 지자체가 없습니다</p>'}`}
 function draw(){
@@ -740,7 +745,7 @@ function draw(){
     const K=D.L.filter(x=>x.n.toLowerCase().includes(q)||(x.q||[]).some(p=>(p[0]+' '+p[1]+' '+p[2]).toLowerCase().includes(q))).sort(ko);
     hd=`「${E(Q)}」 찾는 중 · 검색창을 비우면 돌아갑니다`;
     pa=probs(`「${E(Q)}」가 들어간 지역문제`,D.L);h=list(`「${E(Q)}」 지자체`,K.length+'곳',K,'')}
-  else if(V==='sido'&&!PS){const K0=D.L.slice().sort(ko);const K=NF?K0.filter(x=>empty(x).indexOf(NF)>=0):K0;LISTH=natSec(P);pa=probs('전국 지자체의 지역문제',K0);h=list(NF?`${E(NF)} · 외부 기관 활동 없는 지자체`:'전국',K.length+'곳',K,'')}
+  else if(V==='sido'&&!PS){const K0=D.L.slice().sort(ko);const K=NF?K0.filter(x=>qn(x,NF)):K0;LISTH=natSec(P);pa=probs('전국 지자체의 지역문제',K0);h=list(NF?`${E(NF)} 지역문제가 있는 지자체`:'전국',K.length+'곳',K,'')}
   else if(V==='sido'){const K=P.find(p=>p[0]===PS)[1].slice().sort((a,b)=>(a.t==='광역'?0:1)-(b.t==='광역'?0:1)||ko(a,b));
     LISTH=mapSec(K);pa=probs(`${E(PS)} 지자체의 지역문제`,K);h=list(E(PS),K.length+'곳',K,'')}
   else if(V==='gap'){const B=D.L.filter(base);const K=B.filter(x=>(x.g||[]).some(g=>g[0]===GF&&!g[2])).sort(ko);hd='비어 있는 분야별로 보는 중 · 그 분야 지역문제는 수록, 외부 기관 활동은 0건';
@@ -755,8 +760,8 @@ function go(v){V=v;NF='';QJ=null;PG=0;QG=0;QF=v==='gap'?null:'';Q='';$('lq').val
 function start(d){D=d;D.L.forEach(x=>{byI[x.i]=x});
   fetch('../../../note/geo.json').then(r=>r.ok?r.json():null).then(g=>{if(g&&g.kr&&g.pv){GEO=g;draw()}}).catch(()=>{});
   addEventListener('resize',fitMaps);
-  $('tg').addEventListener('mousemove',e=>{const t=$('mtip');if(!t)return;const pv=e.target.closest&&e.target.closest('svg [data-prov]');if(pv){const p=KRC[pv.dataset.prov];const K=(D.L.filter(x=>x.p===p));if(!K.length){t.hidden=true;return}const b=K.filter(x=>x.t!=='광역'||x.g);t.innerHTML=NF?`<b>${E(p)}</b>${E(NF)} · 외부 기관 활동 없는 지자체 ${b.filter(x=>empty(x).indexOf(NF)>=0).length}곳`:`<b>${E(p)}</b>시·군·구 ${b.length}곳`;t.hidden=false;const bx=t.parentNode.getBoundingClientRect();t.style.left=Math.min(e.clientX-bx.left+14,bx.width-240)+'px';t.style.top=(e.clientY-bx.top+14)+'px';return}
-  const g=e.target.closest&&e.target.closest('[data-mj]');if(!g||!g.closest('svg')){t.hidden=true;return}const x=byI[+g.dataset.mj];if(!x)return;const em=empty(x);t.innerHTML=`<b>${E(x.n)}</b>지역문제 ${x.np}개 · 사회공헌 기관 ${x.no}곳${x.g?'<br>기관 활동 없는 분야 '+em.length+'개':''}`;t.hidden=false;const bx=t.parentNode.getBoundingClientRect();t.style.left=Math.min(e.clientX-bx.left+14,bx.width-230)+'px';t.style.top=(e.clientY-bx.top+14)+'px'});
+  $('tg').addEventListener('mousemove',e=>{const t=$('mtip');if(!t)return;const pv=e.target.closest&&e.target.closest('svg [data-prov]');if(pv){const p=KRC[pv.dataset.prov];const K=(D.L.filter(x=>x.p===p));if(!K.length){t.hidden=true;return}const b=K.filter(x=>x.t!=='광역'||x.g);t.innerHTML=`<b>${E(p)}</b>${NF?E(NF)+' ':''}지역문제 ${K.reduce((a,x)=>a+qn(x,NF),0)}건 · 지자체 ${K.length}곳`;t.hidden=false;const bx=t.parentNode.getBoundingClientRect();t.style.left=Math.min(e.clientX-bx.left+14,bx.width-240)+'px';t.style.top=(e.clientY-bx.top+14)+'px';return}
+  const g=e.target.closest&&e.target.closest('[data-mj]');if(!g||!g.closest('svg')){t.hidden=true;return}const x=byI[+g.dataset.mj];if(!x)return;const em=empty(x);t.innerHTML=`<b>${E(x.n)}</b>${NF?E(NF)+' 지역문제 '+qn(x,NF)+'건 · ':''}지역문제 ${x.np}개 · 사회공헌 기관 ${x.no}곳`;t.hidden=false;const bx=t.parentNode.getBoundingClientRect();t.style.left=Math.min(e.clientX-bx.left+14,bx.width-230)+'px';t.style.top=(e.clientY-bx.top+14)+'px'});
   $('tg').addEventListener('mouseleave',()=>{const t=$('mtip');if(t)t.hidden=true});
 try{if(parent!==window)document.documentElement.classList.add('emb')}catch(_){}$('hcnt').textContent=D.L.length+'곳';$('scnt').textContent=D.L.length;
   const h=(location.hash||'').slice(1);if(['sido','gap','fund','abc'].includes(h))V=h;if(V==='gap')QF=null;
