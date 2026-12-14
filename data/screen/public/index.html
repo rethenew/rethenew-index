@@ -393,7 +393,8 @@ function draw(){
     $('selw').hidden=false;$('sell').textContent={dept:'공공기관 · 소관 부처',grp:'공공기관 · 100대 지속가능문제 (리더뉴 분석·AI 판정)',reg:'공공기관 · 본사 시·도'}[V];
     sel.innerHTML=G.map(([g,K])=>`<option value="${E(g)}"${g===SV[V]?' selected':''}>${E(g)} (${K.length})</option>`).join('');
     const K=G.find(g=>g[0]===SV[V])[1];h=list(E(SV[V]),K,PG?'':board(K))}
-  $('res').innerHTML=h;ping()}
+  $('res').innerHTML=h;ping();
+  try{if(window.parent!==window){const q=window.parent.document.querySelector('#main .lhd p');if(q)q.textContent={dept:'부처별',grp:'100대 지속가능문제별',reg:'시·도별',abc:'가나다순'}[V]+'로 보는 중 · 왼쪽 메뉴에서 바꿀 수 있습니다'}}catch(e){}}
 function reset(){PG=0;CAT='';PBK='';OPEN={s:false,p:false}}
 function go(v){V=v;reset();try{history.replaceState(null,'','#'+v)}catch(e){}draw()}
 function start(d){D=d;idx();
