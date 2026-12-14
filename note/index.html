@@ -2171,7 +2171,7 @@ const qmatch=(r,q,qj)=>qj?ini(r[1]).includes(q):(r[1].toLowerCase().includes(q.t
 const hl=(s,q)=>{if(!q||/^[ㄱ-ㅎ]+$/.test(q))return E(s);const i=s.toLowerCase().indexOf(q.toLowerCase());return i<0?E(s):E(s.slice(0,i))+'<mark>'+E(s.slice(i,i+q.length))+'</mark>'+E(s.slice(i+q.length))};
 
 function listNav(){const c={전체:VIS.length,기업:NC,공공기관:NP,지자체:NL};
- return `${Object.entries(c).map(([k,n])=>`<a href="#list" data-lf="${k}" class="${LF===k?'on':''}">${k}<small>${n}</small></a>`).join('')}${Object.entries(EXC).map(([k,n])=>`<a href="#list" data-lf="${k}" class="${LF===k?'on':''}">${k}<small>${n.toLocaleString()}</small></a>`).join('')}${[['솔루션 기업','회원 공개 예정']].map(([k,d])=>`<a class="nsoon" aria-disabled="true" tabindex="-1" title="${k} · ${d}">${k}<small>${d}</small></a>`).join('')}${EXC[LF]?'<div id="xnav" class="xnav"></div>':''}${EXC[LF]?'':'<div class="grp">세부 필터</div>'}${(EXC[LF]?[]:mlist()).map(([k,l,d])=>d?`<a class="nsoon" aria-disabled="true" tabindex="-1" title="${l} · ${E(d)}">${l}<small>${E(d)}</small></a>`:`<a href="#list" data-lm="${k}" class="${LM===k?'on':''}">${l}</a>`).join('')}`}
+ return `${Object.entries(c).map(([k,n])=>`<a href="#list" data-lf="${k}" class="${LF===k?'on':''}">${k}<small>${n}</small></a>`).join('')}${EXO().map(([k,n])=>`<a href="#list" data-lf="${k}" class="${LF===k?'on':''}">${k}<small>${n.toLocaleString()}</small></a>`).join('')}${[['솔루션 기업','회원 공개 예정']].map(([k,d])=>`<a class="nsoon" aria-disabled="true" tabindex="-1" title="${k} · ${d}">${k}<small>${d}</small></a>`).join('')}${EXC[LF]?'<div id="xnav" class="xnav"></div>':''}${EXC[LF]?'':'<div class="grp">세부 필터</div>'}${(EXC[LF]?[]:mlist()).map(([k,l,d])=>d?`<a class="nsoon" aria-disabled="true" tabindex="-1" title="${l} · ${E(d)}">${l}<small>${E(d)}</small></a>`:`<a href="#list" data-lm="${k}" class="${LM===k?'on':''}">${l}</a>`).join('')}`}
 /* 12/14 #36 찾는 방법 4칸 고정 — 1칸만 주체별 분류, 2~4칸 공통(100대 지속가능문제 · 시·도/지도 · 가나다) */
 function mlist(){if(LF==='대학')return [['sub','연구 분야별'],['grp','100대 지속가능문제','문제 연결 준비 중'],['reg','시·도별'],['abc','가나다순']];if(LF==='협단체')return [['sub','단체 유형별'],['grp','100대 지속가능문제 영역'],['reg','시·도별'],['abc','가나다순']];return LF==='지자체'?[['sub','시·도별'],['grp','100대 지속가능문제'],['map','지도로'],['abc','가나다순']]:[['sub',LF==='기업'?'산업군별':LF==='공공기관'?'부처별':'산업군 · 부처별'],['grp','100대 지속가능문제'],LF==='기업'?['reg','시·도별','소재지 자료 없음']:['reg',LF==='공공기관'?'시·도별':'시·도별(기관·지자체)'],['abc','가나다순']]}
 
@@ -2216,7 +2216,7 @@ function listView(){if(EXC[LF])return exEmbed();if(LM==='reg'&&!PREG){pregLoad()
  const recent=LSG('ix_recent',[]).filter(i=>IX[i]&&!(IX[i][16]>=0)).slice(0,5);
  const HOME=LF==='전체'&&LM==='sub'&&!LQC;const MLAB={sub:LF==='지자체'?'시·도별':LF==='기업'?'산업군별':LF==='공공기관'?'부처별':'산업군 · 부처별 · 시·도별',grp:'100대 지속가능문제별',reg:'시·도별',abc:'가나다순',map:'지도로'}[LM]||'';
  const top=(PICK?pickHead():HOME?bento(recent):`<div class="lhd"><h1>${LF==='전체'?'전체 기관':LF} <small>${base.length}곳</small></h1><p>${MLAB}로 보는 중 · 왼쪽 메뉴에서 바꿀 수 있습니다</p></div>`)+
- `<div class="ls2"><div class="lscard"><div class="lsbox"><span class="sface" id="lface" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><label for="lq" class="sr">기관 찾기</label><input id="lq" type="search" placeholder="${innerWidth<560?'리뉴에게 물어보세요':'지속가능한 사업, 이제 리뉴에게 물어보세요'}" value="${E(LQC)}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="lac"><button type="button" class="sgo" id="lgo">검색</button></div><div class="lscope" role="tablist" aria-label="검색 범위">${[['전체',VIS.length],['기업',NC],['공공기관',NP],['지자체',NL],...Object.entries(EXC)].map(([k,n])=>`<button type="button" data-lf="${k}" class="${LF===k?'on':''}" aria-selected="${LF===k}">${k}${LF===k?` <em>${n}</em>`:''}</button>`).join('')}</div></div><div id="lac" class="lac" role="listbox" hidden></div></div>`+(HOME&&!PICK?homeTiles():'')+
+ `<div class="ls2"><div class="lscard"><div class="lsbox"><span class="sface" id="lface" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><label for="lq" class="sr">기관 찾기</label><input id="lq" type="search" placeholder="${innerWidth<560?'리뉴에게 물어보세요':'지속가능한 사업, 이제 리뉴에게 물어보세요'}" value="${E(LQC)}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="lac"><button type="button" class="sgo" id="lgo">검색</button></div><div class="lscope" role="tablist" aria-label="검색 범위">${[['전체',VIS.length],['기업',NC],['공공기관',NP],['지자체',NL],...EXO()].map(([k,n])=>`<button type="button" data-lf="${k}" class="${LF===k?'on':''}" aria-selected="${LF===k}">${k}${LF===k?` <em>${n}</em>`:''}</button>`).join('')}</div></div><div id="lac" class="lac" role="listbox" hidden></div></div>`+(HOME&&!PICK?homeTiles():'')+
  
  `<div class="lseg">${[['전체',VIS.length],['기업',NC],['공공기관',NP],['지자체',NL]].map(([k,n])=>`<button data-lf="${k}" class="${LF===k?'on':''}">${k} <small>${n}</small></button>`).join('')}<span class="lsep"></span>${mlist().filter(x=>!x[2]).map(([k,l])=>`<button data-lm="${k}" class="sm ${LM===k?'on':''}">${l.replace(/별$|순$/,'')}로</button>`).join('')}</div>`;
  if(LM==='map'&&LF!=='지자체')LM='sub';const MAPM=LM==='map';if(MAPM){LM='sub';if(!GEO)geoLoad().then(()=>{if(LISTH())render()})}
@@ -2635,7 +2635,7 @@ const CMEYE='<svg class="cmeye" viewBox="-4 -4 108 108" aria-hidden="true"><defs
 function headSkin(){const m=document.getElementById('main');if(m&&!m.querySelector('.ihead'))m.insertAdjacentHTML('afterbegin','<header class="ihead"><span class="t">리더뉴 INDEX</span><span class="itag">공개 · 기업·기관·지자체·대학·협단체</span><span class="asof">매일 새벽 5시 갱신</span></header>');const b=document.querySelector('.ls2 .lsbox');if(b&&!b.querySelector('.cmeye')){const g=b.querySelector('svg');if(g)g.outerHTML=CMEYE}}
 
 /* 12/14 #36 실행하는 쪽 — 대학(대학알리미 공시) · 협단체(A·B 단계만). 원천: 노트 대학 탭 · 협단체 INDEX(12/12). 공개 행 = ex_u.json · ex_n.json */
-const EXC={대학:476,협단체:12180};
+const EXC={대학:476,협단체:12180,지자체:245};const EXO=()=>Object.entries(EXC).filter(([k])=>k!=='지자체');/* 지자체는 맡기는 쪽 목록에 이미 있음 — 화면만 그 방 것 */
 const EXD={},EXP={};let XQ='',XPG=0,XOPEN=-1,XKEY='';
 function exLoad(k){if(!EXP[k])EXP[k]=(k==='대학'?fetch('ex_u.json?v=182126a809'):fetch('ex_n.json?v=182126a809')).then(r=>r.json()).then(d=>{EXD[k]=d}).catch(()=>{EXP[k]=null});return EXP[k]}
 const XINI=s=>[...String(s)].map(c=>{const k=c.charCodeAt(0)-0xAC00;return k>=0&&k<11172?'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(k/588)]:c}).join('');
@@ -2653,7 +2653,7 @@ function exCard(k,d,r,i){const U=k==='대학';const op=XOPEN===i;
  return `<div class="xrw${op?' xop':''}" data-xi="${i}"><button type="button" class="xrn" data-xo="${i}"><em class="xk">협단체 · ${E(T)}</em><b>${E(r[0])}</b><small>${E([r[1],r[2]].filter(Boolean).join(' ')||'소재지 확인 필요')}</small></button><div class="xbd"><b>${E(r[11]||d.cert[r[4]])}</b><small>${tier==='A'?'A 연결 가능':'B 분야 확인'}${r[8]?' · 원문 확인 사업 '+r[8]+'건':''}</small></div><div class="xgr">${r[6].slice(0,3).map(f=>`<span>${E(d.fields[f])}</span>`).join('')}${r[6].length>3?`<span>+${r[6].length-3}</span>`:''}</div>${op?`<dl class="xdl"><dt>단계</dt><dd>${tier==='A'?'A 연결 가능 — 실체·소재지·분야·원문 확인 사업':'B 분야 확인 — 실체·소재지·분야'}</dd><dt>실체</dt><dd>${E(d.cert[r[4]])}${r[4]<4?` <span class="xsrc">출처 · ${E(src)}</span>`:''}</dd><dt>소재지</dt><dd>${E([r[1],r[2]].filter(Boolean).join(' ')||'확인 필요')}${r[12]?' (사업지)':''}</dd><dt>분야</dt><dd>${r[6].length?r[6].map(f=>E(d.fields[f])).join(' · '):'확인 필요'} <span class="xai">${r[7]?'사업 원문 기준':'리더뉴 분석(AI 판정)'}</span></dd><dt>원문 확인 사업</dt><dd>${r[8]?r[8]+'건 · 함께한 기업·기관·지자체 '+r[9]+'곳 (리더뉴 INDEX 수록 기준)':'없음'}</dd>${r[10]?`<dt>등록기관</dt><dd>${E(r[10])}</dd>`:''}${r[11]?`<dt>${r[4]===3?'설립목적':'주된사업'}</dt><dd>${E(r[11])}</dd>`:''}</dl><p class="xsrcl">출처 · 재정경제부 공익법인·공익단체 지정누계 · 행정안전부 비영리민간단체 등록현황 · 부처 소관 비영리법인 현황 · 기준일 ${E(d.asof)} · 정정·추가 요청은 아래 문의</p>`:''}</div>`}
 function exView(){const k=LF,d=EXD[k],U=k==='대학';
  const head2=`<div class="lhd"><h1>${k} <small>${EXC[k].toLocaleString()}곳</small></h1><p>${U?'대학알리미 공시 기준 · 문제 연결은 준비 중':'공식 등록·지정이 확인된 단체 중 분야까지 확인된 곳(A·B 단계)만'}</p></div>`;
- const box=`<div class="ls2"><div class="lscard"><div class="lsbox"><span class="sface" id="lface" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><label for="xq" class="sr">${k} 찾기</label><input id="xq" type="search" placeholder="${k} 이름${U?' · 연구 분야':' · 주된사업'} · 초성" value="${E(XQ)}" autocomplete="off"><button type="button" class="sgo" id="xgo">검색</button></div><div class="lscope" role="tablist" aria-label="검색 범위">${[['전체',VIS.length],['기업',NC],['공공기관',NP],['지자체',NL],...Object.entries(EXC)].map(([kk,n])=>`<button type="button" data-lf="${kk}" class="${LF===kk?'on':''}" aria-selected="${LF===kk}">${kk}${LF===kk?` <em>${n.toLocaleString()}</em>`:''}</button>`).join('')}</div></div></div>`;
+ const box=`<div class="ls2"><div class="lscard"><div class="lsbox"><span class="sface" id="lface" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><label for="xq" class="sr">${k} 찾기</label><input id="xq" type="search" placeholder="${k} 이름${U?' · 연구 분야':' · 주된사업'} · 초성" value="${E(XQ)}" autocomplete="off"><button type="button" class="sgo" id="xgo">검색</button></div><div class="lscope" role="tablist" aria-label="검색 범위">${[['전체',VIS.length],['기업',NC],['공공기관',NP],['지자체',NL],...EXO()].map(([kk,n])=>`<button type="button" data-lf="${kk}" class="${LF===kk?'on':''}" aria-selected="${LF===kk}">${kk}${LF===kk?` <em>${n.toLocaleString()}</em>`:''}</button>`).join('')}</div></div></div>`;
  if(!d){exLoad(k).then(()=>{if(LISTH()&&LF===k)render()});return head2+box+`<p class="note">${k} 목록을 불러오는 중…</p>`}
  if(LM==='map'||(U&&LM==='grp'))LM='sub';
  const [G,keys]=exGroups(k,d);let idx,title;
@@ -2677,8 +2677,8 @@ document.addEventListener('click',ev=>{const p=ev.target.closest&&ev.target.clos
 function homeRow(){const side=document.querySelector('.xhside');const ls=document.querySelector('#main .ls2');if(!side||!ls||ls.parentNode.classList.contains('lsrow'))return;const w=document.createElement('div');w.className='lsrow';ls.parentNode.insertBefore(w,ls);w.appendChild(ls);w.appendChild(side);
 }
 /* 12/14 09:50 단장님 「구성한 게 다 없어졌다」 — 대학·협단체는 그 방이 만든 화면(대학 탭 · 협회·단체 INDEX)을 그대로 넣고, 왼쪽 메뉴도 그 화면 메뉴를 그대로 띄움 */
-const XSRC={대학:'univ/index.html',협단체:'assoc/index.html'};let XFR=null,XFK='';
-const XCSS=`@media(min-width:601px){html body aside,html body .app>aside,html body .uhead,html body .uglow,html body .uscrim,html body .kfoot,html body #side,html body .head,html body .glow,html body .scrim,html body .burger{display:none!important}html body .app{display:block!important;min-height:0!important;padding:0!important}html body .mcol{margin:0!important;padding:0!important}html body .main{margin-left:0!important;padding:0 0 24px!important}html body main#app{padding-left:0!important;padding-right:0!important;margin:0!important}}@media(min-width:901px){html body .ubento .ucard .foot{margin-top:14px!important}html body .ubento .ucard{min-height:0!important;height:auto!important}}.hello{display:none!important}html,body{background:transparent!important;overflow:hidden!important}`;
+const XSRC={대학:'univ/index.html',협단체:'assoc/index.html',지자체:'../data/screen/map/index.html'};/* 12/14 지자체 = 리덱스 지역문제 화면(총괄) */let XFR=null,XFK='';
+const XCSS=`@media(min-width:601px){html body .xapp{display:block!important}html body aside,html body .app>aside,html body .uhead,html body .uglow,html body .uscrim,html body .kfoot,html body #side,html body .head,html body .glow,html body .scrim,html body .burger{display:none!important}html body .app{display:block!important;min-height:0!important;padding:0!important}html body .mcol{margin:0!important;padding:0!important}html body .main{margin-left:0!important;padding:0 0 24px!important}html body main#app{padding-left:0!important;padding-right:0!important;margin:0!important}}@media(min-width:901px){html body .ubento .ucard .foot{margin-top:14px!important}html body .ubento .ucard{min-height:0!important;height:auto!important}}.hello{display:none!important}html,body{background:transparent!important;overflow:hidden!important}`;
 function exEmbed(){return `<div class="xemb" id="xemb"></div>`}
 function xPlace(){const slot=document.getElementById('xemb');if(!EXC[LF]){if(XFR)XFR.style.display='none';return}
  if(!XFR){XFR=document.createElement('iframe');XFR.className='xfr';XFR.title='실행하는 쪽 화면';XFR.setAttribute('scrolling','no');XFR.addEventListener('load',xInit)}
@@ -2785,7 +2785,7 @@ addEventListener('hashchange',()=>{render().then(()=>scrollTo(0,0))});render();
 })();
 </script>
 <style>html.emb,html.emb body{overflow:hidden}html.emb .app{min-height:0}html.emb aside{position:static;height:auto;border-top:1px solid #e3e6ec}</style>
-<!-- 12/14 리덱스 공공기관 — 공공기관 본문 칸(부처별·100대 지속가능문제·시·도별)에 사회적가치 사업·지역 상생·함께한 곳·본사 지역 공식 문제를 더함 (단장님 21:01 「기존 susindex를 최대한 살리고 필요한 부분만」·21:09 「여기에 연동」). 기존 고르기·기관 카드·왼쪽 메뉴는 그대로. 원본: rethenew-data indexes/public/screen/ (build_screen.py) → 데이터 note/pubadd.json -->
+<!-- 12/14 리덱스 공공기관 — 공공기관 본문 칸(부처별·100대 지속가능문제·시·도별)에 사회적가치 사업·지역 상생·함께한 곳·본사 지역 공식 문제를 더함 (단장님 21:01 「기존 susindex를 최대한 살리고 필요한 부분만」·21:09 「여기에 연동」). 기존 고르기·기관 카드·왼쪽 메뉴는 그대로. 원본: rethenew-data indexes/public/screen/ (build_screen.py) → 공개 data/screen/public/screen.json (총괄 12/14 21:40 — 복사본 없이 원본 화면 자료를 읽음) -->
 <style>
 #pubadd{display:flex;flex-direction:column;gap:16px;margin:0 0 16px}
 #pubadd .pa{background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.92);border-radius:20px;padding:16px 20px;box-shadow:0 10px 30px rgba(50,100,160,.1);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);min-width:0}
@@ -2829,7 +2829,7 @@ addEventListener('hashchange',()=>{render().then(()=>scrollTo(0,0))});render();
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return '원문'}}
   function pb(t){for(var i=0;i<PB.length;i++)if(PB[i][1].test(t||''))return PB[i][0];return '기타'}
-  function load(){if(!PAP)PAP=fetch('pubadd.json?v=20261214').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){PA=d;PA.byI=new Map(d.orgs.map(function(o,k){return [o[0],k]}));run()}).catch(function(){PAP=null});return PAP}
+  function load(){if(!PAP)PAP=fetch('../data/screen/public/screen.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){PA=d;PA.byI=new Map(d.orgs.map(function(o,k){return [o[0],k]}));run()}).catch(function(){PAP=null});return PAP}
   function ctx(){
     try{
       if(!/^#?(list)?$/.test(location.hash||''))return null;
@@ -2905,4 +2905,207 @@ addEventListener('hashchange',()=>{render().then(()=>scrollTo(0,0))});render();
   try{run()}catch(e){}
 })();
 </script>
+
+<!-- 12/14 리덱스 기업 — 기업 칸 세부 필터 「산업군별 문제」·「사업 지역별」(원본 rethenew-data indexes/company/screen/tools/src · 붙이기 = 그 방 assemble.py 미리보기 그대로, 자료는 공개 data/screen/company/) — 총괄 12/14 21:40 -->
+<style>#cosc>*{margin-bottom:16px}
+#cosc .lcfsel{display:flex;gap:10px 16px;flex-wrap:wrap}
+#cosc .lcf{flex:1 1 220px;min-width:0}
+#cosc .lcf input{flex:1;min-width:0;font:inherit;font-size:14px;font-weight:700;color:inherit;background:#fff;border:1px solid #D3DDEE;border-radius:10px;padding:9px 10px}
+#cosc .cosc-ai{margin:-4px 0 10px;font-size:11.5px;font-weight:700;color:#2F64B0}
+#cosc .lrw[data-g]{cursor:pointer}
+#cosc .lrw.on{box-shadow:0 0 0 2px #2F64B0,0 10px 30px rgba(50,100,160,.10)}
+#cosc .lpg small a,#cosc .lnw a{color:#2F64B0;font-weight:700}
+#cosc .lpg .nil{color:#8b90a0}
+#cosc .lnw b{color:#18264A}
+#cosc .cosc-dz{margin-top:12px}
+#cosc .cosc-dz a{text-decoration:none;color:inherit}
+#cosc .cosc-pg{display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0 2px;font-size:13px;color:#566583}
+#cosc .cosc-pg button{width:32px;height:32px;border-radius:10px;border:1px solid #D3DDEE;background:#fff;color:#18264A;cursor:pointer;font-size:15px}
+#cosc .cosc-pg button:disabled{opacity:.35;cursor:default}
+#cosc .cosc-foot{font-size:12.5px;color:#566583}
+#cosc .cosc-foot a{color:#2F64B0}
+#cosc .empty{color:#8b90a0;margin:6px 2px}
+#cosc .lcfsel{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.92);border-radius:20px;box-shadow:0 10px 30px rgba(50,100,160,.10);padding:14px 20px}
+</style><template id="cosc-t"><div id="cosc">
+ <div data-v="sub">
+  <div class="lpick one"><div class="lcfsel"><label class="lcf on"><span>기업 · 업종</span><select id="ind"></select></label></div></div>
+  <section class="lres" id="secG">
+    <div class="lrh"><h2 id="gh"></h2><div class="lsort" id="side"><button data-s="S" class="on">사회문제</button><button data-s="E">환경문제</button></div></div>
+    <p class="cosc-ai">리더뉴 분석(AI 판정) · 리더뉴 INDEX 수록 기업 수</p>
+    <div class="lcards" id="gcards"></div>
+  </section>
+  <section class="lres" id="secC">
+    <div class="lrh"><h2 id="ch"></h2><div class="lsort" id="csort"><button data-o="ko" class="on">가나다순</button><button data-o="m">금액 원문 있는 곳</button></div></div>
+    <div class="lcards" id="ccards"></div>
+    <div class="cosc-pg" id="cpg"></div>
+  </section>
+ </div>
+ <div data-v="reg">
+  <div class="lpick one"><div class="lcfsel cosc-row">
+    <label class="lcf on"><span>기업</span><input id="cq" list="cl" placeholder="기업 이름"><datalist id="cl"></datalist></label>
+    <label class="lcf on"><span>시·도</span><select id="ps"></select></label>
+    <label class="lcf on"><span>시·군·구</span><select id="ss"></select></label>
+  </div></div>
+  <section class="lres" id="secR">
+    <div class="lrh"><h2 id="rh">사업 지역의 공식 문제</h2><div class="lsort" id="sites"></div></div>
+    <p class="cosc-ai">출처 · 지역사회보장계획 · 정부 지정</p>
+    <div class="lcards" id="rcards"></div>
+    <div class="lgr cosc-dz" id="dz"></div>
+  </section>
+  <section class="lres" id="secW">
+    <div class="lrh"><h2 id="wh">이 지역에서 활동한 곳</h2><div class="lsort" id="wsort"><button data-k="" class="on">전체</button><button data-k="C">기업</button><button data-k="P">공공기관</button></div></div>
+    <div class="lcards" id="wcards"></div>
+    <div class="cosc-pg" id="wpg"></div>
+  </section>
+ </div>
+  <p class="cosc-foot" id="foot"></p>
+</div>
+</template>
+<script>window.COSC_DEFER=true;window.COSC_BASE='../data/screen/company/';</script><script>/* 리덱스 기업 — susindex 기업 첫 화면 (note/index.html 목록 화면의 lres·lcards·lrw 모양 그대로) */
+(function(){
+'use strict';
+var BASE=window.COSC_BASE||'';
+var $=function(s){return document.querySelector('#cosc '+s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var KIND='https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=';
+var CO_URL=function(id){return 'https://rethenew.com/company?org='+encodeURIComponent(id)};
+var ORG_URL=function(n,k){return 'https://rethenew.com/'+(k==='P'?'public':'company')+'?org='+encodeURIComponent((k==='P'?'P:':'C:')+String(n).replace(/\s+/g,''))};
+var PER=12,D,R,S={ind:'',side:'S',g:null,co:'ko',cp:0,reg:null,wk:'',wp:0};
+var ping=function(){if(window.__pingHeight)window.__pingHeight()};
+function host(u){try{return new URL(u).hostname.replace(/^www\.|^m\.|^n\./,'')}catch(e){return '원문'}}
+function src(u,l){return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">출처 · '+esc(l||host(u))+'</a>':'<span class="nil">원문 미확인</span>'}
+function on(box,b){[].forEach.call(box.children,function(x){x.classList.toggle('on',x===b)})}
+function pager(el,n,p,cb){var pages=Math.ceil(n/PER);if(pages<2){el.innerHTML='';return}
+  el.innerHTML='<button aria-label="이전"'+(p?'':' disabled')+'>‹</button><span>'+(p*PER+1)+'–'+Math.min(n,(p+1)*PER)+' / '+n+'</span><button aria-label="다음"'+(p<pages-1?'':' disabled')+'>›</button>';
+  el.children[0].onclick=function(){cb(p-1)};el.children[2].onclick=function(){cb(p+1)}}
+function inds(){var m={};D.co.forEach(function(c){(m[c[2]]=m[c[2]]||[]).push(c)});return m}
+function card(kick,name,href,lines,nw,chips,extra,sel){
+  var h='<div class="lrw'+(sel?' on':'')+'"'+(extra||'')+'>'+(href?'<a class="lrn" href="'+href+'"'+(href.charAt(0)==='#'?'':' target="_top"')+'>':'<span class="lrn">')+'<em class="lk">'+esc(kick)+'</em><b>'+esc(name)+'</b>'+(href?'</a>':'</span>');
+  if(lines.length)h+='<div class="lpg">'+lines.join('')+'</div>';
+  if(nw)h+='<span class="lnw">'+nw+'</span>';
+  if(chips&&chips.length)h+='<div class="lgr">'+chips.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>';
+  return h+'</div>'}
+
+/* ① 업종 → 문제 */
+function drawG(){
+  var G=D.meta.grps,ns=D.meta.nso,cs=inds()[S.ind]||[],a=S.side==='S'?0:ns,z=S.side==='S'?ns:G.length,cnt={};
+  cs.forEach(function(c){c[3].forEach(function(g){cnt[g]=(cnt[g]||0)+1})});
+  $('#gh').innerHTML=esc(S.ind)+' <small>보고서 발행 '+cs.length+'곳</small>';
+  var h='';
+  for(var g=a;g<z;g++){if(!cnt[g])continue;
+    var names=cs.filter(function(c){return c[3].indexOf(g)>=0}).map(function(c){return c[1]});
+    h+=card(g<ns?'사회문제':'환경문제',G[g],'',['<b>수록 기업 '+cnt[g]+'곳</b>'],'',names.slice(0,4).concat(names.length>4?['외 '+(names.length-4)]:[]),' data-g="'+g+'"',S.g===g)}
+  $('#gcards').innerHTML=h||'<p class="empty">아직 수록된 사업이 없습니다</p>';
+}
+function drawC(){
+  var G=D.meta.grps;
+  var cs=D.co.map(function(c,i){return [i,c]}).filter(function(x){return x[1][2]===S.ind&&(S.g===null||x[1][3].indexOf(S.g)>=0)});
+  var mon=function(i){return D.money.filter(function(m){return m[0]===i&&(S.g===null||m[1].indexOf(S.g)>=0)})};
+  if(S.co==='m')cs=cs.filter(function(x){return mon(x[0]).length||x[1][5]});
+  cs.sort(function(a,b){return a[1][1].localeCompare(b[1][1],'ko')});
+  $('#ch').innerHTML=esc(S.ind)+(S.g!==null?' · '+esc(G[S.g]):'')+' <small>'+cs.length+'곳</small>';
+  $('#ccards').innerHTML=cs.slice(S.cp*PER,(S.cp+1)*PER).map(function(x){
+    var i=x[0],c=x[1],seen={},sub={};
+    var rs=D.rows.filter(function(r){return r[0]===i&&(S.g===null||r[1]===S.g)}).filter(function(r){sub[r[2]]=1;if(seen[r[3]])return false;seen[r[3]]=1;return true});
+    var lines=[];rs.slice(0,2).forEach(function(r){lines.push('<b>'+esc(r[3])+'</b><small>'+src(r[4])+'</small>')});
+    if(rs.length>2)lines.push('<small>외 사업 '+(rs.length-2)+'건</small>');
+    var nw=mon(i).slice(0,2).map(function(m){return esc(m[2])+' · '+esc(m[3])+(m[4]?' '+esc(m[4]):'')+' <b>'+esc(m[5])+(m[6]?' '+esc(m[6]):'')+'</b> · <a href="'+KIND+esc(m[8])+'" target="_blank" rel="noopener">보고서 p.'+esc(m[7])+'</a>'});
+    var sp=c[5];
+    if(sp)nw.push(esc(sp[5]||'사회공헌 지출')+' '+esc(sp[0])+' <b>'+esc(sp[1])+' '+esc(sp[2])+'</b> · '+(sp[4]?'<a href="'+KIND+esc(sp[4])+'" target="_blank" rel="noopener">보고서 p.'+esc(sp[3])+'</a>':'보고서 p.'+esc(sp[3])));
+    return card('기업 · '+c[2],c[1],'#o-'+c[6],lines,nw.join('<br>'),Object.keys(sub).slice(0,3))}).join('')||'<p class="empty">아직 수록된 기업이 없습니다</p>';
+  pager($('#cpg'),cs.length,S.cp,function(p){S.cp=p;drawC();ping()});
+}
+
+/* ② 사업 지역 */
+function regById(id){for(var i=0;i<R.reg.length;i++)if(R.reg[i][0]===id)return R.reg[i];return null}
+function fillProv(){var ps={};R.reg.forEach(function(r){ps[r[1]]=1});
+  $('#ps').innerHTML='<option value="">— 시·도 고르기</option>'+Object.keys(ps).sort(function(a,b){return a.localeCompare(b,'ko')}).map(function(p){return '<option>'+esc(p)+'</option>'}).join('')}
+function fillSg(p,sel){$('#ss').innerHTML='<option value="">— 시·군·구 고르기</option>'+R.reg.filter(function(r){return r[1]===p}).map(function(r){return '<option value="'+esc(r[0])+'"'+(r[0]===sel?' selected':'')+'>'+esc(r[2])+'</option>'}).join('')}
+function drawR(){
+  var r=S.reg&&regById(S.reg);
+  $('#secW').hidden=!r;
+  if(!r){$('#rh').textContent='사업 지역의 공식 문제';$('#rcards').innerHTML='<p class="empty">기업이나 시·군·구를 고르세요</p>';$('#dz').innerHTML='';return}
+  $('#rh').innerHTML=esc(r[3])+' <small>공식 문제 '+r[4].length+'</small>';
+  $('#rcards').innerHTML=r[4].map(function(p){return card(p[1]||'지역 문제',p[0],'',['<small>'+src(p[4],p[3])+'</small>'],'',[])}).join('')||'<p class="empty">아직 출처가 붙은 지역 문제가 없습니다</p>';
+  $('#dz').innerHTML=r[5].map(function(d){return '<span><a href="'+esc(d[3])+'" target="_blank" rel="noopener" title="'+esc(d[2])+'">'+esc(d[0])+' · '+esc(d[1])+'</a></span>'}).join('');
+  drawW();
+}
+function drawW(){
+  var r=regById(S.reg);if(!r)return;
+  var hs=r[6].filter(function(x){return !S.wk||x[1]===S.wk}).sort(function(a,b){var x=a[3].some(function(t){return t[1]})?0:1,y=b[3].some(function(t){return t[1]})?0:1;return x-y||a[0].localeCompare(b[0],'ko')});
+  $('#wh').innerHTML='이 지역에서 활동한 곳 <small>'+hs.length+'곳</small>';
+  $('#wcards').innerHTML=hs.slice(S.wp*PER,(S.wp+1)*PER).map(function(x){
+    return card((x[1]==='P'?'공공기관':'기업')+' · '+x[2],x[0],x[4]>=0?'#o-'+x[4]:'',x[3].map(function(t){return '<b>'+esc(t[0])+'</b><small>'+src(t[1])+'</small>'}),'',[])}).join('')||'<p class="empty">아직 수록된 활동이 없습니다</p>';
+  pager($('#wpg'),hs.length,S.wp,function(p){S.wp=p;drawW();ping()});
+}
+function setReg(id){S.reg=id||null;S.wp=0;var r=regById(id);if(r){$('#ps').value=r[1];fillSg(r[1],id)}drawR();ping()}
+function pickCo(name){
+  var c=null;D.co.forEach(function(x){if(x[1]===name)c=x});
+  var box=$('#sites');if(!c){box.innerHTML='';return}
+  if(!c[4].length){box.innerHTML='';setReg(null);$('#rcards').innerHTML='<p class="empty">아직 수록된 사업 지역이 없습니다</p>';return}
+  box.innerHTML=c[4].map(function(s,i){var r=regById(s[0]);return r?'<button data-r="'+esc(s[0])+'"'+(i===0?' class="on"':'')+'>'+esc(r[3])+'</button>':''}).join('');
+  setReg(c[4][0][0]);
+}
+
+function bind(){
+  $('#gcards').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;var g=+b.getAttribute('data-g');S.g=S.g===g?null:g;S.cp=0;drawG();drawC();ping();if(S.g!==null)$('#secC').scrollIntoView({behavior:'smooth',block:'start'})});
+  $('#ind').addEventListener('change',function(){S.ind=this.value;S.g=null;S.cp=0;drawG();drawC();ping()});
+  $('#side').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.side=b.getAttribute('data-s');S.g=null;S.cp=0;on(this,b);drawG();drawC();ping()});
+  $('#csort').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.co=b.getAttribute('data-o');S.cp=0;on(this,b);drawC();ping()});
+  $('#wsort').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.wk=b.getAttribute('data-k');S.wp=0;on(this,b);drawW();ping()});
+  $('#sites').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;on(this,b);setReg(b.getAttribute('data-r'))});
+  $('#cq').addEventListener('change',function(){pickCo(this.value.trim())});
+  $('#ps').addEventListener('change',function(){fillSg(this.value,'');$('#sites').innerHTML='';setReg(null)});
+  $('#ss').addEventListener('change',function(){$('#sites').innerHTML='';setReg(this.value)});
+}
+function start(){
+  var m=D.meta,ix=inds(),keys=Object.keys(ix).sort(function(a,b){return a.localeCompare(b,'ko')});
+  $('#ind').innerHTML=keys.map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+' ('+ix[k].length+')</option>'}).join('');
+  S.ind=keys[0];
+  $('#cl').innerHTML=D.co.map(function(c){return '<option value="'+esc(c[1])+'">'}).join('');
+  $('#foot').innerHTML='지속가능경영보고서 발행 기업 '+D.co.length+'곳 · 보고서 '+esc(m.nrep)+'건 수록 · 기준 '+esc(m.asof)+' · 문제 연결은 리더뉴 분석(AI 판정) · <a href="https://rethenew.com/index-ask?from=company" target="_top">문의·정정</a>';
+  drawG();drawC();ping();
+  fetch(BASE+'reg.json').then(function(r){return r.json()}).then(function(j){R=j;fillProv();fillSg('','');
+    var o=new URLSearchParams(location.search).get('org');
+    if(o){var k=o.replace(/^C:/,'').replace(/\s+/g,''),n='';D.co.forEach(function(c){if(c[0]===o||c[1].replace(/\s+/g,'')===k)n=c[1]});
+      if(n){$('#cq').value=n;var c=D.co.filter(function(x){return x[1]===n})[0];S.ind=c[2];$('#ind').value=c[2];drawG();drawC();pickCo(n);return}}
+    drawR();ping()}).catch(function(){$('#rcards').innerHTML='<p class="empty">지역 자료를 불러오지 못했습니다</p>';ping()});
+}
+/* 보기 전환: sub = 산업군별 문제 · reg = 사업 지역별 (susindex 왼쪽 「세부 필터」에서 고름) */
+window.COSC_VIEW=function(v){[].forEach.call(document.querySelectorAll('#cosc [data-v]'),function(x){var h=x.getAttribute('data-v')!==v;x.hidden=h;x.style.display=h?'none':''});ping()};
+window.COSC_START=function(){if(!document.querySelector('#cosc'))return;bind();
+  fetch(BASE+'screen.json').then(function(r){return r.json()}).then(function(j){D=j;start()}).catch(function(){$('#gcards').innerHTML='<p class="empty">자료를 불러오지 못했습니다</p>';ping()})};
+if(!window.COSC_DEFER)window.COSC_START();
+})();
+</script>
+<script>(function(){
+ var MODE='sub';
+ function isCo(){return !!document.querySelector('#nav a[data-lf="기업"].on, button[data-lf="기업"].on')}
+ function lm(){var a=document.querySelector('#nav a[data-lm].on');return a?a.getAttribute('data-lm'):'sub'}
+ function patchNav(){
+  if(!isCo())return;
+  var sub=document.querySelector('#nav a[data-lm="sub"]');if(sub){var l=sub.querySelector('.lb');if(l&&l.textContent!=='산업군별 문제')l.textContent='산업군별 문제';sub.title='산업군별 문제'}
+  var reg=document.querySelector('#nav a.nsoon[title^="시·도별"]');
+  if(reg){reg.classList.remove('nsoon');reg.removeAttribute('aria-disabled');reg.removeAttribute('tabindex');reg.href='#list';reg.setAttribute('data-cosc','reg');reg.title='사업 지역별';
+   var lb=reg.querySelector('.lb');if(lb)lb.textContent='사업 지역별';var sm=reg.querySelector('small');if(sm)sm.remove()}
+  reg=document.querySelector('#nav a[data-cosc="reg"]');
+  if(MODE==='reg'){[].forEach.call(document.querySelectorAll('#nav a[data-lm]'),function(a){a.classList.remove('on')});if(reg)reg.classList.add('on')}
+  else if(reg)reg.classList.remove('on');
+ }
+ function sync(){
+  patchNav();
+  var lp=document.querySelector('#lpick'),c=document.querySelector('#cosc');
+  var v=!isCo()?null:(MODE==='reg'?'reg':(lm()==='sub'?'sub':null));
+  if(v&&lp){lp.style.display='none';if(!c){lp.insertAdjacentHTML('afterend',document.getElementById('cosc-t').innerHTML);window.COSC_START()}window.COSC_VIEW(v);
+   var h=document.querySelector('.lhd p');if(h)h.textContent=v==='reg'?'사업 지역별로 보는 중 · 왼쪽 메뉴에서 바꿀 수 있습니다':'산업군별 문제로 보는 중 · 왼쪽 메뉴에서 바꿀 수 있습니다'}
+  else{if(c)c.remove();if(lp)lp.style.display=''}
+ }
+ document.addEventListener('click',function(e){
+  var a=e.target.closest('#nav a[data-cosc="reg"]');
+  if(a){e.preventDefault();e.stopPropagation();MODE='reg';sync();window.scrollTo(0,0);return}
+  if(e.target.closest('#nav a[data-lm], #nav a[data-lf], button[data-lf], button[data-lm]'))MODE='sub';
+ },true);
+ new MutationObserver(function(){clearTimeout(window.__cs);window.__cs=setTimeout(sync,30)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ window.addEventListener('load',function(){setTimeout(sync,300)});
+})();</script>
 </body></html>
