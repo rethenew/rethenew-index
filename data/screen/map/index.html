@@ -477,7 +477,7 @@ html.emb footer.ft{display:none}
 html.emb,html.emb body{background:transparent!important}
 html.emb .xapp{max-width:none!important;padding:0 0 24px!important;margin:0!important}
 .mpg{--ink:#18264A;--sub:#566583;--line:#E6ECF5;--pc:#2F64B0}
-.tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch;margin:0 0 16px}
+.tg{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:16px;align-items:stretch;margin:0 0 16px}
 .tg.nomap{grid-template-columns:minmax(0,1fr)}
 .tg.nomap #mapcol{display:none}
 .tg .rc{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -492,10 +492,10 @@ svg.krmap .krg{fill:#C9DAF0;stroke:#fff;stroke-width:calc(1.2px * var(--k,1.6));
 svg.krmap .krg.go{cursor:pointer}
 svg.krmap .krg.go:hover{fill:#2F64B0}
 svg.krmap .krg.khit,svg.krmap .krg.khit:hover{fill:transparent!important}
-svg.krmap g:hover>.krg:not(.khit),svg.krmap .krg.khit:hover~.krg{fill:#2F64B0}
+svg.krmap .kgrp:hover>.krg:not(.khit){fill:#2F64B0}
 svg.krmap .krl{font-size:calc(13px * var(--k,1.6));font-weight:800;fill:#18264A;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:calc(3px * var(--k,1.6));stroke-linejoin:round}
 svg.krmap .kins{fill:none;stroke:#C9D3E2;stroke-dasharray:4 4}
-svg.krmap .kinsc,svg.krmap .kinsl{font-size:calc(10.5px * var(--k,1.6));fill:#7A879E}
+svg.krmap .kinsc,svg.krmap .kinsl{font-size:calc(11px * var(--k,1.6));fill:#7A879E}
 svg.krmap .klead{stroke:#C9D3E2;fill:none}
 .crumb{display:inline-flex;align-items:center;gap:8px}
 .crumb b{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
@@ -668,9 +668,17 @@ const byI={};
 const GC=['#DCE8F7','#9EC0E8','#5B8FD3','#1F4E96','#EEF1F6'];
 const LEG=`<div class="mleg"><span>기관 활동 없는 분야</span><span class="lg4">${['0','1','2','3+'].map((t,k)=>`<i style="background:${GC[k]}"></i><em>${t}</em>`).join('')}</span><span class="lgn"><i style="background:${GC[4]}"></i>자료 없음</span>${AI}</div>`;
 function detail(x){return `<div class="mcard"><button type="button" class="mcx" data-mj="" aria-label="닫기">×</button><p class="mck">${x.t==='광역'?'광역':x.n.endsWith('군')?'군':x.n.endsWith('구')?'구':'시'}</p><h3>${E(x.n)}</h3><p class="mcs"><b>지역문제 ${x.np}개</b> · ${x.no?'사회공헌 기관 '+x.no+'곳':'확인된 사회공헌 기관 없음'}</p>${x.g?`<div class="mg">${x.g.map(g=>`<span class="${g[2]?'ok':''}">${E(g[0])} ${g[2]?'활동 '+g[2]+'건':'활동 없음'}</span>`).join('')}</div>`:''}${x.f?`<p class="mcs">${E(x.f[0])} · <b>${E(x.f[1])}</b>${x.f[3]?` · <a href="${E(x.f[3])}" target="_blank" rel="noopener">원문</a>`:''}</p>`:''}<a class="mgo" href="${SUS}${x.i}" target="_top">지자체 페이지 →</a></div>`}
+function prepKr(kr){
+  // 울릉·독도: 큰 덧그림 → 실제 크기에 가깝게 줄여 동해안 옆에
+  kr=kr.replace(/<rect class="kins" x="844"[^>]*\/><text class="kinsc"[^>]*>울릉·독도<\/text>(<path class="krg" data-prov="gb"[^>]*aria-label="울릉·독도"[^>]*>[\s\S]*?<\/path>)/,
+    (m,p)=>`<g class="kul" transform="translate(712,236) scale(.32) translate(-905,-80)">${p}</g><text class="kinsl" x="712" y="214" text-anchor="middle">울릉·독도</text>`);
+  // 서해5도: 상자를 본토 쪽으로 당기고 줄임
+  kr=kr.replace(/(<rect class="kins" x="6"[\s\S]*?)<path class="klead"[^>]*\/>/,(m,a)=>`<g class="k5" transform="translate(118,72) scale(.72)">${a}</g>`);
+  return kr}
+function cropKr(){document.querySelectorAll('svg.krmap').forEach(v=>{if(v.dataset.cr)return;try{const b=v.getBBox();if(b.width){v.setAttribute('viewBox',`${(b.x-8).toFixed(0)} ${(b.y-8).toFixed(0)} ${(b.width+16).toFixed(0)} ${(b.height+16).toFixed(0)}`);v.dataset.cr=1}}catch(_){}})}
 function natSec(P){if(!GEO)return '';
   const st={};P.forEach(([p,K])=>{const b=K.filter(x=>x.t!=='광역'||x.g);st[p]={n:b.length,e:b.filter(x=>x.g&&empty(x).length).length,np:K.reduce((a,x)=>a+(x.t==='광역'?0:x.np),0)}});
-  let kr=GEO.kr.replace(/class="krg"( data-prov="(\w+)")/g,(m,a,c)=>`class="krg${st[KRC[c]]?' go':''}"${a}`);
+  let kr=prepKr(GEO.kr).replace(/class="krg"( data-prov="(\w+)")/g,(m,a,c)=>`class="krg${st[KRC[c]]?' go':''}"${a}`);
   MAPH=`<div class="mpg mmap"><div class="mhd"><span class="crumb"><b>전국</b></span><small>시·도를 누르면 시·군·구 지도로</small></div><svg class="krmap" viewBox="0 0 1000 935" preserveAspectRatio="xMidYMid meet" role="img" aria-label="전국 시도 지도">${kr}</svg><div class="mtip" id="mtip" hidden></div></div>`;
   const mx=Math.max(...Object.values(st).map(v=>v.n));
   const li=P.map(([p])=>{const v=st[p];if(!v)return '';return `<li><button type="button" class="mrow nat" data-prov="${E(p)}"><span class="mnm">${E(p)}</span><span class="sbar" title="시·군·구 ${v.n}곳 중 기관 활동 없는 분야가 있는 곳 ${v.e}곳"><i class="a" style="width:${v.n/mx*100}%"><i class="b" style="width:${v.n?v.e/v.n*100:0}%"></i></i></span><b>${v.e} / ${v.n}곳</b></button></li>`}).join('');
@@ -685,7 +693,7 @@ function mapSec(K){if(!GEO)return '';
   MAPH=`<div class="mpg mmap"><div class="mhd"><span class="crumb"><button type="button" data-prov="all">전국</button><i>›</i><b>${E(full)}</b></span><small>시·군·구 ${S.length}곳 · 눌러서 보기</small></div><div class="mbox"><svg class="jg" viewBox="0 0 ${g[0]} ${g[1]}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${E(full)} 시군구 지도">${pv}</svg>${sx?detail(sx):''}<div class="mtip" id="mtip" hidden></div></div>${LEG}</div>`;
   const li=S.map(x=>`<li><button type="button" class="mrow${QJ===x.i?' on':''}" data-mj="${x.i}"><span class="mnm">${E(x.n.split(' ').slice(1).join(' ')||x.n)}</span>${dots(x)}<b>문제 ${x.np}</b></button></li>`).join('');
   return `<div class="mpg mlist"><div class="mhd"><b>시·군·구 ${S.length}곳</b><small><span class="dots"><i class="f"></i></span> 기관 활동 없는 분야 · 문제 = 수록 지역문제 수</small></div><ul>${li}</ul></div>`}
-function fitMaps(){document.querySelectorAll('svg.jg').forEach(v=>{const kept=[];v.querySelectorAll('.lb').forEach(t=>{t.classList.remove('hide')});requestAnimationFrame(()=>{v.querySelectorAll('.lb').forEach(t=>{const r=t.getBoundingClientRect();if(!r.width)return;const hit=kept.some(k=>!(r.right<k.left-2||r.left>k.right+2||r.bottom<k.top||r.top>k.bottom));if(hit)t.classList.add('hide');else kept.push(r)})})});const on=document.querySelector('.mlist .mrow.on');if(on){const u=on.closest('ul');if(u&&u.scrollHeight>u.clientHeight){u.scrollTop=on.parentNode.offsetTop-u.offsetTop-8}}document.querySelectorAll('svg.jg .rg.sel').forEach(e=>e.parentNode.appendChild(e));document.querySelectorAll('svg.jg,svg.krmap').forEach(v=>{let m=null;try{m=v.getScreenCTM()}catch(_){}if(!m||!m.a)return;v.style.setProperty('--k',(1/m.a).toFixed(2))})}
+function fitMaps(){cropKr();document.querySelectorAll('svg.jg').forEach(v=>{const kept=[];v.querySelectorAll('.lb').forEach(t=>{t.classList.remove('hide')});requestAnimationFrame(()=>{v.querySelectorAll('.lb').forEach(t=>{const r=t.getBoundingClientRect();if(!r.width)return;const hit=kept.some(k=>!(r.right<k.left-2||r.left>k.right+2||r.bottom<k.top||r.top>k.bottom));if(hit)t.classList.add('hide');else kept.push(r)})})});const on=document.querySelector('.mlist .mrow.on');if(on){const u=on.closest('ul');if(u&&u.scrollHeight>u.clientHeight){u.scrollTop=on.parentNode.offsetTop-u.offsetTop-8}}document.querySelectorAll('svg.jg .rg.sel').forEach(e=>e.parentNode.appendChild(e));document.querySelectorAll('svg.jg,svg.krmap').forEach(v=>{let m=null;try{m=v.getScreenCTM()}catch(_){}if(!m||!m.a)return;v.style.setProperty('--k',(1/m.a).toFixed(2))})}
 function probs(title,K,note){
   if(QJ!=null&&!Q&&V==='sido'){const j=K.find(x=>x.i===QJ);if(j){K=[j];title=`${E(j.n)}의 지역문제<button type="button" class="qj" data-mj="">× ${E(PS)} 전체</button>`}}
   const R=[];K.forEach(x=>{const em=empty(x);(x.q||[]).forEach(q=>R.push([x,q,em.indexOf(q[2])>=0]))});
