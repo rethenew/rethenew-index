@@ -503,8 +503,8 @@ svg.krmap .klead{stroke:#C9D3E2;fill:none}
 .crumb .mback:hover{background:#EEF3F8}
 .crumb button{font:inherit;font-size:14px;font-weight:700;color:var(--pc);background:rgba(102,151,214,.14);border:0;border-radius:999px;padding:4px 12px;cursor:pointer}
 .crumb i{font-style:normal;color:#9AA6BA}
-.mcard{position:absolute;left:0;bottom:0;width:min(320px,62%);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:rgba(24,38,74,.16) 0 14px 36px;padding:14px 16px;display:flex;flex-direction:column;gap:7px;z-index:2}
-.mcard h3{margin:0;font-size:19px;color:var(--ink);letter-spacing:-.02em}
+.mcard{position:absolute;right:0;top:0;width:min(250px,52%);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:rgba(24,38,74,.16) 0 14px 36px;padding:11px 13px;display:flex;flex-direction:column;gap:7px;z-index:2}
+.mcard h3{margin:0;font-size:16px;color:var(--ink);letter-spacing:-.02em}
 .mck{margin:0;font-size:11.5px;font-weight:800;color:var(--pc)}
 .mcs{margin:0;font-size:13px;color:var(--sub)}
 .mcs b{color:var(--ink)}
@@ -583,6 +583,9 @@ svg.jg .rg.go{cursor:pointer;transition:filter .15s}
 svg.jg .rg.g0{fill:#DCE6F6}svg.jg .rg.g1{fill:#88D4C4}svg.jg .rg.g2{fill:#6EADCF}svg.jg .rg.g3{fill:#2F64B0}svg.jg .rg.g4{fill:#EEF3F8}
 svg.jg .rg.go:hover{filter:brightness(1.05);filter:brightness(1.08);stroke:#18264A;stroke-width:calc(2px * var(--k,1.5))}
 svg.jg .rg.sel{stroke:#18264A;stroke-width:calc(3.5px * var(--k,1.5))}
+svg.jg .inset-bg{fill:#fff;stroke:#B8C4D6;stroke-width:calc(1.2px * var(--k,1.5));stroke-dasharray:calc(5px * var(--k,1.5)) calc(4px * var(--k,1.5))}
+svg.jg .inset-cap{fill:#7A879E;font-size:calc(11px * var(--k,1.5))}
+svg.jg .gjbox{fill:none;stroke:#B8C4D6;stroke-width:calc(1.2px * var(--k,1.5));stroke-dasharray:calc(5px * var(--k,1.5)) calc(4px * var(--k,1.5))}
 svg.jg .lb{font-size:calc(12.5px * var(--k,1.5));font-weight:800;fill:#18264A;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:calc(3px * var(--k,1.5));stroke-linejoin:round}
 svg.jg .lb.hide{display:none}
 .mtip{position:absolute;z-index:3;pointer-events:none;background:#18264A;color:#fff;border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.45;max-width:230px}
@@ -656,8 +659,7 @@ footer.ft{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font
 <main id="main">
   <div class="lhd"><h1>지자체 <small id="hcnt">245곳</small></h1><p id="hdp">시·도별로 보는 중 · 왼쪽 메뉴에서 바꿀 수 있습니다</p></div>
   <div class="tg nomap" id="tg"><div id="mapcol"></div><div class="rc">
-  <div class="ls2"><div class="lscard"><form class="lsbox" id="lsf"><span class="sface" id="lface" aria-hidden="true"><svg class="cmeye" viewBox="-4 -4 108 108" aria-hidden="true"><defs><linearGradient id="rtnGe" x1=".1" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#6697D6"></stop><stop offset=".55" stop-color="#6EADCF"></stop><stop offset="1" stop-color="#88D4C4"></stop></linearGradient></defs><g class="rtn-base"><path d="M82,42 C82,61 73,76 52,84 C56,80 57,77 55.6,73.5 A32,32 0 1 1 82,42 Z" fill="url(#rtnGe)"></path><rect class="rtn-eye" x="33.40" y="30.80" width="4.2" height="10.4" rx="2.1" fill="#1E2F55"></rect><rect class="rtn-eye" x="52.90" y="30.80" width="4.2" height="10.4" rx="2.1" fill="#1E2F55"></rect></g></svg></span><label for="lq" class="sr">지자체 찾기</label><input id="lq" type="search" placeholder="지자체 이름이나 지역문제 (예: 가평군, 돌봄, 청년)" autocomplete="off"><button type="submit" class="sgo" id="lgo">검색</button></form>
-  <div class="lscope" role="tablist" aria-label="검색 범위"><button type="button" data-lf="전체">전체</button><button type="button" data-lf="기업">기업</button><button type="button" data-lf="공공기관">공공기관</button><button type="button" data-lf="지자체" class="on" aria-selected="true">지자체 <em id="scnt">245</em></button><button type="button" data-lf="대학">대학</button><button type="button" data-lf="협단체">협단체</button></div></div></div>
+  <div class="ls2"><div class="lscard"><form class="lsbox" id="lsf"><span class="sface" id="lface" aria-hidden="true"><svg class="cmeye" viewBox="-4 -4 108 108" aria-hidden="true"><defs><linearGradient id="rtnGe" x1=".1" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#6697D6"></stop><stop offset=".55" stop-color="#6EADCF"></stop><stop offset="1" stop-color="#88D4C4"></stop></linearGradient></defs><g class="rtn-base"><path d="M82,42 C82,61 73,76 52,84 C56,80 57,77 55.6,73.5 A32,32 0 1 1 82,42 Z" fill="url(#rtnGe)"></path><rect class="rtn-eye" x="33.40" y="30.80" width="4.2" height="10.4" rx="2.1" fill="#1E2F55"></rect><rect class="rtn-eye" x="52.90" y="30.80" width="4.2" height="10.4" rx="2.1" fill="#1E2F55"></rect></g></svg></span><label for="lq" class="sr">지자체 찾기</label><input id="lq" type="search" placeholder="지자체 이름이나 지역문제 (예: 가평군, 돌봄, 청년)" autocomplete="off"><button type="submit" class="sgo" id="lgo">검색</button></form></div></div>
   <div class="lpick" id="lpick"><div class="lcfsel" id="selw"><label class="lcf on"><span id="sell">지자체 · 시·도</span><select id="sel"></select></label></div></div>
   <div id="listcol"></div></div></div>
   <div id="pubadd"></div>
@@ -771,7 +773,8 @@ function draw(){
   $('lpick').hidden=!!Q||$('selw').hidden;$('hdp').innerHTML=hd;$('pubadd').innerHTML=pa;$('mapcol').innerHTML=MAPH;$('listcol').innerHTML=LISTH;$('tg').classList.toggle('nomap',!MAPH);$('pubadd').hidden=!pa;
   $('res').innerHTML=h;ping()}
 function go(v){V=v;NF='';QJ=null;PG=0;QG=0;QF=v==='gap'?null:'';Q='';$('lq').value='';OPEN={w:false,f:false};try{history.replaceState(null,'','#'+v)}catch(e){}draw()}
-const VER='20261215-1330';
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';if(h.indexOf(SUS)!==0)return;const id=h.slice(SUS.length);try{if(parent!==window&&parent.location.pathname){e.preventDefault();parent.location.hash='#o-'+id;setTimeout(()=>{try{if(typeof parent.xPlace==='function')parent.xPlace()}catch(_){}try{const fe=window.frameElement;if(fe&&/^#o-/.test(parent.location.hash))fe.style.display='none'}catch(_){}},250);return}}catch(_){} },true);
+const VER='20261215-1340';
 (function(){try{const u=new URL(location.href);fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==VER&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(()=>{})}catch(_){}})();
 function start(d){D=d;D.L.forEach(x=>{byI[x.i]=x});
   fetch('../../../note/geo.json').then(r=>r.ok?r.json():null).then(g=>{if(g&&g.kr&&g.pv){GEO=g;draw()}}).catch(()=>{});
@@ -779,7 +782,7 @@ function start(d){D=d;D.L.forEach(x=>{byI[x.i]=x});
   $('tg').addEventListener('mousemove',e=>{const t=$('mtip');if(!t)return;const pv=e.target.closest&&e.target.closest('svg [data-prov]');if(pv){const p=KRC[pv.dataset.prov];const K=(D.L.filter(x=>x.p===p));if(!K.length){t.hidden=true;return}const b=K.filter(x=>x.t!=='광역'||x.g);t.innerHTML=`<b>${E(p)}</b>${NF?E(NF)+' ':''}지역문제 ${K.reduce((a,x)=>a+qn(x,NF),0)}건 · 지자체 ${K.length}곳`;t.hidden=false;const bx=t.parentNode.getBoundingClientRect();t.style.left=Math.min(e.clientX-bx.left+14,bx.width-240)+'px';t.style.top=(e.clientY-bx.top+14)+'px';return}
   const g=e.target.closest&&e.target.closest('[data-mj]');if(!g||!g.closest('svg')){t.hidden=true;return}const x=byI[+g.dataset.mj];if(!x)return;const em=empty(x);t.innerHTML=`<b>${E(x.n)}</b>${NF?E(NF)+' 지역문제 '+qn(x,NF)+'건 · ':''}지역문제 ${x.np}개 · 사회공헌 기관 ${x.no}곳`;t.hidden=false;const bx=t.parentNode.getBoundingClientRect();t.style.left=Math.min(e.clientX-bx.left+14,bx.width-230)+'px';t.style.top=(e.clientY-bx.top+14)+'px'});
   $('tg').addEventListener('mouseleave',()=>{const t=$('mtip');if(t)t.hidden=true});
-try{if(parent!==window)document.documentElement.classList.add('emb')}catch(_){}$('hcnt').textContent=D.L.length+'곳';$('scnt').textContent=D.L.length;
+try{if(parent!==window)document.documentElement.classList.add('emb')}catch(_){}$('hcnt').textContent=D.L.length+'곳';
   const h=(location.hash||'').slice(1);if(['sido','gap','fund','abc'].includes(h))V=h;if(V==='gap')QF=null;
   $('nav').addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(!a)return;e.preventDefault();go(a.dataset.v)});
   $('sel').addEventListener('change',e=>{QJ=null;QG=0;QF=V==='gap'?null:'';if(V==='sido')PS=e.target.value;else if(V==='gap')GF=e.target.value;else FP=e.target.value;PG=0;OPEN={w:false,f:false};draw()});
@@ -797,7 +800,7 @@ const c=e.target.closest('[data-qf]');if(c){QF=c.dataset.qf;QG=0;draw();return}
     const p=e.target.closest('[data-qp]');if(p&&!p.disabled){QG+=+p.dataset.qp;draw();$('pubadd').scrollIntoView({block:'start'})}});
   $('lsf').addEventListener('submit',e=>{e.preventDefault();Q=$('lq').value.trim();PG=0;QG=0;QF='';draw()});
   $('lq').addEventListener('search',()=>{if(!$('lq').value.trim()&&Q){Q='';PG=0;QG=0;QF='';draw()}});
-  document.querySelector('.lscope').addEventListener('click',e=>{const b=e.target.closest('[data-lf]');if(!b||b.dataset.lf==='지자체')return;
+  (document.querySelector('.lscope')||document.createElement('i')).addEventListener('click',e=>{const b=e.target.closest('[data-lf]');if(!b||b.dataset.lf==='지자체')return;
     let ok=false;try{const pd=parent!==window&&parent.document;const t=pd&&[...pd.querySelectorAll('[data-lf="'+b.dataset.lf+'"]')].find(x=>x.offsetParent!==null)||(pd&&pd.querySelector('[data-lf="'+b.dataset.lf+'"]'));if(t){t.click();ok=true}}catch(_){}
     if(!ok)top.location.href='https://rethenew.com/susindex'});
   draw()}
