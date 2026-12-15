@@ -2304,7 +2304,7 @@ function pgMap(C){if(LV&&PGM[LV])PGSIDE=PGM[LV].split(' · ')[0];const segs=pgSe
 /* 12/14 단장님 — 100대 지속가능문제 보기 = 관문(business.html) 판을 이 화면에 합침 · 판 하나(원본 business.html ?embed=1) · 아래 참여 기관 카드는 판에서 고른 문제를 따라감 */
 function pgBoard(C){pgMap(C);return `<div class="pgbd" id="pgbH" aria-label="리더뉴 100대 지속가능문제 판"></div><p class="pgnx pgbx">판에서 문제를 고르면 아래에 그 문제의 참여 기관 카드가 나옵니다 ↓</p>`}
 const PGA={'제복 근무자(소방·경찰·군)':'소방관·경찰관'},PGB=Object.fromEntries(Object.entries(PGA).map(([a,b])=>[b,a]));
-let PGW=null,PGF=null,PGH=0,BPICK=null,PGQ=0;
+let PGW=null,PGF=null,PGH=0,BPICK=null,PGQ=0,PGHK='';
 function pgX(){return PGSIDE==='환경문제'?'env':'issue'}
 function pgF(){return {기업:'c',공공기관:'p',지자체:'g',대학:'e',협단체:'n'}[LF]||''}let BF='';
 function pgPlace(){if(!PGW)return;const h=document.getElementById('pgbH');if(!h){if(PGW.style.display!=='none')PGW.style.display='none';return}
@@ -2317,7 +2317,7 @@ function pgSync(){const h=document.getElementById('pgbH');
  else if(h&&PGF){const m={type:'rtn-open'};let go=false;if(LV&&LV!==BPICK){BPICK=LV;if(!PGQ){m.x=pgX();m.pick=LV;go=true}}if(pgF()!==BF){BF=pgF();m.f=BF;go=true}if(go)try{PGF.contentWindow.postMessage(m,'*')}catch(e){}}
  PGQ=0;pgPlace()}
 addEventListener('message',e=>{if(!PGF||e.source!==PGF.contentWindow)return;const d=e.data||{};
- if(d.type==='rtn-height'){const v=Number(d.height)||0;if(v>200&&Math.abs(v-PGH)>4){PGH=v;pgPlace();try{window.__pingHeight&&window.__pingHeight()}catch(x){}}return}
+ if(d.type==='rtn-height'){const v=Number(d.height)||0;/* 12/15 단장님 「누를 때마다 튄다」 — 판 높이는 같은 주체 안에서 줄이지 않음(문제 고르기·풀기마다 아래 카드가 900px씩 오르내리던 것) */const sh=PGHK!==LF;PGHK=LF;if(v>200&&Math.abs(v-PGH)>4&&(v>PGH||sh)){PGH=v;pgPlace();try{window.__pingHeight&&window.__pingHeight()}catch(x){}}return}
  if(d.type==='rtn-scroll'){const r=PGF.getBoundingClientRect();const t=Math.max(0,r.top+scrollY+(Number(d.y)||0)-80);scrollTo({top:t,behavior:'smooth'});if(parent!==window)try{parent.postMessage({type:'rtn-scroll',top:t,y:t},'*')}catch(x){}return}
  if(d.type==='rtn-pick'){const side=d.k==='env'?'환경문제':'사회문제';let nv=LV;
   if(d.id){const nm=PGA[d.name]||d.name;if(PGM[nm]){nv=nm;const s=PGM[nm].split(' · ');PGSIDE=s[0];PGAR=s[1]||''}else{PGSIDE=side;PGAR=d.group||'';nv=''}}
