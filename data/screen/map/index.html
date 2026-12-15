@@ -584,7 +584,7 @@ svg.jg .rg.g0{fill:#DCE6F6}svg.jg .rg.g1{fill:#88D4C4}svg.jg .rg.g2{fill:#6EADCF
 svg.jg .rg.go:hover{filter:brightness(1.05);filter:brightness(1.08);stroke:#18264A;stroke-width:calc(2px * var(--k,1.5))}
 svg.jg .rg.sel{stroke:#18264A;stroke-width:calc(3.5px * var(--k,1.5))}
 svg.jg .inset-bg{fill:#fff;stroke:#B8C4D6;stroke-width:calc(1.2px * var(--k,1.5));stroke-dasharray:calc(5px * var(--k,1.5)) calc(4px * var(--k,1.5))}
-svg.jg .inset-cap{fill:#7A879E;font-size:calc(11px * var(--k,1.5))}
+svg.jg .inset-cap{display:none}
 svg.jg .gjbox{fill:none;stroke:#B8C4D6;stroke-width:calc(1.2px * var(--k,1.5));stroke-dasharray:calc(5px * var(--k,1.5)) calc(4px * var(--k,1.5))}
 svg.jg .lb{font-size:calc(12.5px * var(--k,1.5));font-weight:800;fill:#18264A;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:calc(3px * var(--k,1.5));stroke-linejoin:round}
 svg.jg .lb.hide{display:none}
@@ -774,7 +774,7 @@ function draw(){
   $('res').innerHTML=h;ping()}
 function go(v){V=v;NF='';QJ=null;PG=0;QG=0;QF=v==='gap'?null:'';Q='';$('lq').value='';OPEN={w:false,f:false};try{history.replaceState(null,'','#'+v)}catch(e){}draw()}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';if(h.indexOf(SUS)!==0)return;const id=h.slice(SUS.length);try{if(parent!==window&&parent.location.pathname){e.preventDefault();parent.location.hash='#o-'+id;setTimeout(()=>{try{if(typeof parent.xPlace==='function')parent.xPlace()}catch(_){}try{const fe=window.frameElement;if(fe&&/^#o-/.test(parent.location.hash))fe.style.display='none'}catch(_){}},250);return}}catch(_){} },true);
-const VER='20261215-1340';
+const VER='20261215-1345';
 (function(){try{const u=new URL(location.href);fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==VER&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(()=>{})}catch(_){}})();
 function start(d){D=d;D.L.forEach(x=>{byI[x.i]=x});
   fetch('../../../note/geo.json').then(r=>r.ok?r.json():null).then(g=>{if(g&&g.kr&&g.pv){GEO=g;draw()}}).catch(()=>{});
