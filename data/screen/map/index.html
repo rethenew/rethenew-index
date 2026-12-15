@@ -499,6 +499,8 @@ svg.krmap .kinsc,svg.krmap .kinsl{font-size:calc(11px * var(--k,1.6));fill:#7A87
 svg.krmap .klead{stroke:#C9D3E2;fill:none}
 .crumb{display:inline-flex;align-items:center;gap:8px}
 .crumb b{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.crumb .mback{width:32px;height:32px;padding:0;border-radius:50%;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #DCE6F6;color:#2F64B0}
+.crumb .mback:hover{background:#EEF3F8}
 .crumb button{font:inherit;font-size:14px;font-weight:700;color:var(--pc);background:rgba(102,151,214,.14);border:0;border-radius:999px;padding:4px 12px;cursor:pointer}
 .crumb i{font-style:normal;color:#9AA6BA}
 .mcard{position:absolute;left:0;bottom:0;width:min(320px,62%);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:rgba(24,38,74,.16) 0 14px 36px;padding:14px 16px;display:flex;flex-direction:column;gap:7px;z-index:2}
@@ -712,7 +714,7 @@ function natSec(P){if(!GEO)return '';
   P.forEach(([p,K])=>{T[p]=K.reduce((a,x)=>a+qn(x,NF),0)});const tm=Math.max(1,...Object.values(T));
   let kr=prepKr(GEO.kr).replace(/class="krg( khit)?"( data-prov="(\w+)")/g,(m,h,a,c)=>{const p=KRC[c];return `class="krg${h||''}${p?' go':''}"${a}${p&&!h?` style="fill:${col(T[p]/tm)}"`:''}`});
   kr=kr.replace(/(<text class="krl[^"]*"[^>]*>)([^<]+)(<\/text>)/g,(m,a,t,b)=>{const p=t==='전남광주'?'전남':t;return T[p]!=null?`${a}${t} ${T[p]}${b}`:m});
-  MAPH=`<div class="mpg mmap"><div class="mhd"><span class="crumb">${NF?`<button type="button" data-nf="">전국</button><i>›</i><b>${E(NF)}</b>`:'<b>전국</b>'}</span><small>시·도를 누르면 시·군·구 지도로</small></div><svg class="krmap" viewBox="0 0 1000 935" preserveAspectRatio="xMidYMid meet" role="img" aria-label="전국 시도 지도">${kr}</svg><div class="mtip" id="mtip" hidden></div>${LEGC(`${NF?E(NF)+' ':''}지역문제 수록 건수`,tm)}</div>`;
+  MAPH=`<div class="mpg mmap"><div class="mhd"><span class="crumb">${NF?`<button type="button" class="mback" data-back="1" aria-label="뒤로">←</button><button type="button" data-nf="">전국</button><i>›</i><b>${E(NF)}</b>`:'<b>전국</b>'}</span><small>시·도를 누르면 시·군·구 지도로</small></div><svg class="krmap" viewBox="0 0 1000 935" preserveAspectRatio="xMidYMid meet" role="img" aria-label="전국 시도 지도">${kr}</svg><div class="mtip" id="mtip" hidden></div>${LEGC(`${NF?E(NF)+' ':''}지역문제 수록 건수`,tm)}</div>`;
   const mx=Math.max(...F.map(f=>C[f].n));
   const li=F.map(f=>{const o=C[f];return `<button type="button" class="ftile${NF===f?' on':''}" data-nf="${E(f)}"><span class="ftn">${E(f)}</span><b>${o.L.size}<small>곳</small></b><span class="fbar"><i style="width:${(o.n/mx*100).toFixed(1)}%"></i></span><span class="fts">지역문제 ${o.n}건</span></button>`}).join('');
   return `<div class="mpg mlist"><div class="mhd"><b>지역문제 ${F.length}개 분야 · 어디에 있나</b><small>곳 = 그 문제가 있는 지자체 · 막대 = 수록 건수</small></div><div class="ftiles">${li}</div><p class="mnote">지자체 ${D.L.length}곳 공식 계획·통계 원문에서 모은 지역문제 · 분야를 누르면 지도와 아래 목록이 그 분야로 바뀝니다</p></div>`}
@@ -723,7 +725,7 @@ function mapSec(K){if(!GEO)return '';
   const pv=g[2].replace(/<path class="rg"([^>]*?)data-n="([^"]+)"/g,(m,a,n)=>{const x=by[n];if(!x)return m;return `<path class="rg go${QJ===x.i?' sel':''}"${a}data-n="${n}" data-mj="${x.i}" style="fill:${col(qn(x,NF)/pm)}"`});
   const S=Object.values(by).sort(ko);const sx=QJ!=null?byI[QJ]:null;
   const dots=x=>{if(!x.g)return '<span class="dots"></span>';const e=empty(x).length;return `<span class="dots" title="기관 활동 없는 분야 ${e}개">${x.g.map((g,k)=>`<i class="${k<e?'f':''}"></i>`).join('')}</span>`};
-  MAPH=`<div class="mpg mmap"><div class="mhd"><span class="crumb"><button type="button" data-prov="all">전국</button><i>›</i><b>${E(full)}</b></span><small>시·군·구 ${S.length}곳 · 눌러서 보기</small></div><div class="mbox"><svg class="jg" viewBox="0 0 ${g[0]} ${g[1]}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${E(full)} 시군구 지도">${pv}</svg>${sx?detail(sx):''}<div class="mtip" id="mtip" hidden></div></div>${LEGC(`${NF?E(NF)+' ':''}지역문제 수록 건수`,pm)}</div>`;
+  MAPH=`<div class="mpg mmap"><div class="mhd"><span class="crumb"><button type="button" class="mback" data-back="1" aria-label="뒤로">←</button><button type="button" data-prov="all">전국</button><i>›</i><b>${E(full)}</b></span><small>시·군·구 ${S.length}곳 · 눌러서 보기</small></div><div class="mbox"><svg class="jg" viewBox="0 0 ${g[0]} ${g[1]}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${E(full)} 시군구 지도">${pv}</svg>${sx?detail(sx):''}<div class="mtip" id="mtip" hidden></div></div>${LEGC(`${NF?E(NF)+' ':''}지역문제 수록 건수`,pm)}</div>`;
   const li=S.map(x=>`<li><button type="button" class="mrow${QJ===x.i?' on':''}" data-mj="${x.i}"><span class="mnm">${E(x.n.split(' ').slice(1).join(' ')||x.n)}</span><span class="fbar sm"><i style="width:${(qn(x,NF)/pm*100).toFixed(1)}%"></i></span><b>${qn(x,NF)}건</b></button></li>`).join('');
   return `<div class="mpg mlist"><div class="mhd"><b>시·군·구 ${S.length}곳</b><small>${NF?E(NF)+' ':''}지역문제 수록 건수</small></div><ul>${li}</ul></div>`}
 function fitMaps(){cropKr();document.querySelectorAll('svg.jg').forEach(v=>{const kept=[];v.querySelectorAll('.lb').forEach(t=>{t.classList.remove('hide')});requestAnimationFrame(()=>{v.querySelectorAll('.lb').forEach(t=>{const r=t.getBoundingClientRect();if(!r.width)return;const hit=kept.some(k=>!(r.right<k.left-2||r.left>k.right+2||r.bottom<k.top||r.top>k.bottom));if(hit)t.classList.add('hide');else kept.push(r)})})});const on=document.querySelector('.mlist .mrow.on');if(on){const u=on.closest('ul');if(u&&u.scrollHeight>u.clientHeight){u.scrollTop=on.parentNode.offsetTop-u.offsetTop-8}}document.querySelectorAll('svg.jg .rg.sel').forEach(e=>e.parentNode.appendChild(e));document.querySelectorAll('svg.jg,svg.krmap').forEach(v=>{let m=null;try{m=v.getScreenCTM()}catch(_){}if(!m||!m.a)return;v.style.setProperty('--k',(1/m.a).toFixed(2))})}
@@ -769,6 +771,8 @@ function draw(){
   $('lpick').hidden=!!Q||$('selw').hidden;$('hdp').innerHTML=hd;$('pubadd').innerHTML=pa;$('mapcol').innerHTML=MAPH;$('listcol').innerHTML=LISTH;$('tg').classList.toggle('nomap',!MAPH);$('pubadd').hidden=!pa;
   $('res').innerHTML=h;ping()}
 function go(v){V=v;NF='';QJ=null;PG=0;QG=0;QF=v==='gap'?null:'';Q='';$('lq').value='';OPEN={w:false,f:false};try{history.replaceState(null,'','#'+v)}catch(e){}draw()}
+const VER='20261215-1330';
+(function(){try{const u=new URL(location.href);fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==VER&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(()=>{})}catch(_){}})();
 function start(d){D=d;D.L.forEach(x=>{byI[x.i]=x});
   fetch('../../../note/geo.json').then(r=>r.ok?r.json():null).then(g=>{if(g&&g.kr&&g.pv){GEO=g;draw()}}).catch(()=>{});
   addEventListener('resize',fitMaps);
@@ -782,7 +786,8 @@ try{if(parent!==window)document.documentElement.classList.add('emb')}catch(_){}$
   $('res').addEventListener('click',e=>{
     const p=e.target.closest('[data-pg]');if(p&&!p.disabled){PG+=+p.dataset.pg;draw();$('res').scrollIntoView({block:'start'});return}
   });
-  const onMap=e=>{const nf=e.target.closest('[data-nf]');if(nf){const v=nf.dataset.nf;NF=v===NF?'':v;QF=NF;QG=0;PG=0;draw();return true}
+  const onMap=e=>{if(e.target.closest('[data-back]')){if(QJ!=null)QJ=null;else if(PS){PS='';QF=NF||''}else if(NF){NF='';QF=''}QG=0;PG=0;draw();return true}
+    const nf=e.target.closest('[data-nf]');if(nf){const v=nf.dataset.nf;NF=v===NF?'':v;QF=NF;QG=0;PG=0;draw();return true}
     const pa=e.target.closest('[data-prov]');if(pa){const v=pa.dataset.prov;PS=v==='all'?'':(KRC[v]||v);QJ=null;QG=0;QF=NF||'';PG=0;draw();return true}
     const mj=e.target.closest('[data-mj]');if(mj){const v=mj.dataset.mj;QJ=v===''||+v===QJ?null:+v;QG=0;QF='';draw();return true}return false};
   $('tg').addEventListener('click',e=>{if(e.target.closest('a'))return;onMap(e)});
