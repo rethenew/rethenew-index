@@ -699,7 +699,9 @@ function detail(x){return `<div class="mcard"><button type="button" class="mcx" 
 function prepKr(kr){
   // 울릉·독도: 큰 덧그림 → 실제 크기에 가깝게 줄여 동해안 옆에
   kr=kr.replace(/<rect class="kins" x="844"[^>]*\/><text class="kinsc"[^>]*>울릉·독도<\/text>(<path class="krg" data-prov="gb"[^>]*aria-label="울릉·독도"[^>]*>[\s\S]*?<\/path>)/,
-    (m,p)=>`<g class="kul" transform="translate(712,236) scale(.32) translate(-905,-80)">${p}</g><text class="kinsl" x="712" y="214" text-anchor="middle">울릉·독도</text>`);
+    (m,p)=>`<g class="kul" transform="translate(716,318) scale(.32) translate(-905,-80)">${p}</g><text class="kinsl" x="716" y="296" text-anchor="middle">울릉·독도</text>`);
+  // 제주: 남해안 쪽으로 당김
+  kr=kr.replace('<path class="krg" data-prov="jj"','<path transform="translate(30,-78)" class="krg" data-prov="jj"').replace(/<text class="krl" ([^>]*)>제주<\/text>/,'<text class="krl" transform="translate(30,-78)" $1>제주</text>');
   // 서해5도: 상자를 본토 쪽으로 당기고 줄임
   kr=kr.replace(/(<rect class="kins" x="6"[\s\S]*?)<path class="klead"[^>]*\/>/,(m,a)=>`<g class="k5" transform="translate(118,72) scale(.72)">${a}</g>`);
   return kr}
