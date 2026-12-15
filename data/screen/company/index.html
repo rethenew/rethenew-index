@@ -76,7 +76,9 @@ a.lrn:hover b{text-decoration:underline}
 #cosc .cosc-th span small{font-size:12px;color:#566583;font-weight:600}
 #cosc .cosc-tile ul{list-style:none;margin:0;padding:0}
 #cosc .cosc-tile li button{display:flex;width:100%;justify-content:space-between;gap:8px;font:inherit;font-size:13px;text-align:left;background:none;border:0;border-radius:8px;padding:4px 4px;cursor:pointer;color:#2A3756;min-width:0}
-#cosc .cosc-tile li button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cosc .cosc-tile li button{align-items:flex-start}
+#cosc .cosc-tile li button span{min-width:0;display:flex;gap:2px;line-height:1.35}
+#cosc .cosc-tile li button span em{flex:none}
 #cosc .cosc-tile li button i{font-style:normal;font-weight:700;color:#2F64B0;font-variant-numeric:tabular-nums}
 #cosc .cosc-tile li button:hover{background:rgba(102,151,214,.12)}
 #cosc .cosc-tile li button.on{background:rgba(102,151,214,.2);font-weight:700}
@@ -90,6 +92,8 @@ a.lrn:hover b{text-decoration:underline}
 #cosc .cosc-tile.on{background:rgba(102,151,214,.14);border-color:#2F64B0;box-shadow:0 0 0 1px #2F64B0}
 #cosc .cosc-tile.z{opacity:.6}
 #cosc .cosc-th:disabled{cursor:default}
+#cosc .cosc-tile li button span em{display:inline-block;min-width:22px;font-style:normal;font-weight:700;color:#566583;font-variant-numeric:tabular-nums}
+#cosc .cosc-tile li button:disabled span em{color:#9AA5BB}
 </style>
 </head>
 <body>
@@ -163,6 +167,7 @@ function pickRow(i){
   return rs}
 function pcnt(g){var pk={},pc={};D.rows.forEach(function(r){if(g!==null&&r[1]!==g)return;pk[r[2]+'\u0001'+r[0]]=1});
   Object.keys(pk).forEach(function(k){var n=k.split('\u0001')[0];pc[n]=(pc[n]||0)+1});return pc}
+var PNO=null;function pno(n){if(!PNO){PNO={};var c=[0,0];D.meta.P.forEach(function(p){PNO[p[1]]=++c[p[3]]})}return PNO[n]}
 function drawG(){
   var G=D.meta.grps,P=D.meta.P,cnt={},pc=pcnt(null);
   D.co.forEach(function(c){c[3].forEach(function(g){cnt[g]=(cnt[g]||0)+1})});
@@ -172,7 +177,7 @@ function drawG(){
   var t=function(sd){return D.meta.gord.filter(function(g){return P.some(function(p){return p[2]===g&&p[3]===sd})}).map(function(g){
     var ps=P.filter(function(p){return p[2]===g});
     return '<div class="cosc-tile'+(S.g===g?' on':'')+(cnt[g]?'':' z')+'"><button class="cosc-th" data-g="'+g+'"'+(cnt[g]?'':' disabled')+'><span>'+esc(G[g])+' <small>'+ps.length+'개</small></span><b>'+(cnt[g]||0)+'<small>곳</small></b></button><ul>'+
-      ps.map(function(p){var n=pc[p[1]]||0;return '<li><button data-g="'+g+'" data-p="'+esc(p[1])+'"'+(n?'':' disabled')+(S.p===p[1]?' class="on"':'')+' title="'+esc(p[1])+' · 수록 기업 '+n+'곳"><span>'+esc(p[1])+'</span><i>'+n+'</i></button></li>'}).join('')+'</ul></div>'}).join('')};
+      ps.map(function(p){var n=pc[p[1]]||0;return '<li><button data-g="'+g+'" data-p="'+esc(p[1])+'"'+(n?'':' disabled')+(S.p===p[1]?' class="on"':'')+' title="'+pno(p[1])+'. '+esc(p[1])+' · 수록 기업 '+n+'곳"><span><em>'+pno(p[1])+'</em>'+esc(p[1])+'</span><i>'+n+'</i></button></li>'}).join('')+'</ul></div>'}).join('')};
   $('#tS').innerHTML=t(0);$('#tE').innerHTML=t(1);
 }
 function drawC(){
@@ -181,7 +186,7 @@ function drawC(){
   var ps=D.meta.P.filter(function(p){return S.g===null||p[2]===S.g}).map(function(p){return p[1]});
   if(S.p&&!pc[S.p])S.p='';
   var has={};if(S.p)D.rows.forEach(function(r){if(r[2]===S.p&&(S.g===null||r[1]===S.g))has[r[0]]=1});
-  $('#pchips').innerHTML='<span class="cosc-gl">100선 문제</span><button data-p=""'+(!S.p?' class="on"':'')+'>전체 '+ps.length+'개</button>'+ps.map(function(k){var n=pc[k]||0;return '<button data-p="'+esc(k)+'"'+(S.p===k?' class="on"':'')+(n?'':' disabled')+'>'+esc(k)+' '+n+'</button>'}).join('');
+  $('#pchips').innerHTML='<span class="cosc-gl">100선 문제</span><button data-p=""'+(!S.p?' class="on"':'')+'>전체 '+ps.length+'개</button>'+ps.map(function(k){var n=pc[k]||0;return '<button data-p="'+esc(k)+'"'+(S.p===k?' class="on"':'')+(n?'':' disabled')+'>'+pno(k)+'. '+esc(k)+' '+n+'</button>'}).join('');
   var all=D.co.map(function(c,i){return [i,c]}).filter(function(x){return (S.g===null||x[1][3].indexOf(S.g)>=0)&&(!S.p||has[x[0]])});
   var ic={};all.forEach(function(x){ic[x[1][2]]=(ic[x[1][2]]||0)+1});
   var ks=Object.keys(ic).sort(function(a,b){return a.localeCompare(b,'ko')});
