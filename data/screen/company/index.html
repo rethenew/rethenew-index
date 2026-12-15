@@ -69,16 +69,29 @@ a.lrn:hover b{text-decoration:underline}
 #cosc .lcards .lgr{flex-wrap:nowrap;overflow:hidden;margin-top:auto;min-width:0;max-width:100%}
 #cosc .lcards .lgr span{white-space:nowrap}
 #cosc .lnw{min-height:2.9em}
+#cosc .cosc-tl{font-size:12px;font-weight:800;color:#6B7896;margin:10px 2px 6px}
+#cosc .cosc-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#cosc .cosc-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:inherit;text-align:left;background:#fff;border:1px solid #DCE6F6;border-radius:14px;padding:11px 13px;cursor:pointer;color:#18264A;min-width:0}
+#cosc .cosc-tile span{font-size:14px;font-weight:700}
+#cosc .cosc-tile b{font-size:20px;font-weight:800;color:#2F64B0;font-variant-numeric:tabular-nums}
+#cosc .cosc-tile b small{font-size:12px;color:#566583;font-weight:700;margin-left:2px}
+#cosc .cosc-tile:hover{box-shadow:0 0 0 2px #2c9279}
+#cosc .cosc-tile.on{background:rgba(102,151,214,.14);border-color:#2F64B0;box-shadow:0 0 0 1px #2F64B0}
+#cosc .cosc-tile.z{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
 <nav id="nav"><a href="#sub" data-v="sub">산업군별 문제</a><a href="#reg" data-v="reg">사업 지역별</a></nav>
 <div id="cosc">
  <div data-v="sub">
-  <div class="lpick one"><div class="lcfsel"><label class="lcf on"><span>기업 · 업종</span><select id="ind"></select></label></div></div>
+  <section class="lres" id="secT">
+    <div class="lrh"><h2>지속가능문제 100선 · 어느 영역에 쓰나 <small id="tcount"></small></h2><span class="cosc-ai">문제 연결 · 리더뉴 분석(AI 판정)</span></div>
+    <div class="cosc-tl">사회문제</div><div class="cosc-tiles" id="tS"></div>
+    <div class="cosc-tl">환경문제</div><div class="cosc-tiles" id="tE"></div>
+  </section>
   <section class="lres" id="secC">
-    <div class="lrh"><h2 id="ch"></h2><span class="cosc-ai">문제 연결 · 리더뉴 분석(AI 판정)</span></div>
-    <div class="lsort cosc-g" id="gpills"></div>
+    <div class="lrh"><h2 id="ch"></h2></div>
+    <div class="lsort cosc-g" id="pchips"></div><div class="lsort cosc-g" id="ichips"></div>
     <div class="lcards" id="ccards"></div>
     <div class="cosc-pg" id="cpg"></div>
   </section>
@@ -132,25 +145,38 @@ function card(kick,name,href,lines,nw,chips,extra,sel){
 /* ① 업종 → 문제 : 문제 영역은 단추(수록 기업 수), 아래는 susindex 원래 기업 카드 한 모양 */
 function isRep(u){return /kind\.krx\.co\.kr|dart\.fss\.or\.kr/.test(u||'')}
 function pickRow(i){
-  var rs=D.rows.filter(function(r){return r[0]===i&&(S.g===null||r[1]===S.g)});
-  rs.sort(function(a,b){return (isRep(b[4])?2:b[4]?1:0)-(isRep(a[4])?2:a[4]?1:0)});
+  var rs=D.rows.filter(function(r){return r[0]===i&&(S.g===null||r[1]===S.g)&&(!S.p||r[2]===S.p)});
+  var mn={};D.money.forEach(function(q){if(q[0]===i)mn[q[2]]=1});
+  rs.sort(function(a,b){return (mn[b[3]]?4:0)+(isRep(b[4])?2:b[4]?1:0)-(mn[a[3]]?4:0)-(isRep(a[4])?2:a[4]?1:0)});
   return rs}
 function drawG(){
-  var G=D.meta.grps,ns=D.meta.nso,cs=inds()[S.ind]||[],cnt={};
-  cs.forEach(function(c){c[3].forEach(function(g){cnt[g]=(cnt[g]||0)+1})});
-  var h='<button data-g=""'+(S.g===null?' class="on"':'')+'>전체 '+cs.length+'</button>',seg=function(t,a,z){var x='';for(var g=a;g<z;g++)if(cnt[g])x+='<button data-g="'+g+'"'+(S.g===g?' class="on"':'')+'>'+esc(G[g])+' '+cnt[g]+'</button>';return x?'<span class="cosc-gl">'+t+'</span>'+x:''};
-  $('#gpills').innerHTML=h+seg('사회문제',0,ns)+seg('환경문제',ns,G.length);
+  var G=D.meta.grps,ns=D.meta.nso,cnt={};
+  D.co.forEach(function(c){c[3].forEach(function(g){cnt[g]=(cnt[g]||0)+1})});
+  $('#tcount').textContent='보고서 발행 기업 '+D.co.length+'곳';
+  var t=function(a,z){var x='';for(var g=a;g<z;g++)x+='<button class="cosc-tile'+(S.g===g?' on':'')+(cnt[g]?'':' z')+'" data-g="'+g+'"'+(cnt[g]?'':' disabled')+'><span>'+esc(G[g])+'</span><b>'+(cnt[g]||0)+'<small>곳</small></b></button>';return x};
+  $('#tS').innerHTML=t(0,ns);$('#tE').innerHTML=t(ns,G.length);
 }
 function drawC(){
   var G=D.meta.grps;
-  var cs=D.co.map(function(c,i){return [i,c]}).filter(function(x){return x[1][2]===S.ind&&(S.g===null||x[1][3].indexOf(S.g)>=0)});
+  var pc={},pk={};D.rows.forEach(function(r){if(S.g!==null&&r[1]!==S.g)return;pk[r[2]+'\u0001'+r[0]]=1});
+  Object.keys(pk).forEach(function(k){var n=k.split('\u0001')[0];pc[n]=(pc[n]||0)+1});
+  var ps=Object.keys(pc).sort(function(a,b){return pc[b]-pc[a]||a.localeCompare(b,'ko')});
+  if(S.p&&!pc[S.p])S.p='';
+  var has={};if(S.p)D.rows.forEach(function(r){if(r[2]===S.p&&(S.g===null||r[1]===S.g))has[r[0]]=1});
+  $('#pchips').innerHTML='<span class="cosc-gl">100선 문제</span><button data-p=""'+(!S.p?' class="on"':'')+'>전체 '+ps.length+'개</button>'+ps.map(function(k){return '<button data-p="'+esc(k)+'"'+(S.p===k?' class="on"':'')+'>'+esc(k)+' '+pc[k]+'</button>'}).join('');
+  var all=D.co.map(function(c,i){return [i,c]}).filter(function(x){return (S.g===null||x[1][3].indexOf(S.g)>=0)&&(!S.p||has[x[0]])});
+  var ic={};all.forEach(function(x){ic[x[1][2]]=(ic[x[1][2]]||0)+1});
+  var ks=Object.keys(ic).sort(function(a,b){return a.localeCompare(b,'ko')});
+  if(S.ind&&!ic[S.ind])S.ind='';
+  $('#ichips').innerHTML='<span class="cosc-gl">업종</span><button data-i=""'+(!S.ind?' class="on"':'')+'>전체 업종 '+all.length+'</button>'+ks.map(function(k){return '<button data-i="'+esc(k)+'"'+(S.ind===k?' class="on"':'')+'>'+esc(k)+' '+ic[k]+'</button>'}).join('');
+  var cs=all.filter(function(x){return !S.ind||x[1][2]===S.ind});
   cs.sort(function(a,b){return a[1][1].localeCompare(b[1][1],'ko')});
-  $('#ch').innerHTML=esc(S.ind)+' 기업은 '+(S.g!==null?esc(G[S.g])+' 문제에 무엇을 하나':'어떤 문제에 쓰나')+' <small>'+cs.length+'곳</small>';
+  $('#ch').innerHTML=(S.p?esc(S.p):(S.g!==null?esc(G[S.g])+' 영역':'전체'))+'에 사업한 기업'+(S.ind?' · '+esc(S.ind):'')+' <small>'+cs.length+'곳</small>';
   $('#ccards').innerHTML=cs.slice(S.cp*PER,(S.cp+1)*PER).map(function(x){
     var i=x[0],c=x[1],rs=pickRow(i),r=rs[0],sub={};
     rs.forEach(function(q){sub[q[2]]=1});
     var lines=r?['<b>'+esc(r[3])+'</b>','<small>'+(isRep(r[4])?'<a href="'+esc(r[4])+'" target="_blank" rel="noopener">지속가능경영보고서</a>':src(r[4]))+(rs.length>1?' · 외 '+(rs.length-1)+'건':'')+'</small>']:['<b class="nil">수록된 사업 없음</b>','<small class="nil">—</small>'];
-    var m=D.money.filter(function(q){return q[0]===i&&(S.g===null||q[1].indexOf(S.g)>=0)})[0],sp=c[5],nw='';
+    var nm={};if(r)nm[r[3]]=1;var ms=D.money.filter(function(q){return q[0]===i&&nm[q[2]]}),m=ms[ms.length-1],sp=c[5],nw='';
     if(m)nw=esc(m[3])+(m[4]?' '+esc(m[4]):'')+' <b>'+esc(m[5])+(m[6]?' '+esc(m[6]):'')+'</b> · <a href="'+KIND+esc(m[8])+'" target="_blank" rel="noopener">p.'+esc(m[7])+'</a>';
     else if(sp)nw=esc(sp[5]||'사회공헌 지출')+' '+esc(sp[0])+' <b>'+esc(sp[1])+' '+esc(sp[2])+'</b> · '+(sp[4]?'<a href="'+KIND+esc(sp[4])+'" target="_blank" rel="noopener">p.'+esc(sp[3])+'</a>':'p.'+esc(sp[3]));
     return card('기업 · '+c[2],c[1],'#o-'+c[6],lines,nw||'<span class="nil">원문 금액 없음</span>',Object.keys(sub).slice(0,2))}).join('')||'<p class="empty">아직 수록된 기업이 없습니다</p>';
@@ -189,8 +215,9 @@ function pickCo(name){
 }
 
 function bind(){
-  $('#gpills').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;var v=b.getAttribute('data-g');S.g=v===''?null:+v;S.cp=0;drawG();drawC();ping()});
-  $('#ind').addEventListener('change',function(){S.ind=this.value;S.g=null;S.cp=0;drawG();drawC();ping()});
+  ['#tS','#tE'].forEach(function(id){$(id).addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b||b.disabled)return;S.g=+b.getAttribute('data-g');S.p='';S.ind='';S.cp=0;drawG();drawC();ping();$('#secC').scrollIntoView({behavior:'smooth',block:'start'})})});
+  $('#pchips').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;S.p=b.getAttribute('data-p');S.ind='';S.cp=0;drawC();ping()});
+  $('#ichips').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;S.ind=b.getAttribute('data-i');S.cp=0;drawC();ping()});
   $('#wsort').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.wk=b.getAttribute('data-k');S.wp=0;on(this,b);drawW();ping()});
   $('#sites').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;on(this,b);setReg(b.getAttribute('data-r'))});
   $('#cq').addEventListener('change',function(){pickCo(this.value.trim())});
@@ -199,15 +226,14 @@ function bind(){
 }
 function start(){
   var m=D.meta,ix=inds(),keys=Object.keys(ix).sort(function(a,b){return a.localeCompare(b,'ko')});
-  $('#ind').innerHTML=keys.map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+' ('+ix[k].length+')</option>'}).join('');
-  S.ind=keys[0];
+  S.ind='';S.p='';S.g=0;
   $('#cl').innerHTML=D.co.map(function(c){return '<option value="'+esc(c[1])+'">'}).join('');
   $('#foot').innerHTML='지속가능경영보고서 발행 기업 '+D.co.length+'곳 · 보고서 '+esc(m.nrep)+'건 수록 · 기준 '+esc(m.asof)+' · 문제 연결은 리더뉴 분석(AI 판정) · <a href="https://rethenew.com/index-ask?from=company" target="_top">문의·정정</a>';
   drawG();drawC();ping();
   fetch(BASE+'reg.json').then(function(r){return r.json()}).then(function(j){R=j;fillProv();fillSg('','');
     var o=new URLSearchParams(location.search).get('org');
     if(o){var k=o.replace(/^C:/,'').replace(/\s+/g,''),n='';D.co.forEach(function(c){if(c[0]===o||c[1].replace(/\s+/g,'')===k)n=c[1]});
-      if(n){$('#cq').value=n;var c=D.co.filter(function(x){return x[1]===n})[0];S.ind=c[2];$('#ind').value=c[2];drawG();drawC();pickCo(n);return}}
+      if(n){$('#cq').value=n;var c=D.co.filter(function(x){return x[1]===n})[0];pickCo(n);return}}
     drawR();ping()}).catch(function(){$('#rcards').innerHTML='<p class="empty">지역 자료를 불러오지 못했습니다</p>';ping()});
 }
 /* 보기 전환: sub = 산업군별 문제 · reg = 사업 지역별 (susindex 왼쪽 「세부 필터」에서 고름) */
