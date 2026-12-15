@@ -530,6 +530,16 @@ svg.krmap .klead{stroke:#C9D3E2;fill:none}
 .fbar{background:#EEF3F8;border-radius:4px;overflow:hidden}
 .fbar>i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#88D4C4,#6EADCF 50%,#6697D6)}
 .fbar.sm{height:8px}
+.ftiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.ftile{font:inherit;text-align:left;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #DCE6F6;border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--ink);min-width:0;transition:background .15s,border-color .15s}
+.ftile:hover{background:#F4F8FC;border-color:#B9CFEA}
+.ftile.on{background:rgba(102,151,214,.14);border-color:#2F64B0;box-shadow:0 0 0 1px #2F64B0}
+.ftile .ftn{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftile b{font-size:26px;font-weight:800;color:#2F64B0;line-height:1;font-variant-numeric:tabular-nums}
+.ftile b small{font-size:13px;font-weight:700;color:#566583;margin-left:2px}
+.ftile .fbar{height:6px}
+.ftile .fts{font-size:12px;color:var(--sub)}
+@media(max-width:600px){.ftiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mnote{margin:10px 2px 0;font-size:12px;color:var(--sub)}
 svg.krmap .krg.n0{fill:#EEF3F8}svg.krmap .krg.n1{fill:#88D4C4}svg.krmap .krg.n2{fill:#6EADCF}svg.krmap .krg.n3{fill:#2F64B0}
 svg.krmap .krg.go[class*=" n"]:hover{fill-opacity:.85;stroke:#18264A;stroke-width:calc(2px * var(--k,1.6))}
@@ -702,8 +712,8 @@ function natSec(P){if(!GEO)return '';
   kr=kr.replace(/(<text class="krl[^"]*"[^>]*>)([^<]+)(<\/text>)/g,(m,a,t,b)=>{const p=t==='전남광주'?'전남':t;return T[p]!=null?`${a}${t} ${T[p]}${b}`:m});
   MAPH=`<div class="mpg mmap"><div class="mhd"><span class="crumb">${NF?`<button type="button" data-nf="">전국</button><i>›</i><b>${E(NF)}</b>`:'<b>전국</b>'}</span><small>시·도를 누르면 시·군·구 지도로</small></div><svg class="krmap" viewBox="0 0 1000 935" preserveAspectRatio="xMidYMid meet" role="img" aria-label="전국 시도 지도">${kr}</svg><div class="mtip" id="mtip" hidden></div>${LEGC(`${NF?E(NF)+' ':''}지역문제 수록 건수`,tm)}</div>`;
   const mx=Math.max(...F.map(f=>C[f].n));
-  const li=F.map(f=>{const o=C[f];return `<li><button type="button" class="mrow fld${NF===f?' on':''}" data-nf="${E(f)}"><span class="mnm">${E(f)}</span><span class="fbar"><i style="width:${(o.n/mx*100).toFixed(1)}%"></i></span><b><em>${o.n}건</em> · ${o.L.size}곳</b></button></li>`}).join('');
-  return `<div class="mpg mlist"><div class="mhd"><b>지역문제 ${F.length}개 분야</b><small>막대 = 수록 지역문제 건수 · 곳 = 그 문제가 있는 지자체</small></div><ul class="one">${li}</ul><p class="mnote">지자체 ${D.L.length}곳 공식 계획·통계 원문에서 모은 지역문제 · 분야를 누르면 지도와 아래 목록이 그 분야로 바뀝니다</p></div>`}
+  const li=F.map(f=>{const o=C[f];return `<button type="button" class="ftile${NF===f?' on':''}" data-nf="${E(f)}"><span class="ftn">${E(f)}</span><b>${o.L.size}<small>곳</small></b><span class="fbar"><i style="width:${(o.n/mx*100).toFixed(1)}%"></i></span><span class="fts">지역문제 ${o.n}건</span></button>`}).join('');
+  return `<div class="mpg mlist"><div class="mhd"><b>지역문제 ${F.length}개 분야 · 어디에 있나</b><small>곳 = 그 문제가 있는 지자체 · 막대 = 수록 건수</small></div><div class="ftiles">${li}</div><p class="mnote">지자체 ${D.L.length}곳 공식 계획·통계 원문에서 모은 지역문제 · 분야를 누르면 지도와 아래 목록이 그 분야로 바뀝니다</p></div>`}
 function mapSec(K){if(!GEO)return '';
   const top=K.find(x=>x.t==='광역');const full=top?top.n:'';const g=GEO.pv[full];if(!g)return '';
   const by={};K.forEach(x=>{if(x.t!=='광역'||x.g)by[x.n.split(' ').slice(1).join(' ')||(x.n.startsWith('세종')?'세종시':x.n)]=x});
