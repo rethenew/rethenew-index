@@ -70,14 +70,26 @@ a.lrn:hover b{text-decoration:underline}
 #cosc .lcards .lgr span{white-space:nowrap}
 #cosc .lnw{min-height:2.9em}
 #cosc .cosc-tl{font-size:12px;font-weight:800;color:#6B7896;margin:10px 2px 6px}
-#cosc .cosc-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-#cosc .cosc-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:inherit;text-align:left;background:#fff;border:1px solid #DCE6F6;border-radius:14px;padding:11px 13px;cursor:pointer;color:#18264A;min-width:0}
-#cosc .cosc-tile span{font-size:14px;font-weight:700}
-#cosc .cosc-tile b{font-size:20px;font-weight:800;color:#2F64B0;font-variant-numeric:tabular-nums}
-#cosc .cosc-tile b small{font-size:12px;color:#566583;font-weight:700;margin-left:2px}
-#cosc .cosc-tile:hover{box-shadow:0 0 0 2px #2c9279}
+#cosc .cosc-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;align-items:start}
+#cosc .cosc-tile{background:#fff;border:1px solid #DCE6F6;border-radius:14px;padding:10px 10px 8px;color:#18264A;min-width:0}
+#cosc .cosc-th{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:6px;font:inherit;text-align:left;background:none;border:0;border-bottom:1px solid #E6ECF6;padding:2px 4px 8px;margin-bottom:4px;cursor:pointer;color:inherit}
+#cosc .cosc-th span small{font-size:12px;color:#566583;font-weight:600}
+#cosc .cosc-tile ul{list-style:none;margin:0;padding:0}
+#cosc .cosc-tile li button{display:flex;width:100%;justify-content:space-between;gap:8px;font:inherit;font-size:13px;text-align:left;background:none;border:0;border-radius:8px;padding:4px 4px;cursor:pointer;color:#2A3756;min-width:0}
+#cosc .cosc-tile li button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cosc .cosc-tile li button i{font-style:normal;font-weight:700;color:#2F64B0;font-variant-numeric:tabular-nums}
+#cosc .cosc-tile li button:hover{background:rgba(102,151,214,.12)}
+#cosc .cosc-tile li button.on{background:rgba(102,151,214,.2);font-weight:700}
+#cosc .cosc-tile li button:disabled{color:#9AA5BB;cursor:default;background:none}
+#cosc .cosc-tile li button:disabled i{color:#9AA5BB}
+#cosc .cosc-lsort button:disabled,#cosc #pchips button:disabled{opacity:.45;cursor:default}
+#cosc .cosc-th>span{font-size:14px;font-weight:700}
+#cosc .cosc-th b{font-size:20px;font-weight:800;color:#2F64B0;font-variant-numeric:tabular-nums}
+#cosc .cosc-th b small{font-size:12px;color:#566583;font-weight:700;margin-left:2px}
+#cosc .cosc-th:hover span{text-decoration:underline}
 #cosc .cosc-tile.on{background:rgba(102,151,214,.14);border-color:#2F64B0;box-shadow:0 0 0 1px #2F64B0}
-#cosc .cosc-tile.z{opacity:.45;cursor:default}
+#cosc .cosc-tile.z{opacity:.6}
+#cosc .cosc-th:disabled{cursor:default}
 </style>
 </head>
 <body>
@@ -85,9 +97,9 @@ a.lrn:hover b{text-decoration:underline}
 <div id="cosc">
  <div data-v="sub">
   <section class="lres" id="secT">
-    <div class="lrh"><h2>지속가능문제 100선 · 어느 영역에 쓰나 <small id="tcount"></small></h2><span class="cosc-ai">문제 연결 · 리더뉴 분석(AI 판정)</span></div>
-    <div class="cosc-tl">사회문제</div><div class="cosc-tiles" id="tS"></div>
-    <div class="cosc-tl">환경문제</div><div class="cosc-tiles" id="tE"></div>
+    <div class="lrh"><h2>지속가능문제 100선 · 어떤 문제에 쓰나 <small id="tcount"></small></h2><span class="cosc-ai">문제 연결 · 리더뉴 분석(AI 판정)</span></div>
+    <div class="cosc-tl" id="lS">사회문제</div><div class="cosc-tiles" id="tS"></div>
+    <div class="cosc-tl" id="lE">환경문제</div><div class="cosc-tiles" id="tE"></div>
   </section>
   <section class="lres" id="secC">
     <div class="lrh"><h2 id="ch"></h2></div>
@@ -149,21 +161,27 @@ function pickRow(i){
   var mn={};D.money.forEach(function(q){if(q[0]===i)mn[q[2]]=1});
   rs.sort(function(a,b){return (mn[b[3]]?4:0)+(isRep(b[4])?2:b[4]?1:0)-(mn[a[3]]?4:0)-(isRep(a[4])?2:a[4]?1:0)});
   return rs}
+function pcnt(g){var pk={},pc={};D.rows.forEach(function(r){if(g!==null&&r[1]!==g)return;pk[r[2]+'\u0001'+r[0]]=1});
+  Object.keys(pk).forEach(function(k){var n=k.split('\u0001')[0];pc[n]=(pc[n]||0)+1});return pc}
 function drawG(){
-  var G=D.meta.grps,ns=D.meta.nso,cnt={};
+  var G=D.meta.grps,P=D.meta.P,cnt={},pc=pcnt(null);
   D.co.forEach(function(c){c[3].forEach(function(g){cnt[g]=(cnt[g]||0)+1})});
   $('#tcount').textContent='보고서 발행 기업 '+D.co.length+'곳';
-  var t=function(a,z){var x='';for(var g=a;g<z;g++)x+='<button class="cosc-tile'+(S.g===g?' on':'')+(cnt[g]?'':' z')+'" data-g="'+g+'"'+(cnt[g]?'':' disabled')+'><span>'+esc(G[g])+'</span><b>'+(cnt[g]||0)+'<small>곳</small></b></button>';return x};
-  $('#tS').innerHTML=t(0,ns);$('#tE').innerHTML=t(ns,G.length);
+  var side=[0,0];P.forEach(function(p){side[p[3]]++});
+  $('#lS').textContent='사회문제 '+side[0]+'선';$('#lE').textContent='환경문제 '+side[1]+'선';
+  var t=function(sd){return D.meta.gord.filter(function(g){return P.some(function(p){return p[2]===g&&p[3]===sd})}).map(function(g){
+    var ps=P.filter(function(p){return p[2]===g});
+    return '<div class="cosc-tile'+(S.g===g?' on':'')+(cnt[g]?'':' z')+'"><button class="cosc-th" data-g="'+g+'"'+(cnt[g]?'':' disabled')+'><span>'+esc(G[g])+' <small>'+ps.length+'개</small></span><b>'+(cnt[g]||0)+'<small>곳</small></b></button><ul>'+
+      ps.map(function(p){var n=pc[p[1]]||0;return '<li><button data-g="'+g+'" data-p="'+esc(p[1])+'"'+(n?'':' disabled')+(S.p===p[1]?' class="on"':'')+' title="'+esc(p[1])+' · 수록 기업 '+n+'곳"><span>'+esc(p[1])+'</span><i>'+n+'</i></button></li>'}).join('')+'</ul></div>'}).join('')};
+  $('#tS').innerHTML=t(0);$('#tE').innerHTML=t(1);
 }
 function drawC(){
   var G=D.meta.grps;
-  var pc={},pk={};D.rows.forEach(function(r){if(S.g!==null&&r[1]!==S.g)return;pk[r[2]+'\u0001'+r[0]]=1});
-  Object.keys(pk).forEach(function(k){var n=k.split('\u0001')[0];pc[n]=(pc[n]||0)+1});
-  var ps=Object.keys(pc).sort(function(a,b){return pc[b]-pc[a]||a.localeCompare(b,'ko')});
+  var pc=pcnt(S.g);
+  var ps=D.meta.P.filter(function(p){return S.g===null||p[2]===S.g}).map(function(p){return p[1]});
   if(S.p&&!pc[S.p])S.p='';
   var has={};if(S.p)D.rows.forEach(function(r){if(r[2]===S.p&&(S.g===null||r[1]===S.g))has[r[0]]=1});
-  $('#pchips').innerHTML='<span class="cosc-gl">100선 문제</span><button data-p=""'+(!S.p?' class="on"':'')+'>전체 '+ps.length+'개</button>'+ps.map(function(k){return '<button data-p="'+esc(k)+'"'+(S.p===k?' class="on"':'')+'>'+esc(k)+' '+pc[k]+'</button>'}).join('');
+  $('#pchips').innerHTML='<span class="cosc-gl">100선 문제</span><button data-p=""'+(!S.p?' class="on"':'')+'>전체 '+ps.length+'개</button>'+ps.map(function(k){var n=pc[k]||0;return '<button data-p="'+esc(k)+'"'+(S.p===k?' class="on"':'')+(n?'':' disabled')+'>'+esc(k)+' '+n+'</button>'}).join('');
   var all=D.co.map(function(c,i){return [i,c]}).filter(function(x){return (S.g===null||x[1][3].indexOf(S.g)>=0)&&(!S.p||has[x[0]])});
   var ic={};all.forEach(function(x){ic[x[1][2]]=(ic[x[1][2]]||0)+1});
   var ks=Object.keys(ic).sort(function(a,b){return a.localeCompare(b,'ko')});
@@ -215,7 +233,7 @@ function pickCo(name){
 }
 
 function bind(){
-  ['#tS','#tE'].forEach(function(id){$(id).addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b||b.disabled)return;S.g=+b.getAttribute('data-g');S.p='';S.ind='';S.cp=0;drawG();drawC();ping();$('#secC').scrollIntoView({behavior:'smooth',block:'start'})})});
+  ['#tS','#tE'].forEach(function(id){$(id).addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b||b.disabled)return;S.g=+b.getAttribute('data-g');S.p=b.getAttribute('data-p')||'';S.ind='';S.cp=0;drawG();drawC();ping();$('#secC').scrollIntoView({behavior:'smooth',block:'start'})})});
   $('#pchips').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;S.p=b.getAttribute('data-p');S.ind='';S.cp=0;drawC();ping()});
   $('#ichips').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;S.ind=b.getAttribute('data-i');S.cp=0;drawC();ping()});
   $('#wsort').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.wk=b.getAttribute('data-k');S.wp=0;on(this,b);drawW();ping()});
