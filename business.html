@@ -314,7 +314,7 @@ footer b{color:var(--rtn-ink)}
 
 <footer><div class="wrap">
   <b>리더뉴 지속가능 INDEX</b> · (주)파이브세컨즈 · 설계(Designed) by KSAI 한국지속가능혁신원<br>
-  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서·공시·기사 원문 그대로 옮기는 것을 원칙으로 하며, 기사 인용 전에는 각 INDEX의 원문 링크로 확인해 주십시오. · v10.7
+  기업과 기관을 평가하거나 등급을 매기지 않습니다. 수치는 각 보고서·공시·기사 원문 그대로 옮기는 것을 원칙으로 하며, 기사 인용 전에는 각 INDEX의 원문 링크로 확인해 주십시오. · v10.8
 </div></footer>
 <script>
 /* ── 아임웹 삽입 연동 · 리덱스 표준 브리지 v1 (climate·map·pr과 같은 방식) ──
@@ -370,6 +370,9 @@ footer b{color:var(--rtn-ink)}
   var SUM=null, ORGS=null, ORGP=null;
   function $(id){return document.getElementById(id)}
   function fmt(n){return Number(n).toLocaleString('ko-KR')}
+  /* 12/15 — susindex에서 주체(기업·기관·지자체·대학·협단체)를 고르면 판 숫자도 그 주체 사업만 (요약 P[9] = 주최 구분별 수) · 오른쪽 영역 칩을 고르면 장미에서도 그 영역만 진하게 */
+  var KNM={c:'기업',p:'공공기관',g:'지자체',e:'대학',n:'협단체',x:'그 밖'},GPK={};
+  function pv(p){return (VFD&&p[9])?(p[9][VFD]||0):p[3]}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function ping(){if(window.__pingHeight)window.__pingHeight()}
 
@@ -380,7 +383,7 @@ footer b{color:var(--rtn-ink)}
     var W=box, H=W, cx=W/2, cy=H/2;
     var fs=mob?8.6:Math.max(10,Math.min(12.5,W/46)), lw=mob?0:fs*8.4;
     var R=W/2-(mob?18:14), Rg=R-6, Rmax=Rg-lw-14, r0=Rmax*.14;
-    var P=S.P.map(function(p,i){return {id:p[0],n:p[1],g:p[2],v:p[3],s:p[7]||p[1],m:p[8]||p[7]||p[1],h:i/Math.max(1,S.P.length-1)}});
+    var P=S.P.map(function(p,i){return {id:p[0],n:p[1],g:p[2],v:pv(p),s:p[7]||p[1],m:p[8]||p[7]||p[1],h:i/Math.max(1,S.P.length-1)}});
     var G=(S.G||[]).filter(function(g){return P.some(function(p){return p.g===g})});
     P.sort(function(a,b){return G.indexOf(a.g)-G.indexOf(b.g)});
     var GAP=.7, slots=P.length+G.length*GAP, da=2*Math.PI/slots, max=Math.max.apply(null,P.map(function(p){return p.v}).concat([1]));
@@ -388,7 +391,7 @@ footer b{color:var(--rtn-ink)}
     function pt(r,a){return [cx+r*Math.sin(a),cy-r*Math.cos(a)]}
     function nrm(a){return ((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI)}
     function col(p,l){return 'hsl('+Math.round(214-50*p.h)+','+(l<80?48:60)+'%,'+l+'%)'} /* 05 색 묶음: 파랑(214)→청록→민트(164) — 문제 구분용, 값과 무관 */
-    var defs='',body='',a=0,last=null,arcs=[];var SELG=SELID?((P.filter(function(p){return p.id===SELID})[0]||{}).g||''):'';
+    var defs='',body='',a=0,last=null,arcs=[];var SELG=SELID?((P.filter(function(p){return p.id===SELID})[0]||{}).g||''):(GPK[k]||'');
     [.25,.5,1].forEach(function(f){body+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rad(max*f)+'" fill="none" stroke="#E7EDF5"/>'});
     P.forEach(function(p,i){
       if(p.g!==last){if(last!==null)arcs[arcs.length-1].a1=a;a+=GAP*da/(i?1:2);arcs.push({g:p.g,a0:a,ps:[]});last=p.g}
@@ -418,18 +421,18 @@ footer b{color:var(--rtn-ink)}
   }
   function meta(){var S=SUM&&SUM[CUR];if(!S)return;
     ['issue','env'].forEach(function(k){var e=document.querySelector('[data-r="n-'+k+'"]');if(e&&SUM[k])e.textContent=SUM[k].P.length});
-    $('bmeta').innerHTML='리더뉴 INDEX 수록 · '+CEN[CUR]+' <b>'+S.P.length+'</b>개 · 사업 주최 <b>'+fmt(S.hosts||0)+'</b>곳 <span class="asof">('+esc(S.asof||'')+' 기준)</span>'}
+    $('bmeta').innerHTML='리더뉴 INDEX 수록 · '+CEN[CUR]+' <b>'+S.P.length+'</b>개 · 사업 주최 <b>'+fmt(VFD&&S.hk?(S.hk[VFD]||0):(S.hosts||0))+'</b>곳'+(VFD&&KNM[VFD]?' · <b>'+KNM[VFD]+' 사업만</b>':'')+' <span class="asof">('+esc(S.asof||'')+' 기준)</span>'}
   function drawAll(){rose();meta();if(!SELID)plist();ping()}
   /* 오른쪽 칸 ① 문제 목록(영역별) */
   var GSEL={};
   function plist(){var S=SUM&&SUM[CUR];if(!S)return;var by={};S.P.forEach(function(p){(by[p[2]]=by[p[2]]||[]).push(p)});
     var GS=(S.G||Object.keys(by)).filter(function(g){return by[g]}),g=GSEL[CUR]&&by[GSEL[CUR]]?GSEL[CUR]:GS[0];GSEL[CUR]=g;
     $('dp').innerHTML='<div class="stabs" style="margin-top:0">'+GS.map(function(x){return '<button type="button" data-g="'+esc(x)+'"'+(x===g?' class="on"':'')+'>'+esc(x)+'<em>'+by[x].length+'</em></button>'}).join('')+'</div>'
-      +'<div class="dl" style="margin-top:12px">'+by[g].map(function(p){return '<button type="button" data-id="'+esc(p[0])+'">'+esc(p[7]||p[1])+'<span>수록 사업 '+fmt(p[3])+'</span></button>'}).join('')+'</div>'}
+      +'<div class="dl" style="margin-top:12px">'+by[g].map(function(p){return '<button type="button" data-id="'+esc(p[0])+'">'+esc(p[7]||p[1])+'<span>수록 사업 '+fmt(pv(p))+'</span></button>'}).join('')+'</div>'}
   function ctx(k,sp){var S=SUM[k],by={};S.P.forEach(function(p){(by[p[2]]=by[p[2]]||[]).push(p)});
     var GS=(S.G||Object.keys(by)).filter(function(g){return by[g]}),g=sp[2];GSEL[k]=g;
     return '<div class="ctx"><p class="cl">'+CEN[k]+' 영역 '+GS.length+'개 · 고른 영역의 문제</p><div class="stabs">'+GS.map(function(x){return '<button type="button" data-g="'+esc(x)+'"'+(x===g?' class="on"':'')+'>'+esc(x)+'<em>'+by[x].length+'</em></button>'}).join('')+'</div>'
-      +'<div class="ctxp">'+(by[g]||[]).map(function(p){return '<button type="button" data-id="'+esc(p[0])+'"'+(p[0]===sp[0]?' class="on" aria-current="true"':'')+'>'+esc(p[7]||p[1])+'<em>'+fmt(p[3])+'</em></button>'}).join('')+'</div></div>'}
+      +'<div class="ctxp">'+(by[g]||[]).map(function(p){return '<button type="button" data-id="'+esc(p[0])+'"'+(p[0]===sp[0]?' class="on" aria-current="true"':'')+'>'+esc(p[7]||p[1])+'<em>'+fmt(pv(p))+'</em></button>'}).join('')+'</div></div>'}
   /* 오른쪽 칸 ② 문제 상세 — 다른 페이지로 넘어가지 않고 여기서 */
   var PONE={};
   function loadFull(k){if(DATA[k])return Promise.resolve(DATA[k]);
@@ -453,21 +456,19 @@ footer b{color:var(--rtn-ink)}
     var sp=(SUM[k].P||[]).filter(function(p){return p[0]===id})[0];if(!sp)return;
     toParent({type:'rtn-pick',k:k,id:id,name:sp[1],group:sp[2]});
     var dp=$('dp'),vc=$('vc');
-    dp.innerHTML='<button type="button" class="back" data-back="1">← '+CEN[k]+' 목록</button>'+ctx(k,sp)+'<div class="dh"><span class="badge b-'+k+'">'+esc(sp[2])+'</span><h3>'+esc(sp[1])+'</h3><p>리더뉴 INDEX 수록 사업 <b>'+fmt(sp[3])+'</b>건</p></div><p class="rd" style="margin-top:12px">불러오는 중…</p>';
+    dp.innerHTML='<button type="button" class="back" data-back="1">← '+CEN[k]+' 목록</button>'+ctx(k,sp)+'<div class="dh"><span class="badge b-'+k+'">'+esc(sp[2])+'</span><h3>'+esc(sp[1])+'</h3><p>리더뉴 INDEX 수록 사업 <b>'+fmt(pv(sp))+'</b>건'+(VFD&&KNM[VFD]?' · '+KNM[VFD]:'')+'</p></div><p class="rd" style="margin-top:12px">불러오는 중…</p>';
     vc.hidden=true;ping();
     loadP(k,id).then(function(P){if(SELID!==id)return;
       if(!P){dp.querySelector('.rd').textContent='상세를 불러오지 못했습니다';return}
       var ST=P.stages||[],RS=ST.map(function(s,i){return (P.rows||[]).filter(function(r){return (r.st||[]).indexOf(i+1)>=0})});
-      var mx=Math.max.apply(null,RS.map(function(r){return r.length}).concat([1]));
+      var mx=Math.max.apply(null,RS.map(function(r){return r.length}).concat([1]));var f=VF[id]||VFD||'all';function keep(r){return f==='all'||(r.k||'x')===f}
       var src=P.src||{},sc=(P.scale||[]).slice(0,3).map(function(x){var s=src[x[3]];return '<li><b>'+esc(x[0])+esc(x[1])+'</b>'+esc(x[2])+(s?'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">출처 · '+esc(s[0])+'</a>':'')+'</li>'}).join('');
       dp.innerHTML='<button type="button" class="back" data-back="1">← '+CEN[k]+' 목록</button>'+ctx(k,sp)
-        +'<div class="dh"><span class="badge b-'+k+'">'+esc(P.group||sp[2])+'</span><h3>'+esc(P.name||sp[1])+'</h3><p title="리더뉴 INDEX가 모은 사업 수입니다. 많고 적음이 잘하고 못함을 뜻하지 않습니다.">리더뉴 INDEX 수록 사업 <b>'+fmt(sp[3])+'</b>건 · 단계 '+ST.length+'개</p></div>'
+        +'<div class="dh"><span class="badge b-'+k+'">'+esc(P.group||sp[2])+'</span><h3>'+esc(P.name||sp[1])+'</h3><p title="리더뉴 INDEX가 모은 사업 수입니다. 많고 적음이 잘하고 못함을 뜻하지 않습니다.">리더뉴 INDEX 수록 사업 <b>'+fmt(pv(sp))+'</b>건'+(VFD&&KNM[VFD]?' · '+KNM[VFD]:'')+' · 단계 '+ST.length+'개</p></div>'
         +(sc?'<ul class="sc">'+sc+'</ul>':'')
-        +(ST.length?'<div class="dst"><p class="cl">밸류체인 '+ST.length+'단계 · 단계별 수록 사업 <small>(누르면 아래 단계로)</small></p><ol>'+ST.map(function(s,i){return '<li><button type="button" data-st="'+i+'"><span class="no">'+(i+1)+'</span><span class="sn">'+esc(s[0])+(s[1]?'<small>'+esc(s[1])+'</small>':'')+'</span><b>'+RS[i].length+'건</b></button></li>'}).join('')+'</ol></div>':'')
+        +(ST.length?'<div class="dst"><p class="cl">밸류체인 '+ST.length+'단계 · 단계별 수록 사업 <small>(누르면 아래 단계로)</small></p><ol>'+ST.map(function(s,i){return '<li><button type="button" data-st="'+i+'"><span class="no">'+(i+1)+'</span><span class="sn">'+esc(s[0])+(s[1]?'<small>'+esc(s[1])+'</small>':'')+'</span><b>'+RS[i].filter(keep).length+'건</b></button></li>'}).join('')+'</ol></div>':'')
         +'<div class="dact"><a class="p" href="'+esc(orgsURL(k,P.name||sp[1],P.group||sp[2]))+'" target="_top">참여 기관 보기 →</a><a class="s" href="'+esc(URL[k]+'?item='+encodeURIComponent(id))+'" target="_top">'+NAME[k]+' 단계별 사업</a><a class="s" href="https://rethenew.com/index-ask?from=sustain100&item='+encodeURIComponent(id)+'" target="_top">이 문제 연결 요청</a><button type="button" class="s cp" data-cp="'+esc(id)+'">링크 복사</button></div>';
       var CAT=[['all','전체'],['g','지자체'],['c','기업'],['p','기관'],['e','대학'],['n','협단체'],['x','그 밖']];
-      var f=VF[id]||VFD||'all';
-      function keep(r){return f==='all'||(r.k||'x')===f}
       var FR=RS.map(function(R){return R.filter(keep)}), fmx=Math.max.apply(null,FR.map(function(r){return r.length}).concat([1]));
       var cc={};(P.rows||[]).forEach(function(r){var kk=r.k||'x';cc[kk]=(cc[kk]||0)+1});cc.all=(P.rows||[]).length;
       function stage(i){var s=ST[i],R=FR[i],S=(P.S||[])[i]||{},per=innerWidth<900?3:5,pages=Math.max(1,Math.ceil(R.length/per)),pg=Math.min(VMORE[id+'-'+f+'-'+i]||0,pages-1);
@@ -489,7 +490,7 @@ footer b{color:var(--rtn-ink)}
       var done=function(){b.textContent='복사됨';setTimeout(function(){b.textContent='링크 복사'},1600)};
       try{navigator.clipboard.writeText(link).then(done,function(){prompt('링크',link)})}catch(x){prompt('링크',link)}return}
     if(b.getAttribute('data-back')){toParent({type:'rtn-pick',k:CUR,id:null});SELID=null;$('vc').hidden=true;setURL(CUR,null,true);rose();plist();ping();return}
-    if(b.hasAttribute('data-g')){GSEL[CUR]=b.getAttribute('data-g');if(SELID){SELID=null;$('vc').hidden=true;setURL(CUR,null,true);rose();toParent({type:'rtn-pick',k:CUR,id:null,group:GSEL[CUR]})}plist();ping();return}
+    if(b.hasAttribute('data-g')){GSEL[CUR]=b.getAttribute('data-g');GPK[CUR]=GSEL[CUR];if(SELID){SELID=null;$('vc').hidden=true;setURL(CUR,null,true);toParent({type:'rtn-pick',k:CUR,id:null,group:GSEL[CUR]})}rose();plist();ping();return}
     if(b.hasAttribute('data-st')){var li=document.querySelectorAll('#vc ol.vc>li')[+b.getAttribute('data-st')];if(li){if(EMB){var y=li.getBoundingClientRect().top+(window.scrollY||0);toParent({type:'rtn-scroll',y:y})}else li.scrollIntoView({behavior:'smooth',block:'start'});li.classList.add('hl');setTimeout(function(){li.classList.remove('hl')},1600)}return}
     if(b.getAttribute('data-id'))openP(CUR,b.getAttribute('data-id'))});
   $('rsvg').addEventListener('click',function(e){var a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();openP(CUR,a.getAttribute('data-id'))});
@@ -603,7 +604,7 @@ footer b{color:var(--rtn-ink)}
     function pickOpen(x,nm){var k=x==='env'||x==='issue'?x:null;var f=nm&&byName(k,nm);if(f){openP(f[0],f[1],true);return}
       if(k&&k!==CUR){var b=document.querySelector('.btabs button[data-x="'+k+'"]');if(b)b.click()}}
     if(EMB){var u0=new URLSearchParams(location.search);if(u0.get('pick')||u0.get('x'))pickOpen(u0.get('x'),u0.get('pick'));
-      window.addEventListener('message',function(e){var d=e&&e.data;if(!d||d.type!=='rtn-open'||!SUM)return;if('f' in d){var nf=String(d.f||'').replace(/[^a-z]/g,'');if(nf!==VFD){VFD=nf;VF={};if(SELID&&!d.pick)openP(CUR,SELID,true)}}if(d.pick||d.x)pickOpen(d.x,d.pick)});}
+      window.addEventListener('message',function(e){var d=e&&e.data;if(!d||d.type!=='rtn-open'||!SUM)return;if('f' in d){var nf=String(d.f||'').replace(/[^a-z]/g,'');if(nf!==VFD){VFD=nf;VF={};if(SELID&&!d.pick)openP(CUR,SELID,true);else{rose();meta();if(!SELID)plist();ping()}}}if(d.pick||d.x)pickOpen(d.x,d.pick)});}
     (function(){var u=new URLSearchParams(location.search),id=u.get('item'),k=u.get('x');if(!id||!SUM)return;
       if(!k||!SUM[k])k=['issue','env'].filter(function(x){return SUM[x]&&SUM[x].P.some(function(p){return p[0]===id})})[0];
       if(k)openP(k,id,true)})();
