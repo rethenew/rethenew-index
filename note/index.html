@@ -2933,4 +2933,87 @@ addEventListener('hashchange',()=>{render().then(()=>scrollTo(0,0))});render();
 })();
 </script>
 
+<!-- 12/28 리덱스 — 정책브리핑 보도자료(1시간마다 받는 ../live/press.json) 가운데 제목에 이 기관 이름이 나온 것을 기존 「소식」 칸에 섞어 보임. 메뉴를 따로 만들지 않음(11/20 단장님 「정부 발표」 메뉴 없앰) -->
+<script>
+(function(){
+  if(typeof getOrg!=='function')return;
+  var old=getOrg,P=null;
+  /* 저장소 파일을 바로 읽음(자동으로 올린 것은 공개 사이트가 바로 다시 만들어지지 않을 수 있음). 안 되면 사이트 사본 */
+  function get(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  function load(){
+    if(!P)P=get('https://raw.githubusercontent.com/rethenew/rethenew-index/main/live/press.json').catch(function(){return get('../live/press.json')}).then(function(d){
+      var m={};d.items.forEach(function(x){(x.o||[]).forEach(function(i){(m[i]=m[i]||[]).push([x.d,'정부 보도자료',x.t,'',d.view+encodeURIComponent(x.id),'정책브리핑 · '+x.g])})});return m
+    }).catch(function(){return {}});
+    return Promise.race([P,new Promise(function(ok){setTimeout(function(){ok({})},3000)})]);   /* 늦으면 기존 소식만 먼저 보임 */
+  }
+  getOrg=async function(i){
+    var a=await Promise.all([old(i),load()]),o=a[0],L=a[1][i];
+    if(o&&L){
+      var have=new Set((o.recent||[]).map(function(x){return String(x[4])}));
+      var add=L.filter(function(x){return !have.has(x[4])});
+      if(add.length)o.recent=(o.recent||[]).concat(add).sort(function(x,y){return String(y[0]).localeCompare(String(x[0]))});
+    }
+    return o;
+  };
+  if(/^#o-/.test(location.hash))render();
+})();
+</script>
+
+<!-- 12/28 리덱스 — 기업 칸 「그룹 계열사별」: 공정위 대기업집단 소속회사 가운데 자료가 있는 곳만 (단장님 12/28 12:57 「현시점에 공개할 수 있는 곳만 반영하자」). 자료 aff.json. 기존 화면은 그대로 두고 찾는 방법 하나와 자동완성 칸만 더함 -->
+<style>
+.afh{font-size:16px;margin:22px 0 10px}.afh small{font-size:14px;color:var(--mute);font-weight:700}
+.lcards:has(.afc.on){align-items:start}
+.lcards .afc button.lrn{font:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;width:100%}
+html.rtn .lcards .afc .lrn small{white-space:normal;font-size:13.5px}html.rtn .lcards .afc .lpg b{font-size:14.5px;overflow-wrap:anywhere}html.rtn .lcards .afc .lpg small,html.rtn .lcards .afc .lgr span{font-size:13.5px}
+.lcards .afc.on{box-shadow:0 0 0 2px var(--mt),var(--sh)!important}.lcards .afc.on .lrn::after{display:none}
+.afd{grid-area:p;grid-column:1/-1;min-width:0;max-height:460px;overflow:auto;border-top:1px solid var(--line);text-align:left}
+.afd h4{margin:14px 0 2px;font-size:14.5px}.afd h4 small{color:var(--mute)}
+.afb{position:sticky;bottom:0;display:block;width:100%;padding:9px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--acc);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.afr{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;overflow-wrap:anywhere}.afr:last-child{border-bottom:0}.afr p{margin:2px 0}.afr small{font-size:13.5px;color:var(--mute);font-weight:400}.afr a{color:var(--acc);font-weight:700}
+.afsrc{margin:22px 0 0;font-size:13.5px;line-height:1.6;color:var(--mute)}
+.afr>small,.afr>a{display:block}
+html.rtn .lcards .afc .lpg b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:14px!important;display:block!important;-webkit-line-clamp:unset!important;max-height:none!important}html.rtn .lcards .afc .lgr span,html.rtn .lcards .afc .lpg small,html.rtn .lcards .afc .lrn small{font-size:13.5px!important}
+</style>
+<script>
+/* aff.json 한 줄: [보이는 이름, 등록 이름, [그룹], 업종, 0 또는 [주체, 기관 페이지 이름], [[사업, 원문 링크, 내용]], [[기록, 값, 연도, 출처, 1이면 회사 이름으로 연결, 종류]]] */
+let AFF=null,AFFP=null,AFFERR=0,AFO=-1;
+function affLoad(){if(!AFFP)AFFP=fetch('aff.json?v=c600666b31').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const N=new Map(IX.map(r=>[r[2]+'|'+r[1],r]));d.forEach(a=>{a.r=a[4]?N.get(a[4].join('|')):null;if(a.r&&a.r[16]>=0)a.r=IX[a.r[16]]});AFF=d.filter(a=>!a[4]||a.r)}).catch(()=>{AFFP=null;AFFERR=1});return AFFP}
+const AFK={사업:'사회공헌·환경 사업',cert:'인증 · 참여',env:'환경 기록',soc:'지역 활동',rep:'공시 · 보고서'};
+function affGroups(){const G=new Map();AFF.forEach((a,i)=>a[2].forEach(g=>{if(!G.has(g))G.set(g,[]);G.get(g).push(i)}));return [...G.entries()].sort((a,b)=>a[0].localeCompare(b[0],'ko'))}
+const affIni=a=>E(a[0].replace(/\s/g,'').slice(0,2));
+function affCard(i){const a=AFF[i],on=AFO===i;
+ if(a.r){const r=a.r,op=String(r[14]||'').split('|'),g=(r[10]||'').split('|').filter(Boolean).slice(0,3);
+  return `<div class="lrw afc"><a class="lrn" href="#o-${r[0]}"><i class="lo">${affIni(a)}</i><b>${E(a[0])}</b><small>${E(a[3]||r[3]||'')}</small></a><div class="lpg">${op[0]?`<b>${E(op[0])}</b><small>${E(op[1])}년부터</small>`:r[19]?`<b>${E(r[19])}</b>`:''}</div><div class="lgr">${g.map(x=>`<span>${E(x)}</span>`).join('')}</div></div>`}
+ const P=a[5],L=a[6],tg=[...new Set([...L].sort((x,y)=>(x[5]==='cert'?0:1)-(y[5]==='cert'?0:1)).map(l=>l[0]))].slice(0,3);
+ return `<div class="lrw afc${on?' on':''}" id="af-${i}"><button type="button" class="lrn" data-afo="${i}" aria-expanded="${on}"><i class="lo">${affIni(a)}</i><b>${E(a[0])}</b><small>${E(a[3])}</small></button>${on?affDetail(a):`<div class="lpg">${P.length?`<b>${E(P[0][0])}</b><small>수록 사업 ${P.length}개</small>`:`<b>인증·환경 기록 ${L.length}가지</b><small>수록 사업 없음</small>`}</div><div class="lgr">${tg.map(x=>`<span>${E(x)}</span>`).join('')}</div>`}</div>`}
+function affDetail(a){let h='';if(a[5].length)h+=`<section><h4>${AFK.사업} <small>${a[5].length}개</small></h4>${a[5].map(p=>`<div class="afr"><b>${E(p[0])}</b>${p[2]?`<p>${E(p[2])}</p>`:''}${/^https?:/.test(p[1])?`<a href="${E(p[1])}" target="_blank" rel="noopener">원문 보기 ↗</a>`:''}</div>`).join('')}</section>`;
+ ['cert','env','soc','rep'].forEach(k=>{const L=a[6].filter(l=>l[5]===k);if(L.length)h+=`<section><h4>${AFK[k]} <small>${L.length}가지</small></h4>${L.map(l=>`<div class="afr"><b>${E(l[0])}${l[2]?` <small>${E(l[2])}</small>`:''}</b>${l[1]?`<p>${E(l[1])}</p>`:''}<small>${l[3]?'출처 '+E(l[3]):''}${l[4]?(l[3]?' · ':'')+'회사 이름으로 연결':''}</small></div>`).join('')}</section>`});
+ return `<div class="afd">${h}<button type="button" class="afb" data-afo="${AFF.indexOf(a)}">접기</button></div>`}
+function affSec(L){const S=(t,x)=>x.length?`<h3 class="afh">${t} <small>${x.length}곳</small></h3><div class="lcards">${x.map(affCard).join('')}</div>`:'';
+ return S('기관 페이지가 있는 회사',L.filter(i=>AFF[i].r))+S('사업·인증·환경 기록이 있는 회사',L.filter(i=>!AFF[i].r))}
+function affBody(){if(!AFF){affLoad().then(()=>{if(LISTH())render()});return `<p class="note" style="padding:40px 0">${AFFERR?'계열사 자료를 불러오지 못했습니다. 새로고침해 주십시오.':'불러오는 중…'}</p>`}
+ const G=affGroups();if(!LQC&&!G.some(g=>g[0]===LV))LV=G[0][0];
+ const L=LQC?affFind(LQC):G.find(g=>g[0]===LV)[1];
+ const nav='<div class="lcg">대기업집단</div>'+G.map(([g,x])=>`<button class="lcat${!LQC&&g===LV?' on':''}" data-lv="${E(g)}"><span>${E(g)}</span><small>${x.length}</small></button>`).join('');
+ return `<div class="lpick" id="lpick"><nav class="lcats" aria-label="그룹">${nav}</nav><section class="lres"><div class="lrh"><h2>${LQC?`「${E(LQC)}」 계열사 <small>${L.length}곳</small> <button class="lclr" data-lqc="">검색 지우기 ×</button>`:`${E(LV)} <small>계열사 ${L.length}곳</small>`}</h2></div>${L.length?affSec(L):'<p class="note">맞는 계열사가 없습니다.</p>'}<p class="afsrc">자료가 확인된 계열사만 실었습니다. 그룹 구분은 공정거래위원회 대기업집단 소속회사 현황(2026년 5월)을 따릅니다. 「회사 이름으로 연결」은 사업자번호 없이 이름이 같아 이은 기록입니다. 회사와 자료의 연결은 리더뉴 분석입니다.</p></section></div>`}
+const affKey=s=>s.toLowerCase().replace(/\(주\)|㈜|[\s·.&-]/g,'');
+function affFind(q){const k=affKey(q);if(!AFF||!k)return [];const qj=/^[ㄱ-ㅎ]+$/.test(q);return AFF.map((a,i)=>i).filter(i=>{const a=AFF[i];return qj?ini(a[0]).includes(q):affKey(a[0]).includes(k)||affKey(a[1]).includes(k)}).sort((x,y)=>{const f=i=>affKey(AFF[i][0]).startsWith(k)?0:1;return f(x)-f(y)||AFF[x][0].localeCompare(AFF[y][0],'ko')})}
+function affAC(q){const L=affFind(q).filter(i=>!AFF[i].r);if(!L.length)return '';return `<div class="acg">그룹 계열사 <small>${L.length}곳</small></div>`+L.slice(0,5).map(i=>{const a=AFF[i];return `<button class="acopt" data-afg="${i}"><b>${hl(a[0],q)}</b><small>${E(a[2].join(' · '))} 계열사 · ${a[5].length?'사업 '+a[5].length+'개':'기록 '+a[6].length+'가지'}</small></button>`}).join('')+(L.length>5?`<button class="acopt acall" data-afq="${E(q)}">계열사 ${L.length}곳 모두 보기 →</button>`:'')}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const o=t.closest('[data-afo]');if(o){const i=+o.dataset.afo;AFO=AFO===i?-1:i;const y=scrollY;render().then(()=>{scrollTo(0,y);const b=document.querySelector('[data-afo="'+i+'"]');b&&b.focus({preventScroll:true})});return}
+ const g=t.closest('[data-afg]');const q=t.closest('[data-afq]');if(!g&&!q)return;LF='기업';LM='aff';acOpen(false);if(g){AFO=+g.dataset.afg;LV=AFF[AFO][2][0];LQC=''}else{LQC=q.dataset.afq;AFO=-1}
+ const go=()=>render().then(()=>{const c=g&&document.getElementById('af-'+AFO);if(c)c.scrollIntoView({block:'center'})});if(LISTH())go();else{location.hash='list';setTimeout(go,50)}});
+
+/* 기존 화면에 끼우기 */
+{const m0=mlist;mlist=function(){const L=m0.apply(this,arguments);if(LF==='기업')L.splice(L.length-1,0,['aff','그룹 계열사별']);return L}}
+{const l0=listView;listView=function(){if(LM!=='aff')return l0.apply(this,arguments);if(LF!=='기업'||PICK){LM='sub';return l0.apply(this,arguments)}
+ /* 위쪽(제목·검색창·단추)은 기존 화면 그대로 받아 씀 */
+ const v=LV;LM='abc';let h='';try{h=l0.apply(this,arguments)}finally{LM='aff';LV=v}
+ const k=h.indexOf('<div class="lpick');h=(k<0?'':h.slice(0,k)).replace('가나다순로 보는 중','그룹 계열사별로 보는 중').replace('data-lm="abc" class="sm on"','data-lm="abc" class="sm "').replace('data-lm="aff" class="sm "','data-lm="aff" class="sm on"');
+ return h+affBody()+cmpBar()}}
+{const a0=acHTML;acHTML=function(q){const h=a0.apply(this,arguments),x=affAC(q.trim());if(!x)return h;if(h.startsWith('<p class="acnone"'))return x;const k=h.startsWith('<div class="acg">기관·지자체')?h.indexOf('<div class="acg">',1):0;return k<0?h+x:h.slice(0,k)+x+h.slice(k)}}
+{const p0=lPager;lPager=function(){if(document.querySelector('.lres .afc'))return;return p0.apply(this,arguments)}}
+RIC.unshift([/^그룹 계열사/,'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>']);
+affLoad();if(LISTH())render();
+</script>
+
 </body></html>
