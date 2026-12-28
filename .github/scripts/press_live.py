@@ -1,26 +1,37 @@
-"""정책브리핑 보도자료 새 목록 → live/press.json (리덱스 · 2026-12-28)
+"""정책브리핑 보도자료 새 목록 → live/ (리덱스 · 2026-12-28)
+
+- live/press.json  이름이 붙은 보도자료만, 최근 1년. 화면(note/)이 읽는다.
+    items: {id, d 날짜, g 부처, t 제목, o [기관 번호], u [대학 번호], a [단체 이름]}
+- live/list.txt    받은 목록 전체 최근 60일, 「번호|날짜|부처|제목」. 노트 「분배·게시」가 읽는다. 사람 이름이 들어가기 쉬운 제목은 비운다.
 
 1시간마다 정책브리핑 보도자료 목록에서 새로 올라온 것을 받아, 제목에 이름이 그대로 나온
 기관·기업·지자체(note/index.html) · 대학(note/univ/index.json) · 협회·단체(note/assoc/index.html)에 붙인다.
 - 번호·날짜·부처·제목·주소만 저장(본문·요약 없음). 제목은 원문 그대로. 공공누리 제1유형, 출처 표시.
 - 사람 이름이 들어가기 쉬운 제목(동정·인사 등)은 싣지 않는다.
 - 새 보도자료가 없으면 파일을 바꾸지 않는다.
-사용: python3 .github/scripts/press_live.py [--check]   (--check = 받기 없이 이름 맞추기만 시험)
+사용: python3 .github/scripts/press_live.py
 """
 import collections, datetime, html, json, os, re, sys, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'live', 'press.json')
+LST = os.path.join(ROOT, 'live', 'list.txt')
 LIST = 'https://www.korea.kr/briefing/pressReleaseList.do'
 VIEW = 'https://www.korea.kr/briefing/pressReleaseView.do?newsId='
 KST = datetime.timezone(datetime.timedelta(hours=9))
-KEEP_DAYS = 60
+KEEP_LIST, KEEP_MATCH = 60, 365  # 날
 MAX_PAGES = 5
 
-PEOPLE = re.compile(r'동정|임명|취임|이사장|사장에|원장에|선임|내정|인사발령|부고|조문|빈소|서거|별세|훈장|유족|'
+PEOPLE = re.compile(r'[가-힣]{3}\s*(물리치료사|간호사|교수|선수|주무관|연구관|연구사|소방관|경위|경감|박사|작가님|씨(?![가-힣]))|동정|임명|취임|이사장|사장에|원장에|선임|내정|인사발령|부고|조문|빈소|서거|별세|훈장|유족|'
                     r'(대통령|총리|장관|차관|차장|위원장|청장|처장|본부장|실장|국장|총장|시장님|지사|군수|구청장|의원|대행)(?!\s*(상|표창|급|회의|배(?![가-힣])))')
-# 기관 소개 화면에 붙이지 않는 것(감사·적발·수사). 목록에는 남긴다.
-NEG = re.compile(r'감사(?!\s*(패|장|의|하|합|를|인사))|적발|의혹|수사|비위|과징금|과태료|제재|고발|시정명령|횡령|담합')
+# 소식으로 붙이지 않는 것(감사·제재·사고·질병·행정 절차). list.txt에는 남는다.
+NEG = re.compile(r'감사(?!\s*(패|장|의|하|합|를|인사))|적발|의혹|수사|비위|과징금|과태료|제재|고발|시정|횡령|담합|위반|부당|불이행|'
+                 r'감독|조사\s*착수|사고|화재|지진|누출|붕괴|사망|확진|구제역|조류인플루엔자|돼지열병|럼피스킨|이의신청|동의의결|하도급|'
+                 r'의결권|승인|기업결합|분할|합병|국무회의|중대본|위기\s*선제대응|고용위기|침해|이전후보지|주주총회|특보|방역')
+# 기업·공공기관·지자체는 활동으로 볼 말이 제목에 있을 때만(대학·단체는 정부 보도자료에 드물게 나와 그대로 둔다)
+ACT = re.compile(r'협약|맞손|손\s*잡|협력|협업|함께|기부|기탁|나눔|봉사|후원|지원|상생|동반|ESG|사회공헌|헌혈|수상|우수|인증|대상|'
+                 r'캠페인|복지|돌봄|취약|장애|청소년|아동|어르신|노인|청년|환경|탄소|기후|재생|자원순환|생태|숲|산림|습지|나무|'
+                 r'지역사회|주민|일자리|교육|안전|예방|보호|개선|공모전|정원|유산')
 
 
 def get(page):
@@ -82,6 +93,14 @@ def names():
             for n in {r[1], base(r[1])}:
                 if len(n) >= 3:
                     N.append((n, 'o', r[0]))
+    # 지자체는 이름 전체(광명시·거창군)가 나온 것만. 여러 시·도에 같은 이름이 있는 구(중구·동구 등)는 시·도까지 함께 나와야 함
+    L = [r for r in ix if r[2] == 'L']
+    cnt = collections.Counter(r[1].split(' ')[-1] for r in L)
+    for r in L:
+        y = r[1].split(' ')[-1]
+        N.append((r[1], 'o', r[0]))
+        if ' ' in r[1] and cnt[y] == 1 and len(y) >= 3:
+            N.append((y, 'o', r[0]))
     for i, s in enumerate(json.load(open(os.path.join(ROOT, 'note', 'univ', 'index.json'), encoding='utf-8'))['schools']):
         b = base(s['n'])
         for n in [b] + SHORT_UNIV.get(b, []):
@@ -116,37 +135,64 @@ def match(t, N):
     return {k: sorted(set(v), key=str) for k, v in got.items() if v}
 
 
+def item(i, d, dept, t, N):
+    """이름이 붙으면 dict, 아니면 None"""
+    if PEOPLE.search(t) or NEG.search(t):
+        return None
+    m = match(t, N)
+    if 'u' in m and re.search(r'신입생|수시|정시|입시|모집', t):
+        del m['u']
+    if 'o' in m and not ACT.search(t):
+        del m['o']
+    return dict({'id': i, 'd': d, 'g': dept, 't': t}, **m) if m else None
+
+
+def save(rows, items, now):
+    day = lambda n: (now - datetime.timedelta(days=n)).strftime('%Y.%m.%d')
+    today = now.strftime('%Y.%m.%d')
+    key = lambda x: (x[1], x[0])
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    rows = sorted((r for r in rows if day(KEEP_LIST) <= r[1]), key=key, reverse=True)
+    with open(LST, 'w', encoding='utf-8') as f:
+        for i, d, g, t in rows:
+            f.write(f"{i}|{d}|{g}|{'' if PEOPLE.search(t) else t}\n")
+    # 날짜가 오늘보다 뒤로 적힌 것은 화면에 쓰지 않는다(원문 목록의 입력 오류)
+    items = sorted((x for x in items if day(KEEP_MATCH) <= x['d'] <= today), key=lambda x: (x['d'], x['id']), reverse=True)
+    seen, uniq = set(), []  # 같은 보도자료를 두 번 올린 것은 하나만
+    for x in items:
+        if (x['d'], x['t']) not in seen:
+            seen.add((x['d'], x['t']))
+            uniq.append(x)
+    items = uniq
+    json.dump({'at': now.strftime('%Y.%m.%d %H:%M'), 'src': LIST, 'view': VIEW, 'items': items},
+              open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    return items
+
+
 def main():
     now = datetime.datetime.now(KST)
-    old = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {'items': []}
-    have = {x['id'] for x in old['items']}
+    rows = [tuple(l.rstrip('\n').split('|', 3)) for l in open(LST, encoding='utf-8')] if os.path.exists(LST) else []
+    items = json.load(open(OUT, encoding='utf-8'))['items'] if os.path.exists(OUT) else []
+    have = {r[0] for r in rows}
     new = []
     for p in range(1, MAX_PAGES + 1):
-        rows = parse(get(p))
-        if p == 1 and not rows:
+        page = parse(get(p))
+        if p == 1 and not page:
             sys.exit('목록을 읽지 못함(화면 구조가 바뀌었거나 막힘)')
-        fresh = [r for r in rows if r[0] not in have]
+        fresh = [r for r in page if r[0] not in have]
         new += fresh
         have |= {r[0] for r in fresh}
-        if len(fresh) < len(rows) or not rows:
+        if len(fresh) < len(page) or not page:
             break
         time.sleep(2)
     if not new:
         print('새 보도자료 0건')
         return
     N = names()
-    items = old['items']
-    for i, d, dept, t in new:
-        x = {'id': i, 'd': d, 'g': dept, 't': '' if PEOPLE.search(t) else t}
-        if x['t'] and not NEG.search(x['t']):
-            x.update(match(t, N))
-        items.append(x)
-    lim = (now - datetime.timedelta(days=KEEP_DAYS)).strftime('%Y.%m.%d')
-    items = sorted((x for x in items if x['d'] >= lim), key=lambda x: (x['d'], x['id']), reverse=True)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({'at': now.strftime('%Y.%m.%d %H:%M'), 'src': LIST, 'view': VIEW, 'items': items},
-              open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(f"새 보도자료 {len(new)}건 · 이름이 붙은 것 {sum(1 for x in items[:len(new)] if any(k in x for k in 'oua'))}건")
+    add = [x for x in (item(*r, N) for r in new) if x]
+    ids = {x['id'] for x in add}
+    save(rows + new, [x for x in items if x['id'] not in ids] + add, now)
+    print(f'새 보도자료 {len(new)}건 · 이름이 붙은 것 {len(add)}건')
 
 
 if __name__ == '__main__':
