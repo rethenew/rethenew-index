@@ -1,0 +1,29 @@
+# 정책브리핑 보도자료 1시간마다 → live/press.json (리덱스 2026-12-28)
+# 새 보도자료가 있을 때만 main에 올린다. 예약은 GitHub 사정으로 늦거나 한 번 건너뛸 수 있다.
+name: 보도자료 새 목록
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: press-live
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 받기
+        run: python3 .github/scripts/press_live.py | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
+      - name: 올리기
+        run: |
+          git config user.name "rethenew-auto"
+          git config user.email "auto@users.noreply.github.com"
+          git add live
+          git diff --cached --quiet && { echo "새 보도자료 없음"; exit 0; }
+          git commit -q -m "[auto] 보도자료 새 목록 $(date -u -d '+9 hours' '+%m-%d %H:%M') KST"
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
+          exit 1
