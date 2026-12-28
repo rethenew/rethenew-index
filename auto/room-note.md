@@ -1,18 +1,7 @@
 # index · room-note → main : ✅ 반영
 
-- 브랜치 끝 0040e7c · 갈라진 곳 6bb2a8b · main 6bb2a8b
-- 반영: note/assoc/index.html
-- 반영: note/assoc/news.json
+- 브랜치 끝 3b9bfbf · 갈라진 곳 ca09104 · main ca09104
 - 반영: note/index.html
-- 반영: note/main/news.json
-- 반영: note/o/00.json
-- 반영: note/o/01.json
-- 반영: note/o/02.json
-- 반영: note/o/03.json
-- 반영: note/o/04.json
-- 반영: note/o/05.json
-- 반영: note/o/06.json
-- 반영: note/o/07.json
 - 반영: note/o/08.json
 - 반영: note/o/09.json
 - 반영: note/o/10.json
@@ -27,17 +16,7 @@
 - 반영: note/o/19.json
 - 반영: note/o/20.json
 - 반영: note/o/21.json
-- 반영: note/o/22.json
 - 반영: note/o/23.json
-- 반영: note/o/24.json
 - 반영: note/o/25.json
-- 반영: note/o/26.json
-- 반영: note/o/27.json
-- 반영: note/o/28.json
-- 반영: note/o/29.json
-- 반영: note/univ/index.html
-- 반영: note/univ/news.json
-- 검사 note/assoc/index.html: 2,974,176바이트 · 스크립트 1개 문법 확인
 - 검사 note/index.html: 1,583,816바이트 · 스크립트 6개 문법 확인
-- 검사 note/univ/index.html: 65,077바이트 · 스크립트 1개 문법 확인
-- 상태: success · 2026-12-28 13:16 KST · 실행 https://github.com/rethenew/rethenew-index/actions/runs/52222877882
+- 상태: success · 2026-12-28 19:19 KST · 실행 https://github.com/rethenew/rethenew-index/actions/runs/52274433289
