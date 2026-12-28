@@ -11,7 +11,7 @@
 - 새 보도자료가 없으면 파일을 바꾸지 않는다.
 사용: python3 .github/scripts/press_live.py
 """
-import collections, datetime, html, json, os, re, sys, time, urllib.request
+import collections, datetime, html, json, os, re, sys, time, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'live', 'press.json')
@@ -37,8 +37,16 @@ ACT = re.compile(r'협약|맞손|손\s*잡|협력|협업|함께|기부|기탁|�
 def get(page):
     url = LIST if page == 1 else f'{LIST}?pageIndex={page}'
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; press-list-reader/1.0)', 'Accept-Language': 'ko'})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode('utf-8', 'replace')
+    for i in range(3):  # 접속 시간 초과가 가끔 난다(12/28). 거절(HTTP 오류)은 다시 하지 않는다
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode('utf-8', 'replace')
+        except urllib.error.HTTPError:
+            raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if i == 2:
+                raise
+            time.sleep(20)
 
 
 def parse(h):
