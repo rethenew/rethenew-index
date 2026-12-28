@@ -69,14 +69,14 @@ var SEC=[
  {id:'gov',g:'지역·정부사업',t:'정부사업 선정',q:'LINC 3.0·글로컬대학30 선정 이력 (교육부·한국연구재단 발표)',c:[],x:'gov'},
  {id:'soc',g:'지역·정부사업',t:'사회봉사',q:'지역사회와 함께하는 강좌·프로그램',c:['12-마']},
  {id:'net',g:'지역·정부사업',t:'리더뉴 INDEX 기관',q:'함께 일한 공공기관·지자체, 같은 시·도 지자체, 대학병원',c:[],x:'net'},
+ {id:'news',g:'소식',t:'소식·보도자료',q:'기사와 정부 보도자료 가운데 이 대학 이름이 나온 것',c:[],x:'news'},
  {id:'intl',g:'국제·재정',t:'국제 교류',q:'외국대학 교류, 외국인 학생',c:['12-라-2','4-바-1']},
  {id:'fin',g:'국제·재정',t:'기부금',q:'기부금 모금 실적 (공시 원문)',c:['8-아']}
 ];
 var PEND=[
  {id:'pat',t:'보유 특허 전체 (KIPRIS)',d:'특허정보원 KIPRIS Plus(출원인 = 대학 산학협력단) — KIPRIS Plus 회원가입·인증키 발급 후 연결'},
  {id:'zeus',t:'장비 이용 방법',d:'국가연구시설장비(ZEUS) 공동활용 여부·이용 신청 경로 — 공개 API 확인 후 연결'},
- {id:'rco',t:'대학발 기업 (연구소기업)',d:'연구개발특구진흥재단 연구소기업 목록 — 파일 공개 여부 확인 후 연결'},
- {id:'news',t:'소식·보도',d:'대학·연구소 관련 보도 연결 (리더뉴 아카이브 수집 범위 확정 후)'}
+ {id:'rco',t:'대학발 기업 (연구소기업)',d:'연구개발특구진흥재단 연구소기업 목록 — 파일 공개 여부 확인 후 연결'}
 ];
 
 /* ---------- 데이터 ---------- */
@@ -85,7 +85,7 @@ function yrs(d,code){return d[code]?Object.keys(d[code]).sort():[];}
 function lastRows(d,code){var y=yrs(d,code);return y.length?d[code][y[y.length-1]]:null;}
 function v1(si,d,code,col){var y=yrs(d,code);if(!y.length)return null;var py=y[y.length-1];var m=meta(code,S[si].hj,py);if(!m)return null;var c=m.c.indexOf(col);return c<0?null:d[code][py][0][c+1];}
 function vcol(si,d,code,col){var y=yrs(d,code);if(!y.length)return [];var py=y[y.length-1];var m=meta(code,S[si].hj,py);var c=m?m.c.indexOf(col):-1;if(c<0)return [];return d[code][py].map(function(r){return r[c+1];});}
-function hasSec(d,s,si){if(s.x){var l=LK[si]||{};if(s.x==='net')return !!(l.fund||l.pub||l.reg);if(s.x==='proc')return !!(d._proc&&d._proc.length);if(s.x==='ipm')return !!l.ipm;if(s.x==='cnt')return !!(l.iuc||l.bi);if(s.x==='ptn')return !!(d._ptn&&d._ptn.length);if(s.x==='rnd')return !!(l.nn||l.nk);if(s.x==='stc')return !!(l.bi||l.prog);if(s.x==='gov')return !!(l.gov||l.linc||l.prog);return !!l[s.x];}return s.c.some(function(c){return d[c];});}
+function hasSec(d,s,si){if(s.x){var l=LK[si]||{};if(s.x==='news')return newsOf(si).length>0;if(s.x==='net')return !!(l.fund||l.pub||l.reg);if(s.x==='proc')return !!(d._proc&&d._proc.length);if(s.x==='ipm')return !!l.ipm;if(s.x==='cnt')return !!(l.iuc||l.bi);if(s.x==='ptn')return !!(d._ptn&&d._ptn.length);if(s.x==='rnd')return !!(l.nn||l.nk);if(s.x==='stc')return !!(l.bi||l.prog);if(s.x==='gov')return !!(l.gov||l.linc||l.prog);return !!l[s.x];}return s.c.some(function(c){return d[c];});}
 
 /* ---------- 표 ---------- */
 function src(code,hj,ys,yr){var m=meta(code,hj,ys[ys.length-1])||{};return '<p class="usrc">출처 · 대학알리미 대학 공시DATA · '+ys.join('·')+'년 공시 「'+esc(IT[code].t)+'」'+(yr?' · 기준연도 '+esc(yr):'')+(m.u?' · '+esc(m.u.replace(/[()]/g,'')):'')+'</p>';}
@@ -281,7 +281,8 @@ function home(si,d){var s=S[si];
   var l=LK[si]||{};
   var h='<section class="hero"><div class="hx"><p class="ey">리더뉴 INDEX · 대학 연구 연계</p><h1 class="ht">'+esc(s.n)+'</h1><p class="hd">'+esc(s.hj)+' · '+esc(s.est||'')+' · '+esc(s.reg||'')+'</p>'+
    '<div class="hk"><div><b>'+s.lab+'<em>곳</em></b><span>부설연구소 (공시 목록)</span></div><div><b>'+eqn.length+'<em>점</em></b><span>공동활용 연구장비</span></div><div><b>'+nn(v1(si,d,'12-타','건수'))+'<em>건</em></b><span>기술이전 계약</span></div><div><b>'+(d._ptn||[]).filter(function(r){return r[2]==='기업';}).length+'<em>곳</em></b><span>산업기술 R&amp;D 함께한 기업</span></div></div></div></section>';
-  h+='<div class="sec-h" style="margin-top:0"><h2>산학협력</h2></div><div class="ar4 ar2">';
+  var nw=newsOf(si);if(nw.length)h+='<div class="sec-h" style="margin-top:0"><h2>최근 소식</h2></div><div class="card ub"><table class="pt"><tbody>'+nw.slice(0,3).map(newsRow).join('')+'</tbody></table>'+(nw.length>3?'<p style="margin:10px 0 0"><a href="#u-'+si+'-news">소식 '+nw.length+'건 모두 보기</a></p>':'')+'</div>';
+  h+='<div class="sec-h" style="margin-top:'+(nw.length?24:0)+'px"><h2>산학협력</h2></div><div class="ar4 ar2">';
   h+=door(si,'cnt','산학협력 창구','<p>'+((l.iuc||[]).map(function(r){return esc(r[0]);}).join(' · ')||'산학협력단 정보 없음')+'</p><span class="ap">'+((l.iuc||[])[0]?esc(l.iuc[0][2]||''):'')+(l.bi&&l.bi.length?' · 창업보육센터 '+l.bi.length+'곳':'')+'</span>',(l.iuc||l.bi));
   var pt=(d._ptn||[]),ptc=pt.filter(function(r){return r[2]==='기업';}),pti=pt.filter(function(r){return r[5];});h+=door(si,'ptn','함께 과제한 기업·기관','<p>'+pt.length+'곳 (기업 '+ptc.length+'곳) · 리더뉴 INDEX 기관 '+pti.length+'곳</p><span class="ap">'+pt.filter(function(r){return r[2]!=='대학';}).slice(0,5).map(function(r){return esc(r[0])+' '+r[1];}).join(' · ')+'</span>',pt.length);
   h+=door(si,'iuc','산학협력 수익·계약학과','<p>산학협력단 결산 · 계약학과·주문식 교육</p>'+chips([['산학협력수익(원)',v1(si,d,'8-자-3','수입구분 > 운영수입 > 산학협력수익')],['지원금수익(원)',v1(si,d,'8-자-3','수입구분 > 운영수입 > 지원금수익')]])+'<span class="ap">'+(ord.length?'계약학과·주문식 '+ord.length+'개: '+ord.slice(0,4).map(esc).join(' · '):'계약학과·주문식 공시 없음')+(ordOrg.length?' / 경비지원기관: '+ordOrg.slice(0,3).map(esc).join(' · '):'')+'</span>',d['8-자-3']||ord.length);
@@ -328,7 +329,14 @@ function ptnView(si,d){var p=d._ptn||[];if(!p.length)return '<div class="card"><
   return ['기업','연구·공공기관·단체','대학'].map(function(k){var r=p.filter(function(x){return x[2]===k;});if(!r.length)return '';var key='p'+k+si,show=RLIM[key]?r:r.slice(0,50);
     return '<div class="card ub"><h2>'+k+' <small class="uc">'+r.length+'곳</small></h2><table class="pt"><thead><tr><th>기관명 (과제 파일 표기)</th><th>함께한 과제</th><th>지원년도</th><th>리더뉴 INDEX</th></tr></thead><tbody>'+show.map(function(x){return '<tr><td><b>'+esc(x[0])+'</b></td><td>'+x[1]+'건</td><td>'+esc(x[3]===x[4]?x[3]:x[3]+'~'+x[4])+'</td><td>'+(x[5]?esc(x[5][2])+' #o-'+x[5][0]:'<span class="nv">-</span>')+'</td></tr>';}).join('')+'</tbody></table>'+(r.length>50&&!RLIM[key]?'<button class="umore" data-rlim="'+key+'">전체 '+r.length+'곳 보기</button>':'')+'</div>';}).join('')+
   '<p class="usrc">출처 · 공공데이터포털 「한국산업기술기획평가원_산업기술 연구개발 과제현황」 2015~2026 주관·참여기관 · 함께한 과제 = 서로 다른 과제명 수</p>';}
-function linkView(si,t){var l=LK[si]||{},h='';
+var NW={chk:{},n:{}},GP={at:'',m:{}};   /* 매일 밤 모은 기사(news.json) · 1시간마다 받는 정부 보도자료(live/press.json) */
+function newsOf(si){var g=GP.m[si]||[],n=(NW.n[si]||[]),h={};return n.concat(g).filter(function(x){if(!/^https?:\/\//.test(x[4])||h[x[4]])return false;h[x[4]]=1;return true;}).sort(function(a,b){return String(b[0]).localeCompare(String(a[0]));});}
+function newsRow(x){return '<tr><td style="white-space:nowrap">'+esc(x[0])+'</td><td><a href="'+esc(x[4])+'" target="_blank" rel="noopener"><b>'+esc(x[2])+'</b></a><small class="d">'+[x[3]||x[1],x[5]].filter(Boolean).map(esc).join(' · ')+'</small></td></tr>';}
+function newsView(si){var n=newsOf(si),key='nw'+si,show=RLIM[key]?n:n.slice(0,40);
+  var foot='<p class="usrc">출처 · 언론 기사(하루 한 번 확인'+(NW.chk[si]?', 마지막 '+esc(NW.chk[si]):', 이 대학은 아직 확인 전')+') · 정책브리핑 보도자료(1시간마다 확인'+(GP.at?', 마지막 새 목록 '+esc(GP.at):'')+')</p>';
+  if(!n.length)return '<div class="card"><p class="uempty">아직 모은 소식이 없습니다.</p>'+foot+'</div>';
+  return '<div class="card ub"><h2>소식 <small class="uc">'+n.length+'건</small></h2><table class="pt"><thead><tr><th>날짜</th><th>제목·출처</th></tr></thead><tbody>'+show.map(newsRow).join('')+'</tbody></table>'+(n.length>40&&!RLIM[key]?'<button class="umore" data-rlim="'+key+'">전체 '+n.length+'건 보기</button>':'')+foot+'</div>';}
+function linkView(si,t){var l=LK[si]||{},h='';if(t==='news')return newsView(si);
   if(t==='ipm'){var p=l.ipm;if(!p)return '<div class="card"><p class="uempty">IP-Market 일반판매기술에서 권리자명으로 검색한 결과가 없거나, 아직 조회하지 않은 대학입니다.</p></div>';var key='ipm'+si,show=RLIM[key]?p.it:p.it.slice(0,60);
     return '<div class="card ub"><h2>이전·판매 희망 특허·실용신안 <small class="uc">'+p.tot+'건</small></h2><table class="pt"><thead><tr><th>기술명</th><th>분야</th><th>등록일</th><th>IP-Market 번호</th></tr></thead><tbody>'+show.map(function(r){return '<tr><td><b>'+esc(r[3])+'</b></td><td>'+esc(r[2])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[0])+'</td></tr>';}).join('')+'</tbody></table>'+(p.it.length>60&&!RLIM[key]?'<button class="umore" data-rlim="'+key+'">전체 '+p.it.length+'건 보기</button>':'')+'<p class="usrc">출처 · 공공데이터포털 「지식재산처_특허기술거래 일반판매기술정보」 권리자 「'+esc(p.q)+'」 2026-12-12 조회</p></div>';}
   if(t==='cnt'){if(l.iuc)h+='<div class="card ub"><h2>산학협력단</h2>'+tbl(['산학협력단명','설립년도','홈페이지','주소'],l.iuc)+'<p class="usrc">출처 · 공공데이터포털 「한국연구재단_산학협력단 기본정보」</p></div>';if(l.bi)h+='<div class="card ub"><h2>창업보육센터</h2>'+tbl(['센터명','주력보육분야','연락처'],l.bi.map(function(b){return [b[0],b[2],b[8]];}))+'<p class="usrc">출처: 공공데이터포털 「중소벤처기업부_창업보육센터 센터현황」(2026.5)·한국창업보육협회 연락처</p></div>';return h||'<div class="card"><p class="uempty">연락처 자료가 없습니다.</p></div>';}
@@ -359,7 +367,10 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-hj],
   if(location.hash&&location.hash!=='#list')location.hash='#list';else list();});
 var qt;document.addEventListener('input',function(e){if(e.target.id!=='lq')return;clearTimeout(qt);qt=setTimeout(function(){ST.q=e.target.value.trim();list();var q=document.getElementById('lq');q.focus();q.setSelectionRange(q.value.length,q.value.length);},250);});
 window.addEventListener('hashchange',route);
-var SEREADY=false;Promise.all([fetch('index.json').then(function(r){return r.json();}),fetch('links2.json').then(function(r){return r.json();})]).then(function(a){var D=a[0];IX=D;IT=D.items;S=D.schools;SE=[];LK=a[1];route();fetch('search.json').then(function(r){return r.json();}).then(function(x){SE=x;Object.keys(LK).forEach(function(i){(LK[i].kci||[]).forEach(function(j){SE.push([+i,'학술지',j[0],j[3]]);});(LK[i].assoc||[]).forEach(function(j){SE.push([+i,'학회',j[0],j[1]]);});});SEREADY=true;LABIDX=null;route();});});
+var SEREADY=false;Promise.all([fetch('index.json').then(function(r){return r.json();}),fetch('links2.json').then(function(r){return r.json();})]).then(function(a){var D=a[0];IX=D;IT=D.items;S=D.schools;SE=[];LK=a[1];route();
+  var js=function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});},hr=Math.floor(Date.now()/36e5);
+  Promise.all([js('news.json?h='+hr),js('https://raw.githubusercontent.com/rethenew/rethenew-index/main/live/press.json').then(function(d){return d||js('../../live/press.json?h='+hr)})]).then(function(b){if(b[0])NW=b[0];if(b[1]){GP.at=b[1].at;b[1].items.forEach(function(x){(x.u||[]).forEach(function(i){(GP.m[i]=GP.m[i]||[]).push([x.d,'정부 보도자료',x.t,'정책브리핑 · '+x.g,b[1].view+encodeURIComponent(x.id),'']);});});}if(/^#u-/.test(location.hash))route();});
+  fetch('search.json').then(function(r){return r.json();}).then(function(x){SE=x;Object.keys(LK).forEach(function(i){(LK[i].kci||[]).forEach(function(j){SE.push([+i,'학술지',j[0],j[3]]);});(LK[i].assoc||[]).forEach(function(j){SE.push([+i,'학회',j[0],j[1]]);});});SEREADY=true;LABIDX=null;route();});});
 })();
 
 /* 왼쪽 메뉴 아이콘 — 리더뉴 INDEX와 같은 형식 */
