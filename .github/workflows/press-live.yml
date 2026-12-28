@@ -5,9 +5,6 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
-  push:
-    branches: ['claude/project-thread-sra6j8']
-    paths: ['.github/scripts/press_live.py', '.github/workflows/press-live.yml']
 concurrency:
   group: press-live
   cancel-in-progress: false
