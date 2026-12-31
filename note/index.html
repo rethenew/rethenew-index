@@ -2970,9 +2970,6 @@ html.rtn .lcards .afc .lrn small{white-space:normal;font-size:13.5px}html.rtn .l
 .afd h4{margin:14px 0 2px;font-size:14.5px}.afd h4 small{color:var(--mute)}
 .afb{position:sticky;bottom:0;display:block;width:100%;padding:9px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--acc);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .afr{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;overflow-wrap:anywhere}.afr:last-child{border-bottom:0}.afr p{margin:2px 0}.afr small{font-size:13.5px;color:var(--mute);font-weight:400}.afr a{color:var(--acc);font-weight:700}
-.afn{margin:26px 0 0;border:1px solid var(--line);border-radius:14px;padding:4px 16px 12px;background:var(--card)}
-.afn summary{cursor:pointer;font-size:16px;font-weight:800;padding:12px 0}.afn summary small{font-size:14px;color:var(--mute)}
-.afn p{font-size:14px;line-height:1.6;margin:4px 0 10px}.afn ul{margin:0;padding:0}.afn li{list-style:none;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55}.afn li small{display:block;font-size:13.5px;color:var(--mute)}
 .afsrc{margin:22px 0 0;font-size:13.5px;line-height:1.6;color:var(--mute)}
 .afr>small,.afr>a{display:block}
 html.rtn .lcards .afc .lpg b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:14px!important;display:block!important;-webkit-line-clamp:unset!important;max-height:none!important}html.rtn .lcards .afc .lgr span,html.rtn .lcards .afc .lpg small,html.rtn .lcards .afc .lrn small{font-size:13.5px!important}
@@ -2980,7 +2977,7 @@ html.rtn .lcards .afc .lpg b{white-space:normal!important;overflow:visible!impor
 <script>
 /* aff.json 한 줄: [보이는 이름, 등록 이름, [그룹], 업종, 0 또는 [주체, 기관 페이지 이름], [[사업, 원문 링크, 내용]], [[기록, 값, 연도, 출처, 1이면 회사 이름으로 연결, 종류]], 1이면 금융지주 자회사] */
 let AFF=null,AFFP=null,AFFERR=0,AFO=-1;
-function affLoad(){if(!AFFP)AFFP=fetch('aff.json?v=4aef482cb6').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const N=new Map(IX.map(r=>[r[2]+'|'+r[1],r]));d.forEach(a=>{a.r=a[4]?N.get(a[4].join('|')):null;if(a.r&&a.r[16]>=0)a.r=IX[a.r[16]]});AFF=d.filter(a=>!a[4]||a.r)}).catch(()=>{AFFP=null;AFFERR=1});return AFFP}
+function affLoad(){if(!AFFP)AFFP=fetch('aff.json?v=eaeb9b1011').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const N=new Map(IX.map(r=>[r[2]+'|'+r[1],r]));d.forEach(a=>{a.r=a[4]?N.get(a[4].join('|')):null;if(a.r&&a.r[16]>=0)a.r=IX[a.r[16]]});AFF=d.filter(a=>!a[4]||a.r)}).catch(()=>{AFFP=null;AFFERR=1});return AFFP}
 const AFK={사업:'사회공헌·환경 사업',cert:'인증 · 참여',env:'환경 기록',soc:'지역 활동',rep:'공시 · 보고서',emp:'고용',oth:'그 밖의 공공 기록'};
 const AFO1=['cert','env','soc','rep'],affAct=a=>a[5].length||a[6].some(l=>AFO1.includes(l[5]));
 function affGroups(){const G=new Map(),F=new Set();AFF.forEach((a,i)=>a[2].forEach(g=>{if(a[7])F.add(g);if(!G.has(g))G.set(g,[]);G.get(g).push(i)}));return [...G.entries()].map(x=>[x[0],x[1],F.has(x[0])]).sort((a,b)=>a[2]-b[2]||a[0].localeCompare(b[0],'ko'))}
@@ -2995,17 +2992,11 @@ function affDetail(a){let h='';if(a[5].length)h+=`<section><h4>${AFK.사업} <sm
  return `<div class="afd">${h}<button type="button" class="afb" data-afo="${AFF.indexOf(a)}">접기</button></div>`}
 function affSec(L){const S=(t,x)=>x.length?`<h3 class="afh">${t} <small>${x.length}곳</small></h3><div class="lcards">${x.map(affCard).join('')}</div>`:'';
  return S('기관 페이지가 있는 회사',L.filter(i=>AFF[i].r))+S('사업·인증·환경 기록이 있는 회사',L.filter(i=>!AFF[i].r&&affAct(AFF[i])))+S('고용·공공 기록이 있는 회사',L.filter(i=>!AFF[i].r&&!affAct(AFF[i])))}
-/* 자료를 찾지 못한 회사와 사유 · 한 줄 = [이름, 등록 이름, [그룹], 업종, 사유, 종업원 수(-1 모름), 금융지주] */
-let AFNONE=null;
-fetch('aff_none.json?v=49cc937d15').then(r=>r.ok?r.json():null).then(d=>{AFNONE=d;if(d&&AFF&&LISTH()&&LM==='aff')render()}).catch(()=>{});
-const AFWHY={1:'찾아보았으나 근거를 찾지 못했습니다',2:'이름이 같은 다른 회사가 있어, 어느 회사의 기록인지 아직 확인하지 못했습니다',3:'회사 이름만 같은 기록이 있어, 같은 회사인지 아직 확인하지 못했습니다'};
-function affNone(){if(!AFNONE)return '';const k=affKey(LQC||''),L=AFNONE.filter(a=>LQC?affKey(a[0]).includes(k)||affKey(a[1]).includes(k):a[2].includes(LV));if(!L.length)return '';
- return `<details class="afn"${LQC?' open':''}><summary>아직 자료를 찾지 못한 회사 <small>${L.length}곳</small></summary><p>아직 찾지 못했다는 뜻이며, 활동이 없다는 뜻은 아닙니다.<br>찾아본 곳: 정부·공공기관 공개 자료(온실가스 명세서, 환경정보공개, 폐기물, 인증, 고용형태공시, 국민연금, 계약, 보조금, 연구개발), 지속가능경영보고서, 모아 둔 언론 기사 · 2026년 12월 31일</p><ul>${L.map(a=>`<li><b>${E(a[0])}</b> · ${AFWHY[a[4]]}<small>${E(a[3])}${a[5]===0?(a[3]?' · ':'')+'공정위 자료에 종업원 0명으로 적힌 회사':''}</small></li>`).join('')}</ul></details>`}
 function affBody(){if(!AFF){affLoad().then(()=>{if(LISTH())render()});return `<p class="note" style="padding:40px 0">${AFFERR?'계열사 자료를 불러오지 못했습니다. 새로고침해 주십시오.':'불러오는 중…'}</p>`}
  const G=affGroups();if(!LQC&&!G.some(g=>g[0]===LV))LV=G[0][0];
  const L=LQC?affFind(LQC):G.find(g=>g[0]===LV)[1];
  const nav=G.map(([g,x,f],n)=>`${!n||f!==G[n-1][2]?`<div class="lcg">${f?'금융지주':'대기업집단'}</div>`:''}<button class="lcat${!LQC&&g===LV?' on':''}" data-lv="${E(g)}"><span>${E(g)}</span><small>${x.length}</small></button>`).join('');
- return `<div class="lpick" id="lpick"><nav class="lcats" aria-label="그룹">${nav}</nav><section class="lres"><div class="lrh"><h2>${LQC?`「${E(LQC)}」 계열사 <small>${L.length}곳</small> <button class="lclr" data-lqc="">검색 지우기 ×</button>`:`${E(LV)} <small>계열사 ${L.length}곳</small>`}</h2></div>${L.length?affSec(L):'<p class="note">맞는 계열사가 없습니다.</p>'}${affNone()}<p class="afsrc">회사 카드에는 자료가 확인된 계열사만 실었습니다. 그룹 구분은 공정거래위원회 대기업집단 소속회사 현황(2026년 5월)을, 금융지주 자회사는 지주회사 현황(2026년 6월)을 따릅니다. 「고용·공공 기록」은 직원 수, 공공 계약, 보조금, 연구개발 과제처럼 정부와 공공기관이 공개한 자료에 나온 내용이며 사회공헌 활동을 뜻하지 않습니다. 「회사 이름으로 연결」은 사업자번호로 확인하지 못하고 이름이 같아 이은 기록입니다. 회사와 자료의 연결은 리더뉴 분석입니다.</p></section></div>`}
+ return `<div class="lpick" id="lpick"><nav class="lcats" aria-label="그룹">${nav}</nav><section class="lres"><div class="lrh"><h2>${LQC?`「${E(LQC)}」 계열사 <small>${L.length}곳</small> <button class="lclr" data-lqc="">검색 지우기 ×</button>`:`${E(LV)} <small>계열사 ${L.length}곳</small>`}</h2></div>${L.length?affSec(L):'<p class="note">맞는 계열사가 없습니다.</p>'}<p class="afsrc">자료가 확인된 계열사만 실었습니다. 그룹 구분은 공정거래위원회 대기업집단 소속회사 현황(2026년 5월)을, 금융지주 자회사는 지주회사 현황(2026년 6월)을 따릅니다. 「고용·공공 기록」은 직원 수, 공공 계약, 보조금, 연구개발 과제처럼 정부와 공공기관이 공개한 자료에 나온 내용이며 사회공헌 활동을 뜻하지 않습니다. 「회사 이름으로 연결」은 사업자번호로 확인하지 못하고 이름이 같아 이은 기록입니다. 회사와 자료의 연결은 리더뉴 분석입니다.</p></section></div>`}
 const affKey=s=>s.toLowerCase().replace(/\(주\)|㈜|[\s·.&-]/g,'');
 function affFind(q){const k=affKey(q);if(!AFF||!k)return [];const qj=/^[ㄱ-ㅎ]+$/.test(q);return AFF.map((a,i)=>i).filter(i=>{const a=AFF[i];return qj?ini(a[0]).includes(q):affKey(a[0]).includes(k)||affKey(a[1]).includes(k)}).sort((x,y)=>{const f=i=>affKey(AFF[i][0]).startsWith(k)?0:1;return f(x)-f(y)||AFF[x][0].localeCompare(AFF[y][0],'ko')})}
 function affAC(q){const L=affFind(q).filter(i=>!AFF[i].r);if(!L.length)return '';return `<div class="acg">그룹 계열사 <small>${L.length}곳</small></div>`+L.slice(0,5).map(i=>{const a=AFF[i];return `<button class="acopt" data-afg="${i}"><b>${hl(a[0],q)}</b><small>${E(a[2].join(' · '))} 계열사 · ${a[5].length?'사업 '+a[5].length+'개':'기록 '+a[6].length+'가지'}</small></button>`}).join('')+(L.length>5?`<button class="acopt acall" data-afq="${E(q)}">계열사 ${L.length}곳 모두 보기 →</button>`:'')}
