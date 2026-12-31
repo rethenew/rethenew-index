@@ -8,6 +8,7 @@
 .uaskrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);gap:14px;align-items:stretch;margin:14px 0 0}.uaskrow .uask{margin:0!important}
 .uaskrow .umgrc{margin:0!important;padding:12px 16px!important;display:flex;align-items:center}.uaskrow .umgr{width:100%;gap:12px}.uaskrow .umgr h2{font-size:15px;margin:0}
 .uaskrow+.uchips{margin-top:12px}.c6{grid-column:span 6}.ubento{align-items:start}.ubento .ucard{height:auto}
+.uact>div{padding:14px 0;border-top:1px solid #dfe5ee}.uact>div:first-child{border-top:0}.uact p{margin:4px 0 0}.uact a{text-decoration:underline}
 @media(max-width:900px){.uaskrow{grid-template-columns:1fr}.c6{grid-column:span 12}}
 </style>
 </head><body>
@@ -67,6 +68,7 @@ var SEC=[
  {id:'safe',g:'연구 기반',t:'실험실 안전',q:'공동 연구 전에 확인할 안전관리',c:['14-하-1']},
  {id:'anc',g:'지역·정부사업',t:'앵커(옛 RISE) 수행 과제',q:'시·도 라이즈(2026년 앵커로 개편) 수행 과제 — 시·도 발표·보도 원문 기준',c:[],x:'anc'},
  {id:'gov',g:'지역·정부사업',t:'정부사업 선정',q:'LINC 3.0·글로컬대학30 선정 이력 (교육부·한국연구재단 발표)',c:[],x:'gov'},
+ {id:'act',g:'지역·정부사업',t:'사회·환경 활동',q:'기사와 대학 누리집에서 확인한 사회공헌·환경 활동',c:[],x:'act'},
  {id:'soc',g:'지역·정부사업',t:'사회봉사',q:'지역사회와 함께하는 강좌·프로그램',c:['12-마']},
  {id:'net',g:'지역·정부사업',t:'리더뉴 INDEX 기관',q:'함께 일한 공공기관·지자체, 같은 시·도 지자체, 대학병원',c:[],x:'net'},
  {id:'news',g:'소식',t:'소식·보도자료',q:'기사와 정부 보도자료 가운데 이 대학 이름이 나온 것',c:[],x:'news'},
@@ -132,10 +134,10 @@ function uHome(P,lab,eq){
  var home=ST.hj==='전체'&&!ST.q&&ST.m==='fld'&&(!ST.v||ST.v===FO[0]);
  if(!home)return ST.q?ask:'<div class="lhd"><h1>'+(ST.q?'「'+esc(ST.q)+'」 검색':esc(ST.hj==='전체'?'대학 전체':ST.hj)+' <small>'+fmt(P.length)+'곳</small>')+'</h1></div>'+ask;
  var has=function(k){return P.filter(function(i){var l=LK[i];return l&&l[k]&&(!Array.isArray(l[k])||l[k].length);}).length;};
- var rows=[['국가 R&amp;D 과제 (한국연구재단 이알앤디)','nn'],['산업기술 R&amp;D 과제 (KEIT)','nk'],['공공 용역 수행 (나라장터)','nproc'],['이전·판매 희망 기술 (IP-Market, 95곳 조회)','ipm'],['라이즈 수행 (한국대학신문 연재)','anc'],['BK21 교육연구단·팀','bk'],['리더뉴 INDEX 기관 연결','org']];
+ var rows=[['국가 R&amp;D 과제 (한국연구재단 이알앤디)','nn'],['산업기술 R&amp;D 과제 (KEIT)','nk'],['공공 용역 수행 (나라장터)','nproc'],['이전·판매 희망 기술 (IP-Market, 95곳 조회)','ipm'],['라이즈 수행 (한국대학신문 연재)','anc'],['BK21 교육연구단·팀','bk'],['리더뉴 INDEX 기관 연결','org'],['사회·환경 활동 (기사·누리집)','act']];
  return '<div class="uhrow"><h1 class="uh1">대학 '+fmt(P.length)+'곳의 <em>연구·장비·산학협력</em></h1><p class="uhello">대학알리미 공시DATA 2026.12.11 기준</p></div><div class="uaskrow">'+ask+'<div class="ucard uglass umgrc"><div class="umgr">'+UCOMMA+'<div style="flex:1"><h2>리더뉴 매니저</h2><div class="usub">정정·추가 요청</div></div><a class="ubtn pri" href="https://rethenew.com/index-ask?from=univ" target="_top" rel="noopener">요청하기</a></div></div></div>'+
  '<div class="uchips"><span class="lb">궁금한 것</span>'+['수소','배터리','해양','돌봄','탄소중립','반도체'].map(function(k){return '<button type="button" class="uchip" data-q="'+k+'">'+k+'</button>';}).join('')+'</div>'+
- '<div class="ubento"><div class="ucard uglass c6"><h2>연결 자료가 있는 대학</h2><div class="ukv">'+rows.map(function(r){return '<span>'+r[0]+'</span><b>'+fmt(has(r[1]))+'곳</b>';}).join('')+'</div><div class="foot"><button type="button" class="ubtn pri sm" data-lm="gov">정부사업 선정별</button><button type="button" class="ubtn sec sm" data-lm="org">INDEX 기관별</button></div></div>'+
+ '<div class="ubento"><div class="ucard uglass c6"><h2>연결 자료가 있는 대학</h2><div class="ukv">'+rows.map(function(r){return '<span>'+r[0]+'</span><b>'+fmt(has(r[1]))+'곳</b>';}).join('')+'</div><div class="foot"><button type="button" class="ubtn pri sm" data-lm="gov">정부사업 선정별</button><button type="button" class="ubtn sec sm" data-lm="act">사회·환경 활동별</button><button type="button" class="ubtn sec sm" data-lm="org">INDEX 기관별</button></div></div>'+
  '<div class="ucard uglass c6"><h2>공시 목록 건수</h2><div class="ukv"><span>부설연구소</span><b>'+fmt(lab)+'</b><span>공동활용 장비</span><b>'+fmt(eq)+'</b></div><span class="utag src" style="align-self:flex-start">출처 · 대학알리미</span><div class="foot"><button type="button" class="ubtn sec sm" data-lm="reg">시·도별</button></div></div>'+
  '</div>';
 }
@@ -143,7 +145,7 @@ document.addEventListener('click',function(e){var c=e.target.closest&&e.target.c
 document.addEventListener('submit',function(e){if(e.target.id!=='uask')return;e.preventDefault();ST.q=document.getElementById('lq').value.trim();var r=document.getElementById('lr');ST.r=r?r.value:'';BST.sel=null;BST.t=null;BST.lim={};list();});
 /* ---------- B · 목록 + 미리보기 + 요약 (12/14 단장님 「b인데, 요약을 같이」) ---------- */
 var EVD=null,EVL=false,BST={sel:null,t:null,lim:{},saved:{}},EVT=null,EVSRC=null;
-function loadEV(){if(EVL)return;EVL=true;fetch('ev.json').then(function(r){return r.json();}).then(function(d){EVD=d.E;EVT=d.T;EVSRC=d.SRC;list();}).catch(function(){EVL=false;});}
+function loadEV(){if(EVL)return;EVL=true;fetch('ev.json').then(function(r){return r.json();}).then(function(d){EVD=d.E;EVT=d.T;EVSRC=d.SRC;if(ACT.items.length&&EVT.indexOf('사회·환경 활동')<0){EVSRC[EVT.length]='언론 기사·대학 누리집';Object.keys(ACT.m).forEach(function(i){(EVD[i]=EVD[i]||[]).push.apply(EVD[i],LK[i].act.map(function(x){return [EVT.length,x[0],x[1]];}));});EVT.push('사회·환경 활동');}list();}).catch(function(){EVL=false;});}
 function bHl(t,q){t=esc(t);var qq=esc(q);return qq?t.split(qq).join('<mark>'+qq+'</mark>'):t;}
 function bMeta(i){var s=S[i];return [s.hj,s.est,s.reg].filter(Boolean).join(' · ');}
 function bView(q,P){
@@ -178,7 +180,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   else if(t.dataset.bsv){var i=t.dataset.bsv;if(BST.saved[i])delete BST.saved[i];else BST.saved[i]=1;list();}},true);
 /* 좁히기 칩 (v10.2) — 시·도 · 설립 · 연결 자료 */
 var FS={r:'',e:'',k:''};
-var FK=[['nn','국가 R&amp;D'],['nk','산업기술 R&amp;D'],['nproc','공공 용역'],['eq','공동활용 장비'],['ipm','이전 희망 기술'],['anc','라이즈 수행'],['bk','BK21'],['org','INDEX 기관 연결']];
+var FK=[['nn','국가 R&amp;D'],['nk','산업기술 R&amp;D'],['nproc','공공 용역'],['eq','공동활용 장비'],['ipm','이전 희망 기술'],['anc','라이즈 수행'],['bk','BK21'],['org','INDEX 기관 연결'],['act','사회·환경 활동']];
 function fHas(i,k){if(k==='eq')return S[i].eq>0;var l=LK[i];return !!(l&&l[k]&&(!Array.isArray(l[k])||l[k].length));}
 function fOK(i,skip){if(skip!=='r'&&FS.r&&S[i].reg!==FS.r)return false;if(skip!=='e'&&FS.e&&S[i].est!==FS.e)return false;if(skip!=='k'&&FS.k&&!fHas(i,FS.k))return false;return true;}
 function fBar(P0,key,cls){
@@ -197,7 +199,7 @@ function fBar(P0,key,cls){
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ff]');if(!t)return;e.preventDefault();var p=t.dataset.ff.split('|');if(p[0]==='*'){FS={r:'',e:'',k:''};}else{FS[p[0]]=FS[p[0]]===p[1]?'':p[1];}list();});
 function navList(){
   setNav('<div class="grp">학제</div>'+['전체'].concat(HJ).map(function(h){return '<a href="#list" data-hj="'+h+'" class="'+(ST.hj===h?'on':'')+'">'+h+'<small>'+cntHJ(h)+'</small></a>';}).join('')+
-   '<div class="grp">찾는 방법</div>'+[['fld','연구 분야별'],['org','리더뉴 INDEX 기관별'],['gov','정부사업 선정별'],['reg','시·도별'],['abc','가나다순']].map(function(x){return '<a href="#list" data-lm="'+x[0]+'" class="'+(ST.m===x[0]&&!ST.q?'on':'')+'">'+x[1]+'</a>';}).join('')+
+   '<div class="grp">찾는 방법</div>'+[['fld','연구 분야별'],['act','사회·환경 활동별'],['org','리더뉴 INDEX 기관별'],['gov','정부사업 선정별'],['reg','시·도별'],['abc','가나다순']].map(function(x){return '<a href="#list" data-lm="'+x[0]+'" class="'+(ST.m===x[0]&&!ST.q?'on':'')+'">'+x[1]+'</a>';}).join('')+
    '');
 }
 function list(){
@@ -205,7 +207,7 @@ function list(){
   var P=pool(),lab=0,eq=0;P.forEach(function(i){lab+=S[i].lab;eq+=S[i].eq;});
   var h=
    uHome(P,lab,eq)+'<div class="lseg">'+['전체'].concat(HJ).map(function(x){return '<button data-hj="'+x+'" class="'+(ST.hj===x?'on':'')+'">'+x+' <small>'+cntHJ(x)+'</small></button>';}).join('')+'<span class="lsep"></span>'+
-   [['fld','연구 분야로'],['org','INDEX 기관으로'],['gov','정부사업으로'],['reg','시·도로'],['abc','가나다로']].map(function(x){return '<button data-lm="'+x[0]+'" class="sm '+(ST.m===x[0]&&!ST.q?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div>';
+   [['fld','연구 분야로'],['act','사회·환경 활동으로'],['org','INDEX 기관으로'],['gov','정부사업으로'],['reg','시·도로'],['abc','가나다로']].map(function(x){return '<button data-lm="'+x[0]+'" class="sm '+(ST.m===x[0]&&!ST.q?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div>';
   if(ST.q&&!EVD){loadEV();h+='<p class="uempty">찾는 중…</p>';}else if(ST.q){h+=bView(ST.q,P);}
   else if(ST.m==='area'){
     if(!ST.v||!AREAS.some(function(a){return a.k===ST.v;}))ST.v=AREAS[0].k;
@@ -216,25 +218,26 @@ function list(){
     var key=ST.m==='fld'?null:ST.m==='reg'?function(i){return [S[i].reg||'기타'];}:function(i){return [cho(S[i].n)];};
     if(ST.m==='fld')key=function(i){return S[i].fd.length?S[i].fd:['부설연구소 공시 없음'];};
     if(ST.m==='org')key=function(i){var o=(LK[i]||{}).org||[];return o.length?uniq(o.map(function(r){return r[0]+' · '+r[1];})):['연결된 INDEX 기관 없음'];};
+    if(ST.m==='act')key=function(i){var a=(LK[i]||{}).act;if(!a)return ['근거를 찾지 못한 대학'];var k=['활동을 확인한 대학'];if(a.some(function(x){return x[2];}))k.push('환경 활동이 있는 대학');return k;};
     if(ST.m==='gov')key=function(i){var l=LK[i]||{},k=[];(l.gov||[]).forEach(function(x){k.push(x[0]==='글로컬대학30'?'글로컬대학30 · '+x[1].slice(0,5):x[0]+' · '+x[1]);});(l.prog||[]).forEach(function(x){if(k.indexOf(x[0])<0)k.push(x[0]);});if(l.anc)uniq(l.anc.map(function(r){return r[0];})).forEach(function(g){k.push('라이즈 수행 · '+g);});if(l.bk)k.push('BK21 교육연구단·팀 보유');if(l.bi)k.push('창업보육센터 운영');return k.length?k:['선정 이력 없음 (수집 범위 내)'];};
     var P0=P;P=P.filter(function(i){return fOK(i);});var gs={};P.forEach(function(i){key(i).forEach(function(k){(gs[k]=gs[k]||[]).push(i);});});
     var keys=Object.keys(gs).sort(function(a,b){if(ST.m==='abc')return a.localeCompare(b);if(/없음/.test(a))return 1;if(/없음/.test(b))return -1;if(ST.m==='gov')return a.localeCompare(b);return (gs[b].length-gs[a].length)||a.localeCompare(b);});
     if(!keys.length){var kv=ST.v;h+='<div class="lres"><div class="lrh"><h2>'+esc(kv||'')+' <small>0곳</small></h2></div>'+fBar(P0,key)+'<p class="uempty">조건에 맞는 대학이 없습니다</p></div>';app.innerHTML=h;return;}if(!ST.v||!gs[ST.v])ST.v=keys[0];
     var ids=(gs[ST.v]||[]).slice();
     if(ST.m==='fld')ids.sort(function(a,b){return labsIn(b,ST.v).length-labsIn(a,ST.v).length||S[a].n.localeCompare(S[b].n);});else ids.sort(function(a,b){return S[a].n.localeCompare(S[b].n);});
-    h+='<div class="lpick"><div class="lleft"><nav class="lcats"><div class="lcg">'+({fld:'부설연구소 학문분야',gov:'LINC 3.0 · 글로컬대학30 · 라이즈 수행(시·도)',org:'함께 과제했거나 교육 경비를 댄 INDEX 기관',reg:'시·도',abc:'가나다'})[ST.m]+'</div>'+keys.map(function(k){return '<button class="lcat '+(k===ST.v?'on':'')+'" data-lv="'+esc(k)+'"><span>'+esc(k)+'</span><small>'+gs[k].length+'</small></button>';}).join('')+'</nav>'+fBar(P0,key,'fside')+'</div>'+
-      '<section class="lres"><div class="lrh"><h2>'+esc(ST.v)+' <small>'+ids.length+'곳</small></h2>'+(ST.m==='fld'?'<span class="lsort">이 분야 부설연구소가 많은 순 (공시 목록 기준)</span>':'')+'</div>'+fBar(P0,key)+(ST.m==='org'?orgRel(ids,ST.v):'')+'<div class="lcards">'+ids.map(function(i){return card(i,ST.m==='fld'?ST.v:null);}).join('')+'</div></section></div>';
+    h+='<div class="lpick"><div class="lleft"><nav class="lcats"><div class="lcg">'+({fld:'부설연구소 학문분야',act:'기사·누리집에서 찾은 활동',gov:'LINC 3.0 · 글로컬대학30 · 라이즈 수행(시·도)',org:'함께 과제했거나 교육 경비를 댄 INDEX 기관',reg:'시·도',abc:'가나다'})[ST.m]+'</div>'+keys.map(function(k){return '<button class="lcat '+(k===ST.v?'on':'')+'" data-lv="'+esc(k)+'"><span>'+esc(k)+'</span><small>'+gs[k].length+'</small></button>';}).join('')+'</nav>'+fBar(P0,key,'fside')+'</div>'+
+      '<section class="lres"><div class="lrh"><h2>'+esc(ST.v)+' <small>'+ids.length+'곳</small></h2>'+(ST.m==='fld'?'<span class="lsort">이 분야 부설연구소가 많은 순 (공시 목록 기준)</span>':'')+'</div>'+fBar(P0,key)+(ST.m==='org'?orgRel(ids,ST.v):ST.m==='act'?actNote(ST.v):'')+'<div class="lcards">'+ids.map(function(i){return card(i,ST.m==='fld'?ST.v:null,ST.m==='act');}).join('')+'</div></section></div>';
   }
   app.innerHTML=h;
 }
 var LABIDX=null;
 function labsOf(i){if(!LABIDX){LABIDX={};SE.forEach(function(e){if(e[1]==='연구소')(LABIDX[e[0]]=LABIDX[e[0]]||[]).push(e);});}return LABIDX[i]||[];}
 function labsIn(i,f){return labsOf(i).filter(function(e){return !f||e[3]===f;});}
-function card(i,fld){var s=S[i];var L=fld?labsIn(i,fld):[];
+function card(i,fld,ac){var s=S[i];var L=fld?labsIn(i,fld):[],A=ac&&(LK[i]||{}).act;
   return '<div class="lrw"><a class="lrn" href="#u-'+i+'"><em class="lk">'+esc(s.hj)+' · '+esc(s.est||'')+' · '+esc(s.reg||'')+'</em><i class="lo">'+esc(s.n.slice(0,2))+'</i><b>'+esc(s.n)+'</b><small>'+esc(s.hj)+' · '+esc(s.reg||'')+'</small></a>'+
-   '<div class="lpg"><b>'+(fld?esc(fld)+' 연구소 '+L.length+'곳':'부설연구소 '+s.lab+'곳 · 공동활용 장비 '+s.eq+'점')+'</b><small>'+(fld?L.slice(0,3).map(function(e){return esc(e[2]);}).join(' · ')+(L.length>3?' 외':''):(s.tt!=null?'기술이전 '+fmt(s.tt)+'건':'기술이전 공시 없음'))+'</small></div>'+
+   '<div class="lpg"><b>'+(ac?(A?'확인한 활동 '+A.length+'건':'아직 근거를 찾지 못함'):fld?esc(fld)+' 연구소 '+L.length+'곳':'부설연구소 '+s.lab+'곳 · 공동활용 장비 '+s.eq+'점')+'</b><small>'+(ac?(A?A.slice(0,3).map(function(x){return esc(x[0]);}).join(' · '):esc(ACT.none[i]||'')):fld?L.slice(0,3).map(function(e){return esc(e[2]);}).join(' · ')+(L.length>3?' 외':''):(s.tt!=null?'기술이전 '+fmt(s.tt)+'건':'기술이전 공시 없음'))+'</small></div>'+
    '<div class="lgr">'+s.fd.slice(0,3).map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>'+
-   '<span class="lnw">'+(s.fc!=null?'전임교원 '+fmt(s.fc)+'명':'')+'</span><a class="lgo" href="#u-'+i+'">연계 프로필</a></div>';}
+   '<span class="lnw">'+(s.fc!=null?'전임교원 '+fmt(s.fc)+'명':'')+'</span><a class="lgo" href="#u-'+i+(ac?'-act':'')+'">'+(ac?'활동 보기':'연계 프로필')+'</a></div>';}
 function kwResults(q,P,area){
   var ws=Array.isArray(q)?q:[q.trim()];ws=ws.filter(Boolean);var inP={};P.forEach(function(i){inP[i]=1;});
   var hit={};SE.forEach(function(e){if(!inP[e[0]])return;var t=String(e[2]);if(ws.some(function(w){return t.indexOf(w)>=0;}))(hit[e[0]]=hit[e[0]]||[]).push(e);});
@@ -306,7 +309,8 @@ function home(si,d){var s=S[si];
   h+='<div class="sec-h" style="margin-top:24px"><h2>지역·정부사업</h2></div><div class="ar4 ar2">';
   var an=l.anc||[];h+=door(si,'anc','앵커(옛 RISE) 수행 과제','<p>'+an.length+'개 과제 · '+uniq(an.map(function(r){return r[0];})).join('·')+'</p><span class="ap">'+an.slice(0,3).map(function(r){return esc(r[1]);}).join(' · ')+'</span>',an.length);
   h+=door(si,'gov','정부사업 선정','<p>'+(l.gov||[]).map(function(x){return esc(x[0]);}).concat((l.prog||[]).filter(function(x){return !/창업/.test(x[0]);}).map(function(x){return esc(x[0]);})).join(' · ')+'</p><span class="ap">'+(l.gov||[]).map(function(x){return esc(x[1]);}).join(' / ')+'</span>',(l.gov||[]).length||(l.linc||[]).length);
-  h+=door(si,'soc','지역사회 활동','<p>사회봉사 강좌·프로그램 '+soc.filter(function(v,i,a){return v&&a.indexOf(v)===i;}).length+'개</p><span class="ap">'+soc.filter(function(v,i,a){return v&&a.indexOf(v)===i;}).slice(0,5).map(esc).join(' · ')+'</span>',soc.length);
+  var ac=l.act||[];h+=door(si,'act','사회·환경 활동','<p>기사·누리집에서 확인한 활동 '+ac.length+'건</p><span class="ap">'+ac.slice(0,4).map(function(x){return esc(x[0]);}).join(' · ')+'</span>',ac.length);
+  h+=door(si,'soc','사회봉사 (공시)','<p>사회봉사 강좌·프로그램 '+soc.filter(function(v,i,a){return v&&a.indexOf(v)===i;}).length+'개</p><span class="ap">'+soc.filter(function(v,i,a){return v&&a.indexOf(v)===i;}).slice(0,5).map(esc).join(' · ')+'</span>',soc.length);
   h+=door(si,'net','리더뉴 INDEX 연결','<p>'+((l.fund||[]).filter(function(f){return f[2];}).length+(l.pub||[]).length)+'곳 직접 연결 · 같은 시·도 지자체 '+(l.reg?l.reg.n:0)+'곳</p><span class="ap">'+(l.fund||[]).filter(function(f){return f[2];}).map(function(f){return esc(f[2][1]);}).concat((l.pub||[]).map(function(p){return esc(p[1]);})).slice(0,5).join(' · ')+'</span>',l.fund||l.pub||l.reg);
   h+='</div>';
   h+='<div class="sec-h" style="margin-top:24px"><h2>연결 준비 중</h2></div><div class="ar4">'+PEND.map(function(p){return '<a class="arc uoff" href="#u-'+si+'-'+p.id+'"><span class="at">준비 중</span><p>'+esc(p.t)+'</p><span class="ap">'+esc(p.d)+'</span></a>';}).join('')+'</div>';
@@ -336,7 +340,17 @@ function newsView(si){var n=newsOf(si),key='nw'+si,show=RLIM[key]?n:n.slice(0,40
   var foot='<p class="usrc">출처 · 언론 기사(하루 한 번 확인'+(NW.chk[si]?', 마지막 '+esc(NW.chk[si]):', 이 대학은 아직 확인 전')+') · 정책브리핑 보도자료(1시간마다 확인'+(GP.at?', 마지막 새 목록 '+esc(GP.at):'')+')</p>';
   if(!n.length)return '<div class="card"><p class="uempty">아직 모은 소식이 없습니다.</p>'+foot+'</div>';
   return '<div class="card ub"><h2>소식 <small class="uc">'+n.length+'건</small></h2><table class="pt"><thead><tr><th>날짜</th><th>제목·출처</th></tr></thead><tbody>'+show.map(newsRow).join('')+'</tbody></table>'+(n.length>40&&!RLIM[key]?'<button class="umore" data-rlim="'+key+'">전체 '+n.length+'건 보기</button>':'')+foot+'</div>';}
-function linkView(si,t){var l=LK[si]||{},h='';if(t==='news')return newsView(si);
+/* 2027-01-01 단장님 「공개」 — 대학 사회·환경 활동(act.json): items=[사업명,내용,환경,협약·계획,함께한 대학,[출처,주소]] */
+var ACT={date:'',at:'',items:[],m:{},none:{}};
+function actInit(a){if(!a)return;ACT=a;Object.keys(a.m).forEach(function(i){(LK[i]=LK[i]||{}).act=a.m[i].map(function(k){return a.items[k];});});}
+var ACTNO='찾아보았으나 근거를 찾지 못했습니다. 아직 찾지 못했다는 뜻이며, 활동이 없다는 뜻은 아닙니다.';
+function actNote(v){return '<p class="unote">'+(/못한/.test(v)?ACTNO+' '+esc(ACT.date)+'에 '+esc(ACT.at)+'에서 찾아보았고, 누리집을 확인한 결과는 대학마다 적었습니다.':'한 대학에 대체로 1~5건을 골라 원문을 읽었습니다. 그 대학이 한 활동 전부가 아닙니다. 캠퍼스가 여럿이면 캠퍼스마다 같은 활동을 보여 줍니다.'+(/환경/.test(v)?' 환경 활동은 내용에 든 낱말로 나눴습니다.':''))+'</p>';}
+function actView(si){var a=(LK[si]||{}).act;
+  if(!ACT.date)return '<div class="card"><p class="uempty">활동 자료를 불러오지 못했습니다. 화면을 새로 열어 주세요.</p></div>';
+  if(!a)return '<div class="card"><p class="uempty">'+ACTNO+'</p><p class="usrc">찾아본 날 · '+esc(ACT.date)+' / 찾아본 곳 · '+esc(ACT.at)+(ACT.none[si]?' / '+esc(ACT.none[si]):'')+'</p></div>';
+  return '<div class="card ub"><h2>확인한 활동 <small class="uc">'+a.length+'건</small></h2><div class="uact">'+a.map(function(x){return '<div><b>'+esc(x[0])+'</b>'+(x[2]?' <span class="utag ty">환경</span>':'')+(x[3]?' <span class="utag ref">협약·계획</span>':'')+'<p>'+esc(x[1])+'</p>'+(x[4].length?'<p class="usrc">함께한 대학 · '+x[4].map(esc).join(', ')+'</p>':'')+'<p class="usrc">원문 · '+x[5].filter(function(r){return /^https?:\/\//.test(r[1]);}).map(function(r){return '<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a>';}).join(' · ')+'</p></div>';}).join('')+'</div>'+
+   '<p class="usrc">'+esc(ACT.date)+'에 기사와 대학 누리집 원문을 읽고 정리했습니다. 대체로 1~5건을 골라 읽었으며 이 대학이 한 활동 전부가 아닙니다. 캠퍼스는 나누지 않았습니다. 「협약·계획」은 협약이나 계획을 알린 기사로, 실제로 했는지는 확인하지 못했습니다. 「환경」과 「협약·계획」 표시는 내용에 든 낱말로 붙였습니다.</p></div>';}
+function linkView(si,t){var l=LK[si]||{},h='';if(t==='news')return newsView(si);if(t==='act')return actView(si);
   if(t==='ipm'){var p=l.ipm;if(!p)return '<div class="card"><p class="uempty">IP-Market 일반판매기술에서 권리자명으로 검색한 결과가 없거나, 아직 조회하지 않은 대학입니다.</p></div>';var key='ipm'+si,show=RLIM[key]?p.it:p.it.slice(0,60);
     return '<div class="card ub"><h2>이전·판매 희망 특허·실용신안 <small class="uc">'+p.tot+'건</small></h2><table class="pt"><thead><tr><th>기술명</th><th>분야</th><th>등록일</th><th>IP-Market 번호</th></tr></thead><tbody>'+show.map(function(r){return '<tr><td><b>'+esc(r[3])+'</b></td><td>'+esc(r[2])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[0])+'</td></tr>';}).join('')+'</tbody></table>'+(p.it.length>60&&!RLIM[key]?'<button class="umore" data-rlim="'+key+'">전체 '+p.it.length+'건 보기</button>':'')+'<p class="usrc">출처 · 공공데이터포털 「지식재산처_특허기술거래 일반판매기술정보」 권리자 「'+esc(p.q)+'」 2026-12-12 조회</p></div>';}
   if(t==='cnt'){if(l.iuc)h+='<div class="card ub"><h2>산학협력단</h2>'+tbl(['산학협력단명','설립년도','홈페이지','주소'],l.iuc)+'<p class="usrc">출처 · 공공데이터포털 「한국연구재단_산학협력단 기본정보」</p></div>';if(l.bi)h+='<div class="card ub"><h2>창업보육센터</h2>'+tbl(['센터명','주력보육분야','연락처'],l.bi.map(function(b){return [b[0],b[2],b[8]];}))+'<p class="usrc">출처: 공공데이터포털 「중소벤처기업부_창업보육센터 센터현황」(2026.5)·한국창업보육협회 연락처</p></div>';return h||'<div class="card"><p class="uempty">연락처 자료가 없습니다.</p></div>';}
@@ -367,7 +381,7 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-hj],
   if(location.hash&&location.hash!=='#list')location.hash='#list';else list();});
 var qt;document.addEventListener('input',function(e){if(e.target.id!=='lq')return;clearTimeout(qt);qt=setTimeout(function(){ST.q=e.target.value.trim();list();var q=document.getElementById('lq');q.focus();q.setSelectionRange(q.value.length,q.value.length);},250);});
 window.addEventListener('hashchange',route);
-var SEREADY=false;Promise.all([fetch('index.json').then(function(r){return r.json();}),fetch('links2.json').then(function(r){return r.json();})]).then(function(a){var D=a[0];IX=D;IT=D.items;S=D.schools;SE=[];LK=a[1];route();
+var SEREADY=false;Promise.all([fetch('index.json').then(function(r){return r.json();}),fetch('links2.json').then(function(r){return r.json();}),fetch('act.json').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;})]).then(function(a){var D=a[0];IX=D;IT=D.items;S=D.schools;SE=[];LK=a[1];actInit(a[2]);route();
   var js=function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});},hr=Math.floor(Date.now()/36e5);
   Promise.all([js('news.json?h='+hr),js('https://raw.githubusercontent.com/rethenew/rethenew-index/main/live/press.json').then(function(d){return d||js('../../live/press.json?h='+hr)})]).then(function(b){if(b[0])NW=b[0];if(b[1]){GP.at=b[1].at;b[1].items.forEach(function(x){(x.u||[]).forEach(function(i){(GP.m[i]=GP.m[i]||[]).push([x.d,'정부 보도자료',x.t,'정책브리핑 · '+x.g,b[1].view+encodeURIComponent(x.id),'']);});});}if(/^#u-/.test(location.hash))route();});
   fetch('search.json').then(function(r){return r.json();}).then(function(x){SE=x;Object.keys(LK).forEach(function(i){(LK[i].kci||[]).forEach(function(j){SE.push([+i,'학술지',j[0],j[3]]);});(LK[i].assoc||[]).forEach(function(j){SE.push([+i,'학회',j[0],j[1]]);});});SEREADY=true;LABIDX=null;route();});});
