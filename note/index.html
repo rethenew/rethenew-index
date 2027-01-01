@@ -2977,7 +2977,7 @@ html.rtn .lcards .afc .lpg b{white-space:normal!important;overflow:visible!impor
 <script>
 /* aff.json 한 줄: [보이는 이름, 등록 이름, [그룹], 업종, 0 또는 [주체, 기관 페이지 이름], [[사업, 원문 링크, 내용]], [[기록, 값, 연도, 출처, 1이면 회사 이름으로 연결, 종류]], 1이면 금융지주 자회사] */
 let AFF=null,AFFP=null,AFFERR=0,AFO=-1;
-function affLoad(){if(!AFFP)AFFP=fetch('aff.json?v=d24079c4cd').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const N=new Map(IX.map(r=>[r[2]+'|'+r[1],r]));d.forEach(a=>{a.r=a[4]?N.get(a[4].join('|')):null;if(a.r&&a.r[16]>=0)a.r=IX[a.r[16]]});AFF=d.filter(a=>!a[4]||a.r)}).catch(()=>{AFFP=null;AFFERR=1});return AFFP}
+function affLoad(){if(!AFFP)AFFP=fetch('aff.json?v=f0731b7513').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const N=new Map(IX.map(r=>[r[2]+'|'+r[1],r]));d.forEach(a=>{a.r=a[4]?N.get(a[4].join('|')):null;if(a.r&&a.r[16]>=0)a.r=IX[a.r[16]]});AFF=d.filter(a=>!a[4]||a.r)}).catch(()=>{AFFP=null;AFFERR=1});return AFFP}
 const AFK={사업:'사회공헌·환경 사업',cert:'인증 · 참여',env:'환경 기록',soc:'지역 활동',rep:'공시 · 보고서',emp:'고용',oth:'그 밖의 공공 기록'};
 const AFO1=['cert','env','soc','rep'],affAct=a=>a[5].length||a[6].some(l=>AFO1.includes(l[5]));
 function affGroups(){const G=new Map(),F=new Set();AFF.forEach((a,i)=>a[2].forEach(g=>{if(a[7])F.add(g);if(!G.has(g))G.set(g,[]);G.get(g).push(i)}));return [...G.entries()].map(x=>[x[0],x[1],F.has(x[0])]).sort((a,b)=>a[2]-b[2]||a[0].localeCompare(b[0],'ko'))}
