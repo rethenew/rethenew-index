@@ -2650,7 +2650,7 @@ const CMEYE='<svg class="cmeye" viewBox="-4 -4 108 108" aria-hidden="true"><defs
 function headSkin(){const m=document.getElementById('main');if(m&&!m.querySelector('.ihead'))m.insertAdjacentHTML('afterbegin','<header class="ihead"><span class="t">리더뉴 INDEX</span><span class="itag">공개 · 기업·기관·지자체·대학·협단체</span><span class="asof">매일 새벽 5시 갱신</span></header>');const b=document.querySelector('.ls2 .lsbox');if(b&&!b.querySelector('.cmeye')){const g=b.querySelector('svg');if(g)g.outerHTML=CMEYE}}
 
 /* 12/14 #36 실행하는 쪽 — 대학(대학알리미 공시) · 협단체(A·B 단계만). 원천: 노트 대학 탭 · 협단체 INDEX(12/12). 공개 행 = ex_u.json · ex_n.json */
-const EXC={대학:476,협단체:12180,지자체:245};const EXO=()=>Object.entries(EXC).filter(([k])=>k!=='지자체');/* 지자체는 맡기는 쪽 목록에 이미 있음 — 화면만 그 방 것 */
+const EXC={대학:476,협단체:12263,지자체:245};const EXO=()=>Object.entries(EXC).filter(([k])=>k!=='지자체');/* 지자체는 맡기는 쪽 목록에 이미 있음 — 화면만 그 방 것 */
 const EXD={},EXP={};let XQ='',XPG=0,XOPEN=-1,XKEY='';
 function exLoad(k){if(!EXP[k])EXP[k]=(k==='대학'?fetch('ex_u.json?v=3ebbd221d7'):fetch('ex_n.json?v=3ebbd221d7')).then(r=>r.json()).then(d=>{EXD[k]=d}).catch(()=>{EXP[k]=null});return EXP[k]}
 const XINI=s=>[...String(s)].map(c=>{const k=c.charCodeAt(0)-0xAC00;return k>=0&&k<11172?'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(k/588)]:c}).join('');
