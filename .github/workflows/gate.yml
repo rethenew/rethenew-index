@@ -1,0 +1,21 @@
+# 공개 전 시험 (2027-01-02 단장님) — main으로 가는 모든 PR에서 자료 검사와 화면 시험을 돌린다.
+# main은 이 시험을 통과한 판만 받는다. 방·통합 DB 자동 반영(auto.yml)은 같은 시험을 스스로 거친 뒤 올린다.
+name: 공개 전 시험
+on:
+  pull_request:
+    branches: ['main']
+permissions:
+  contents: read
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    name: 공개 전 시험
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash .github/checks/gate.sh
