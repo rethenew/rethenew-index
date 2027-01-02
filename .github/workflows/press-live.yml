@@ -10,20 +10,25 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  statuses: write
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.INDEX_PUSH_TOKEN }}
       - name: 받기
         run: python3 .github/scripts/press_live.py | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
-      - name: 올리기
+      - name: 시험하고 올리기
+        env:
+          STATUS_TOKEN: ${{ github.token }}
         run: |
           git config user.name "rethenew-auto"
           git config user.email "auto@users.noreply.github.com"
           git add live
           git diff --cached --quiet && { echo "새 보도자료 없음"; exit 0; }
           git commit -q -m "[auto] 보도자료 새 목록 $(date -u -d '+9 hours' '+%m-%d %H:%M') KST"
-          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
-          exit 1
+          bash .github/checks/publish.sh
